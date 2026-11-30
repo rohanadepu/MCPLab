@@ -4,3 +4,5 @@ node_modules/
 /results/
 /coverage/
 .DS_Store
+/apps/web/dist/
+/apps/web/public/recordings/

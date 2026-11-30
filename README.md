@@ -48,3 +48,17 @@ The output includes the frozen plan, incremental progress, a summary, and one fu
 The five task levels cover lookup, dependent calls, pagination, joins with retry, and conditional time correlation. Catalogs of 10 through 2,000 tools preserve the ten business operations and add nested, typed read-only distractors across five profiles.
 
 See [the experiment design](docs/experiment-design.md).
+
+## Replay the recordings
+
+Export a pilot once it has recorded trials, then start the frontend. Re-export to refresh a snapshot of an in-progress pilot.
+
+```sh
+pnpm web:recording results/m5-pilot
+pnpm web:dev --host 127.0.0.1
+pnpm web:build
+```
+
+The frontend loads the exported trial index and fetches each selected trace on demand. Use its side-by-side replay to inspect generated code, nested MCP calls, and the submitted answer. The benchmark explorer filters recorded results by task, checkpoint, strategy, catalog size, and residency.
+
+The static production build is in `apps/web/dist`. Serve that directory over HTTP to replay the recordings. It only needs static assets and never connects to Ollama.

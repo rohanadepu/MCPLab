@@ -11,7 +11,10 @@
   "scripts": {
     "check": "tsc --noEmit",
     "test": "node --test test/*.test.ts",
-    "lab": "node src/cli.ts"
+    "lab": "node src/cli.ts",
+    "web:recording": "node scripts/export-recording.ts",
+    "web:dev": "pnpm --filter @codemodelab/web dev",
+    "web:build": "pnpm --filter @codemodelab/web build"
   },
   "dependencies": {
     "@modelcontextprotocol/client": "2.4.0",
