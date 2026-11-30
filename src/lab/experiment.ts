@@ -11,6 +11,7 @@ import { executeJavaScript } from "../sandbox/sandbox.ts";
 import { sandboxLimits } from "../sandbox/protocol.ts";
 import type { Outcome } from "../sandbox/protocol.ts";
 import { evaluate, tasks } from "./tasks.ts";
+import { formattingMessages, parseAnswer } from "./final-answer.ts";
 import type { TaskId } from "./tasks.ts";
 
 export const strategies = ["traditional", "search", "code"] as const;
@@ -39,7 +40,7 @@ const searchTool = definition(
 );
 const executeTool = definition(
   "execute_js",
-  "Run a JavaScript function body with await and return. Call revealed tools as await tools.NAME({ ...arguments }). Return a JSON value. Each execution starts fresh.",
+  'Run a short async JavaScript body. Example: const row = await tools.lookup({ id: "example" }); return row; Use revealed tools and omit unused optional arguments. Each execution starts fresh.',
   z.toJSONSchema(scriptSchema),
 );
 
@@ -84,14 +85,19 @@ export async function runEpisode(
   let reservedCalls = 0;
   let toolAttempts = 0;
   let submitted: unknown;
+  let rawCandidate: unknown;
+  let answerFormat: "native" | "json_text" | "reformatted" | undefined;
+  let timeoutStage: string | undefined;
+  const stableFailures = new Map<string, { outcome: Extract<Outcome, { ok: false }>; repeats: number }>();
   let catalogOrderSha256: string | undefined;
   const instruction = [
     "Find the answer using tool results. Submit it by calling submit_answer with the requested fields. The submit_answer call is required for scoring.",
     strategy === "traditional" ? "" : "Use search_tools to reveal a capability before calling it.",
-    strategy === "code" ? "Call execute_js to use the revealed methods. Its source is a JavaScript function body, with an injected tools object. Inside the code, await tools.METHOD(args) and return a JSON value." : "",
+    strategy === "code" ? "Call execute_js with an async function body. Await tools.METHOD(args) and use return to expose the result. Search again when a required method is missing." : "",
   ].filter(Boolean).join(" ");
   const messages: Message[] = [{ role: "system", content: instruction }, { role: "user", content: task.instruction }];
-  const submit = definition("submit_answer", "Submit the final answer after gathering the requested data.", z.toJSONSchema(task.schema));
+  const answerSchema = z.toJSONSchema(task.schema);
+  const submit = definition("submit_answer", "Submit the final answer after gathering the requested data.", answerSchema);
 
   async function observe<T>(kind: string, name: string, input: unknown, operation: (id: number) => Promise<T>, parentId?: number) {
     const start = performance.now();
@@ -150,6 +156,61 @@ export async function runEpisode(
 
   let outcome = "turn_budget";
   let failure: string | undefined;
+
+  async function finalize(
+    candidate: unknown, channel: "native" | "json_text", turn: number, parentId: number, doneReason?: string,
+  ) {
+    rawCandidate = candidate;
+    const parsed = task.schema.safeParse(channel === "json_text" && typeof candidate === "string"
+      ? parseAnswer(candidate) : candidate);
+    if (parsed.success) {
+      submitted = parsed.data;
+      answerFormat = channel;
+      outcome = "submitted";
+      return;
+    }
+    submitted = candidate;
+    outcome = doneReason === "length" ? "output_limit"
+      : channel === "native" ? "invalid_answer" : "unstructured_answer";
+    if (doneReason === "length" || turn + 1 >= budget.turns
+      || (typeof candidate === "string" && !candidate.trim())) return;
+
+    const requestMessages = formattingMessages(task.instruction, candidate, answerSchema);
+    const repaired = await observe("model", "ollama.chat", {
+      messages: requestMessages, tools: [], turn: turn + 2, stage: "answer_format",
+      schemaBytes: Buffer.byteLength(JSON.stringify(answerSchema)),
+      intermediateBytes: 0,
+    }, () => model.chat(requestMessages, [], signal, {
+      format: answerSchema, maxOutput: Math.min(model.config.maxOutput, 384),
+    }), parentId);
+    signal.throwIfAborted();
+    const formatted = task.schema.safeParse(parseAnswer(repaired.message.content));
+    if (formatted.success) {
+      submitted = formatted.data;
+      answerFormat = "reformatted";
+      outcome = "submitted";
+    } else if (repaired.done_reason === "length") outcome = "output_limit";
+  }
+
+  async function runGuest(source: string, names: string[], visible: ReadonlySet<string>, id: number): Promise<Outcome> {
+    const key = JSON.stringify(names) + "\n" + source.trim();
+    const previous = stableFailures.get(key);
+    if (previous) {
+      previous.repeats++;
+      return { ok: false, errorCode: "duplicate_script",
+        error: "Identical failed script. Revise the source before retrying. Previous error: " + previous.outcome.error,
+        ...(previous.repeats >= 2 ? { retryExhausted: true } as const : {}) };
+    }
+    const result = await executeJavaScript(source, names,
+      (tool, input, abort) => invoke(tool, input, abort, id, visible),
+      { signal, timeoutMs: budget.sandboxMs, maxCalls: budget.tools });
+    const encounteredTemporaryError = task.fault && events.some(event => event.parentId === id
+      && typeof event.output === "object" && event.output !== null && "error" in event.output
+      && String(event.output.error).includes("TEMPORARILY_UNAVAILABLE"));
+    if (!result.ok && result.errorCode && !encounteredTemporaryError) stableFailures.set(key, { outcome: result, repeats: 0 });
+    return result;
+  }
+
   try {
     for (const domain of domains) {
       await observe("mcp", "tools/list", { domain }, async () => {
@@ -170,6 +231,7 @@ export async function runEpisode(
     catalogOrderSha256 = createHash("sha256").update(JSON.stringify(catalog.map(tool => tool.name))).digest("hex");
     if (strategy === "traditional") for (const tool of catalog) revealed.add(tool.name);
     for (let turn = 0; turn < budget.turns; turn++) {
+      signal.throwIfAborted();
       const visible = new Set(revealed);
       const available = catalog.filter(tool => visible.has(tool.name));
       const functions = [submit];
@@ -188,20 +250,19 @@ export async function runEpisode(
       const modelEventId = events.length + 1;
       const requestMessages = [...messages];
       const response = await observe("model", "ollama.chat", {
-        messages: requestMessages, tools: functions, turn: turn + 1,
+        messages: requestMessages, tools: functions, turn: turn + 1, stage: "orchestration",
         schemaBytes: Buffer.byteLength(JSON.stringify(functions)) + Buffer.byteLength(guestDefinitions),
         intermediateBytes: requestMessages.filter(message => message.role === "tool")
           .reduce((bytes, message) => bytes + Buffer.byteLength(message.content), 0),
       }, () => model.chat(requestMessages, functions, signal));
+      signal.throwIfAborted();
       const calls = response.message.tool_calls ?? [];
       if (!calls.length) {
-        submitted = response.message.content;
-        outcome = "unstructured_answer";
+        await finalize(response.message.content, "json_text", turn, modelEventId, response.done_reason);
         break;
       }
       if (calls.length === 1 && calls[0].function.name === "submit_answer") {
-        submitted = calls[0].function.arguments;
-        outcome = "submitted";
+        await finalize(calls[0].function.arguments, "native", turn, modelEventId, response.done_reason);
         break;
       }
 
@@ -223,9 +284,7 @@ export async function runEpisode(
           result = await observe("sandbox", name, args, async id => {
             const input = scriptSchema.safeParse(args);
             if (!input.success) return { ok: false, error: "Provide a JavaScript source string" };
-            return executeJavaScript(input.data.source, available.map(tool => tool.name),
-              (tool, input, abort) => invoke(tool, input, abort, id, visible),
-              { signal, timeoutMs: budget.sandboxMs, maxCalls: budget.tools });
+            return runGuest(input.data.source, available.map(tool => tool.name), visible, id);
           }, modelEventId);
         } else if (strategy === "code") {
           result = { ok: false, error: "Business tools can only run inside execute_js in Code Mode" };
@@ -233,11 +292,15 @@ export async function runEpisode(
         } else {
           result = await invoke(name, args, signal, modelEventId, visible);
         }
-        return {
-          role: "tool" as const, tool_name: name, tool_call_id: call.id, content: JSON.stringify(result),
-        };
+        const message: Message = { role: "tool", tool_name: name, tool_call_id: call.id, content: JSON.stringify(result) };
+        return { message, repeatExhausted: !result.ok && result.retryExhausted === true };
       }));
-      messages.push(...results);
+      signal.throwIfAborted();
+      messages.push(...results.map(result => result.message));
+      if (results.every(result => result.repeatExhausted)) {
+        outcome = "stalled_retries";
+        break;
+      }
     }
   } catch (error) {
     outcome = cancellation?.aborted ? "cancelled"
@@ -245,6 +308,7 @@ export async function runEpisode(
       : error instanceof OllamaRequestError ? error.kind
       : "execution_error";
     failure = errorText(error);
+    if (outcome === "timeout") timeoutStage = events.at(-1)?.kind;
   } finally {
     await Promise.allSettled(clients.map(client => client.close()));
   }
@@ -254,7 +318,7 @@ export async function runEpisode(
     capabilities: task.capabilities, requiredTools: task.requiredTools, fault: task.fault,
     strategy, seed, latencyMs, datasetVersion, evaluationDate,
     catalogSize, loadedCatalogSize: catalog.length, catalogSeed, catalogOrderSha256, schemaMode,
-    outcome, failure, submitted, ...evaluate(taskId, seed, submitted),
+    outcome, failure, timeoutStage, submitted, rawCandidate, answerFormat, ...evaluate(taskId, seed, submitted),
     budget, toolAttempts, durationMs: performance.now() - origin, events,
   };
 }

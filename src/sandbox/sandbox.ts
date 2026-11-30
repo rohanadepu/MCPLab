@@ -1,6 +1,7 @@
 import { fork } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { sandboxLimits } from "./protocol.ts";
+import { prepareSource } from "./source.ts";
 import type { GuestMessage, Outcome, ParentMessage } from "./protocol.ts";
 
 const worker = fileURLToPath(new URL("./worker.ts", import.meta.url));
@@ -15,6 +16,13 @@ export async function executeJavaScript(
     return { ok: false, error: "Guest source exceeds the byte limit" };
   }
   if (options.signal.aborted) return { ok: false, error: "Cancelled" };
+  let prepared: ReturnType<typeof prepareSource>;
+  try {
+    prepared = prepareSource(source);
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : "The source could not be parsed";
+    return { ok: false, error: "JavaScript syntax error: " + detail.slice(0, 500), errorCode: "syntax" };
+  }
   const allowed = new Set(names);
   const abort = new AbortController();
   const child = fork(worker, [], {
@@ -39,7 +47,8 @@ export async function executeJavaScript(
       child.once("exit", () => resolve({ ok: false, error: "Sandbox worker exited without a result" }));
       child.on("message", async (message: GuestMessage) => {
         if (message.type === "end") {
-          resolve(message.outcome);
+          resolve(message.outcome.ok && prepared.implicitReturn
+            ? { ...message.outcome, implicitReturn: true } : message.outcome);
           return;
         }
         if (abort.signal.aborted) return;
@@ -58,7 +67,7 @@ export async function executeJavaScript(
           send({ type: "result", id: message.id, outcome: { ok: false, error: "Tool broker failed" } });
         }
       });
-      send({ type: "start", source, names: [...allowed], timeoutMs: options.timeoutMs });
+      send({ type: "start", source: prepared.source, names: [...allowed], timeoutMs: options.timeoutMs });
     });
   } finally {
     if (onAbort) options.signal.removeEventListener("abort", onAbort);

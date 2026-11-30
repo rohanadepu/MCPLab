@@ -57,7 +57,12 @@ export function measure(episode: Episode) {
       .test(String(property(event.output, "error")))).length,
     apiErrors: api.filter(event => property(event.output, "ok") === false).length,
     sandboxErrors: sandbox.filter(event => event.error || property(event.output, "ok") === false).length,
-    malformedAnswer: episode.outcome === "unstructured_answer" || (episode.outcome === "submitted" && !episode.formatValid),
+    malformedAnswer: ["unstructured_answer", "invalid_answer"].includes(episode.outcome)
+      || (episode.outcome === "submitted" && !episode.formatValid),
+    answerFormat: episode.answerFormat,
+    formatRepairCalls: model.filter(event => property(event.input, "stage") === "answer_format").length,
+    duplicateScripts: sandbox.filter(event => property(event.output, "errorCode") === "duplicate_script").length,
+    timeoutStage: episode.timeoutStage,
     faultEncountered: transient !== undefined,
     faultRecovered: recovered,
     exactAfterRecovery: recovered && episode.exact,

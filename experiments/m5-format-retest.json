@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "label": "M5 answer-format retest",
+  "models": ["qwen3.5:2b-q4_K_M"],
+  "strategies": ["search", "code"],
+  "tasks": ["deployment-status", "release-commits"],
+  "catalogSizes": [10],
+  "seeds": [7],
+  "repetitions": 1,
+  "context": 16384,
+  "maxOutput": 768,
+  "latencyMs": 0,
+  "schemaMode": "input-output"
+}

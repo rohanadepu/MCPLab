@@ -72,9 +72,20 @@ async function execute({ source, names, timeoutMs }: Extract<ParentMessage, { ty
     const program = `
       (async () => {
         const bridge = invokeTool;
+        const serialize = JSON.stringify.bind(JSON);
+        const parse = JSON.parse.bind(JSON);
+        let lastLog;
+        const saveLog = (...values) => {
+          if (!values.length) return;
+          try {
+            const encoded = serialize(values.length === 1 ? values[0] : values);
+            if (typeof encoded === "string" && encoded.length <= ${sandboxLimits.logCharacters}) lastLog = encoded;
+          } catch {}
+        };
+        const console = Object.freeze({ log: saveLog, info: saveLog, warn() {}, error() {} });
         const tools = Object.freeze(Object.assign(Object.create(null), Object.fromEntries(
           ${JSON.stringify(names)}.map(name => [name, async (args = {}) => {
-            const outcome = JSON.parse(await bridge(name, JSON.stringify(args)));
+            const outcome = parse(await bridge(name, serialize(args)));
             if (!outcome.ok) throw new Error(outcome.error);
             return outcome.value;
           }])
@@ -82,7 +93,10 @@ async function execute({ source, names, timeoutMs }: Extract<ParentMessage, { ty
         const answer = await (async () => {
           ${source}
         })();
-        return JSON.stringify({ value: answer });
+        if (answer === undefined && lastLog !== undefined) {
+          return serialize({ value: parse(lastLog), resultChannel: "console" });
+        }
+        return serialize({ value: answer });
       })()
     `;
     const handle = vm.unwrapResult(vm.evalCode(program, "generated.js"));
@@ -93,8 +107,16 @@ async function execute({ source, names, timeoutMs }: Extract<ParentMessage, { ty
     const json = output.consume(value => vm.getString(value));
     if (Buffer.byteLength(json) > sandboxLimits.outputBytes) throw new Error("Guest output exceeds the byte limit");
     const parsed = JSON.parse(json);
-    if (!Object.hasOwn(parsed, "value")) throw new Error("Guest program must return a JSON value");
-    if (!failureReported) send({ type: "end", outcome: { ok: true, value: parsed.value } });
+    if (failureReported) return;
+    if (!Object.hasOwn(parsed, "value")) {
+      send({ type: "end", outcome: { ok: false, errorCode: "missing_result",
+        error: "The script finished without a JSON result. Put an explicit return in the outer body." } });
+      return;
+    }
+    send({ type: "end", outcome: {
+      ok: true, value: parsed.value,
+      ...(parsed.resultChannel === "console" ? { resultChannel: "console" } as const : {}),
+    } });
   } finally {
     process.off("message", receive);
     for (const deferred of pending.values()) deferred.dispose();
@@ -107,6 +129,10 @@ process.once("message", (message: ParentMessage) => {
   if (message.type !== "start") return;
   execute(message).catch((error: unknown) => {
     const detail = error instanceof Error ? error.message : String(error);
-    send({ type: "end", outcome: { ok: false, error: detail.slice(0, 1_000) } });
+    const invalidArguments = /Tool (calls require|arguments must be) (a name and )?a JSON object/.test(detail);
+    send({ type: "end", outcome: {
+      ok: false, error: detail.slice(0, 1_000),
+      ...(invalidArguments ? { errorCode: "invalid_arguments" } as const : {}),
+    } });
   });
 });

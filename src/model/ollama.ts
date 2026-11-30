@@ -35,9 +35,10 @@ export type ModelConfig = {
   samplingSeed: number;
   keepAlive: string | number;
 };
+export type ChatOptions = { format?: Record<string, unknown>; maxOutput?: number };
 export type ModelAdapter = {
   config: ModelConfig;
-  chat(messages: Message[], tools: ModelTool[], signal: AbortSignal): Promise<z.infer<typeof chatResponse>>;
+  chat(messages: Message[], tools: ModelTool[], signal: AbortSignal, options?: ChatOptions): Promise<z.infer<typeof chatResponse>>;
 };
 
 const inferenceOptions = { temperature: 0, think: false, truncate: false } as const;
@@ -119,11 +120,12 @@ export class Ollama implements ModelAdapter {
     }).parse(response).models.find(model => model.name === this.config.model);
   }
 
-  async chat(messages: Message[], tools: ModelTool[], signal: AbortSignal) {
+  async chat(messages: Message[], tools: ModelTool[], signal: AbortSignal, request?: ChatOptions) {
     const { model, context, maxOutput, samplingSeed, keepAlive } = this.config;
     const response = await this.#request("/api/chat", signal, {
       model, messages, tools, stream: false, think: inferenceOptions.think, keep_alive: keepAlive, truncate: inferenceOptions.truncate,
-      options: { num_ctx: context, num_predict: maxOutput, temperature: inferenceOptions.temperature, seed: samplingSeed },
+      format: request?.format,
+      options: { num_ctx: context, num_predict: request?.maxOutput ?? maxOutput, temperature: inferenceOptions.temperature, seed: samplingSeed },
     });
     return chatResponse.parse(response);
   }

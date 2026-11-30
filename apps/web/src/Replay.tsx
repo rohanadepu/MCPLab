@@ -23,7 +23,8 @@ function facetText(facet: Facet, value: string, trials: Trial[]) {
 
 const outcomeLabels: Record<string, string> = {
   turn_budget: "Turn budget reached", timeout: "Timed out", setup_error: "Setup failed",
-  unstructured_answer: "Invalid answer format", execution_error: "Execution failed",
+  unstructured_answer: "Invalid answer format", invalid_answer: "Invalid answer format",
+  output_limit: "Model output limit reached", stalled_retries: "Repeated failed script", execution_error: "Execution failed",
   context_overflow: "Context overflow", provider_error: "Provider error", cancelled: "Cancelled",
 };
 
@@ -65,6 +66,7 @@ const eventNames: Record<string, string> = {
 
 function eventLabel(event: TraceEvent) {
   if (event.kind !== "model") return event.name;
+  if (property(event.input, "stage") === "answer_format") return "Format final answer";
   const turn = property(event.input, "turn");
   return typeof turn === "number" ? "Model turn " + turn : "Model request";
 }

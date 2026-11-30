@@ -72,4 +72,4 @@ pnpm lab pilot experiments/m5-head-to-head-quick.json results/search-code-quick
 pnpm lab head-to-head results/search-code-quick
 ```
 
-See the [45-scenario suite and matched controls](docs/search-vs-code-scenarios.md).
+See the [45-scenario suite and matched controls](docs/search-vs-code-scenarios.md) and the [answer-format and timeout diagnosis](docs/answer-and-timeout-diagnosis.md).
