@@ -62,3 +62,14 @@ pnpm web:build
 The frontend loads the exported trial index and fetches each selected trace on demand. Use its side-by-side replay to inspect generated code, nested MCP calls, and the submitted answer. The benchmark explorer filters recorded results by task, checkpoint, strategy, catalog size, and residency.
 
 The static production build is in `apps/web/dist`. Serve that directory over HTTP to replay the recordings. It only needs static assets and never connects to Ollama.
+
+## Search versus Code Mode
+
+Start with the 16-trial matched-controls plan before the larger stress or full sweep. The paired report can also read the original three-strategy pilot.
+
+```sh
+pnpm lab pilot experiments/m5-head-to-head-quick.json results/search-code-quick
+pnpm lab head-to-head results/search-code-quick
+```
+
+See the [45-scenario suite and matched controls](docs/search-vs-code-scenarios.md).

@@ -6,6 +6,7 @@ import { Ollama } from "./model/ollama.ts";
 import { runEpisode, strategies } from "./lab/experiment.ts";
 import { tasks } from "./lab/tasks.ts";
 import { runPilot } from "./lab/pilot.ts";
+import { headToHead } from "./lab/head-to-head.ts";
 import { isCatalogSize } from "./mcp/catalog.ts";
 import type { TaskId } from "./lab/tasks.ts";
 
@@ -13,7 +14,21 @@ const [command, taskName = command === "smoke" ? "deployment-status" : "release-
   model = "qwen3.5:4b-q4_K_M", output] = process.argv.slice(2);
 
 try {
-  if (command === "pilot") {
+  if (command === "scenarios") {
+    console.log(JSON.stringify(Object.entries(tasks).map(([id, definition]) => ({
+      id, title: definition.title, family: definition.family, level: definition.level,
+      capabilities: definition.capabilities, requiredTools: definition.requiredTools, fixture: definition.fixture,
+    })), null, 2));
+  } else if (command === "head-to-head") {
+    const [, source, destination] = process.argv.slice(2);
+    if (!source) throw new Error("Usage: pnpm lab head-to-head <recorded-run-dir> [report.json]");
+    const report = JSON.stringify(await headToHead(source), null, 2) + "\n";
+    if (destination) {
+      await mkdir(dirname(destination), { recursive: true });
+      await writeFile(destination, report, { flag: "wx" });
+      console.log("Wrote " + destination);
+    } else console.log(report.trimEnd());
+  } else if (command === "pilot") {
     const [, configPath, target] = process.argv.slice(2);
     if (!configPath || !target) throw new Error("Usage: pnpm lab pilot [config.json] [new results directory]");
     const cancellation = new AbortController();

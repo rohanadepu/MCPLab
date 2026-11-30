@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "label": "Search and JavaScript full scenario sweep",
+  "models": [
+    "qwen3.5:4b-q4_K_M",
+    "qwen3.5:2b-q4_K_M"
+  ],
+  "strategies": [
+    "search",
+    "code"
+  ],
+  "tasks": [
+    "deployment-status",
+    "release-commits",
+    "failed-deployments",
+    "critical-issue-triage",
+    "recurring-timeouts",
+    "issue-status-by-id",
+    "deployment-service-by-id",
+    "release-version-by-repository",
+    "empty-incident-window",
+    "live-status-vs-approval",
+    "published-release-vs-candidate",
+    "live-incidents-vs-maintenance",
+    "release-commits-independent",
+    "release-commits-by-name",
+    "issue-repository-release",
+    "deployment-release-context",
+    "repository-deployment-latest",
+    "deployment-status-pair",
+    "deployment-status-quartet",
+    "deployment-status-octet",
+    "service-incident-counts",
+    "multi-repo-active-issues",
+    "cross-service-release-commits",
+    "deployment-pages-wide",
+    "deployment-pages-narrow",
+    "global-open-issue-pagination",
+    "fulfillment-incident-pagination",
+    "cross-service-deployment-audit",
+    "failed-deployment-followup",
+    "open-critical-release-followup",
+    "empty-incident-followup",
+    "failed-services-with-releases",
+    "event-rollup-compact",
+    "event-rollup-verbose",
+    "single-incident-signatures",
+    "largest-sampled-signature",
+    "incident-lookup-clean",
+    "incident-lookup-retry",
+    "parallel-incident-retry",
+    "retry-pagination",
+    "deployment-failure-rate",
+    "critical-issues-with-failed-rollouts",
+    "incident-to-deploy-window",
+    "release-commit-diff",
+    "latest-passed-with-open-criticals"
+  ],
+  "catalogSizes": [
+    10
+  ],
+  "seeds": [
+    7,
+    42
+  ],
+  "repetitions": 1,
+  "context": 16384,
+  "maxOutput": 768,
+  "latencyMs": 0,
+  "schemaMode": "input-output"
+}

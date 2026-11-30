@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "label": "Search and JavaScript under discovery and latency pressure",
+  "models": ["qwen3.5:4b-q4_K_M", "qwen3.5:2b-q4_K_M"],
+  "strategies": ["search", "code"],
+  "tasks": [
+    "live-status-vs-approval", "published-release-vs-candidate",
+    "deployment-status-quartet", "deployment-status-octet",
+    "deployment-pages-narrow", "failed-deployment-followup",
+    "event-rollup-verbose", "parallel-incident-retry",
+    "deployment-release-context", "critical-issues-with-failed-rollouts"
+  ],
+  "catalogSizes": [25, 100],
+  "seeds": [42],
+  "repetitions": 1,
+  "context": 16384,
+  "maxOutput": 768,
+  "latencyMs": 150,
+  "schemaMode": "input-output"
+}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
-  integer, labelModel, loadRecording, milliseconds, property, strategies, strategyNames, taskLevels, taskNames,
+  integer, labelModel, labelTask, loadRecording, milliseconds, property, strategies, strategyNames, taskLevels,
 } from "./recordings";
 import type { Recording, Strategy, Trace, TraceEvent, Trial } from "./recordings";
 
@@ -13,9 +13,9 @@ const facetLabels: Record<Facet, string> = {
 };
 const facets: Facet[] = ["model", "taskId", "catalogSize", "seed", "phase", "repetition"];
 
-function facetText(facet: Facet, value: string) {
+function facetText(facet: Facet, value: string, trials: Trial[]) {
   if (facet === "model") return labelModel(value);
-  if (facet === "taskId") return taskNames[value] ?? value;
+  if (facet === "taskId") return labelTask(trials, value);
   if (facet === "catalogSize") return value + " tools";
   if (facet === "phase") return value === "warm" ? "Warm" : "Cold start";
   return value;
@@ -149,7 +149,9 @@ export function Replay({ recording }: { recording: Recording }) {
     ?? pairs.find(pair => pair.representative.phase === "warm") ?? pairs[0];
   const [selection, setSelection] = useState(defaultPair?.pairId);
   const [setupOpen, setSetupOpen] = useState(false);
-  const [left, setLeft] = useState<Strategy>("traditional");
+  const [left, setLeft] = useState<Strategy>(
+    defaultPair?.trials.some(trial => trial.strategy === "traditional") ? "traditional" : "search",
+  );
   const [right, setRight] = useState<Strategy>("code");
   const [position, setPosition] = useState<number | null>(null);
   const playhead = useRef(0);
@@ -209,7 +211,7 @@ export function Replay({ recording }: { recording: Recording }) {
         {facetLabels[facet]}
         <select value={String(representative?.[facet] ?? "")} onChange={event => choose(facet, event.target.value)}>
           {[...new Set(pairs.map(pair => String(pair.representative[facet])))].map(value =>
-            <option key={value} value={value}>{facetText(facet, value)}</option>
+            <option key={value} value={value}>{facetText(facet, value, recording.trials)}</option>
           )}
         </select>
       </label>)}
@@ -223,8 +225,8 @@ export function Replay({ recording }: { recording: Recording }) {
     </aside>
     <section className="replay" aria-label="Side-by-side execution replay">
       <div className="scenario-title">
-        <div><p className="eyebrow">Level {taskLevels[representative?.taskId ?? ""] ?? "—"} scenario</p>
-          <h2>{taskNames[representative?.taskId ?? ""] ?? "Recorded experiment"}</h2></div>
+        <div><p className="eyebrow">Level {(representative?.taskLevel ?? taskLevels[representative?.taskId ?? ""]) ?? "—"} scenario</p>
+          <h2>{representative ? labelTask(recording.trials, representative.taskId) : "Recorded experiment"}</h2></div>
         <div className="playback">
           <button type="button" onClick={togglePlayback} disabled={duration <= 1}>{playing ? "Pause" : position === null || cursor === duration ? "Play replay" : "Resume"}</button>
           <button type="button" className="quiet" onClick={reset}>Reset</button>

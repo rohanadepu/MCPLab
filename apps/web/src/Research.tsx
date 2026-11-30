@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { integer, labelModel, milliseconds, strategies, strategyNames, taskNames } from "./recordings";
+import { integer, labelModel, labelTask, milliseconds, strategies, strategyNames } from "./recordings";
 import type { Recording, Strategy, Trial } from "./recordings";
 
 const measures = {
@@ -43,9 +43,9 @@ function metricText(metric: Measure, value: number) {
   return metric === "turns" ? Number(value.toFixed(1)).toString() : integer.format(Math.round(value));
 }
 
-function resultLabel(key: Pivot, value: string) {
+function resultLabel(key: Pivot, value: string, trials: Trial[]) {
   if (key === "model") return labelModel(value);
-  if (key === "taskId") return taskNames[value] ?? value;
+  if (key === "taskId") return labelTask(trials, value);
   return value + " tools";
 }
 
@@ -81,7 +81,7 @@ export function Benchmarks({ recording }: { recording: Recording }) {
       </select></label>
       <label className="field">Scenario<select value={task} onChange={event => setTask(event.target.value)}>
         <option value="">All scenarios</option>
-        {[...new Set(list.map(run => run.taskId))].map(id => <option key={id} value={id}>{taskNames[id] ?? id}</option>)}
+        {[...new Set(list.map(run => run.taskId))].map(id => <option key={id} value={id}>{labelTask(list, id)}</option>)}
       </select></label>
       <label className="field">Tool catalog<select value={catalog} onChange={event => setCatalog(event.target.value)}>
         <option value="">All sizes</option>
@@ -116,7 +116,7 @@ export function Benchmarks({ recording }: { recording: Recording }) {
         : "Median across trials with measurements available for this metric."}</p>
       {data.length === 0 || displayed.length === 0 ? <p className="empty">No recorded trials match this selection.</p> : data.map(row =>
         <div className="chart-group" key={row.value}>
-          <h3>{resultLabel(pivot, row.value)}</h3>
+          <h3>{resultLabel(pivot, row.value, list)}</h3>
           {row.series.map(series => <div className={"bar-row " + series.id} key={series.id}>
             <span>{strategyNames[series.id]}</span>
             <div className="bar-track" aria-hidden="true"><span style={{ width: (series.sample?.value ?? 0) / max * 100 + "%" }} /></div>
@@ -199,6 +199,6 @@ export function Findings({ recording }: { recording: Recording }) {
       {codeRuns.length ? <p>{codeErrors} of {codeRuns.length} warm trials that entered the JavaScript sandbox encountered an execution error.</p> : null}
     </section>
     <section className="method-note"><h2>Methodology</h2><p>Model, fixture seed, tool catalog order, and execution budget are matched within each group. Ollama records input and output token counts when available. Warm and cold starts appear separately in the benchmark explorer.</p></section>
-    <section className="method-note"><h2>Limitations</h2><p>The pilot design uses five seeded task families and synthetic data from two read-only servers. The recorded subset depends on the selected export. These observations describe the recorded workloads. More task families and controlled latency and schema ablations are needed before generalizing.</p></section>
+    <section className="method-note"><h2>Limitations</h2><p>The experiment uses seeded scenarios and synthetic data from two read-only servers. The recorded subset depends on the selected export. These observations describe the recorded workloads. More task families and controlled latency and schema ablations are needed before generalizing.</p></section>
   </article>;
 }

@@ -84,7 +84,8 @@ export function measure(episode: Episode) {
 }
 
 export type TrialSummary = {
-  id: string; model: string; taskId: string; strategy: Strategy; catalogSize: number;
+  id: string; model: string; taskId: string; strategy: Strategy; catalogSize: number; pairId: string;
+  taskTitle?: string; taskFamily?: string; taskLevel?: number;
   phase: "warm" | "cold"; seed: number; repetition: number; outcome: string;
   exact: boolean; partial: number; metrics: ReturnType<typeof measure> | null;
 };

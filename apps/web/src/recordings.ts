@@ -38,6 +38,9 @@ export type Trial = {
   id: string;
   model: string;
   taskId: string;
+  taskTitle?: string;
+  taskFamily?: string;
+  taskLevel?: number;
   catalogSize: number;
   seed: number;
   repetition: number;
@@ -97,6 +100,11 @@ export async function loadRecording<T>(path: string, signal: AbortSignal): Promi
 
 export function property(value: unknown, key: string) {
   return value && typeof value === "object" ? Reflect.get(value, key) as unknown : undefined;
+}
+
+export function labelTask(trials: Trial[], id: string) {
+  return trials.find(trial => trial.taskId === id)?.taskTitle ?? taskNames[id]
+    ?? id.split("-").map((part, index) => index ? part : part[0]?.toUpperCase() + part.slice(1)).join(" ");
 }
 
 export function labelModel(value: string) {

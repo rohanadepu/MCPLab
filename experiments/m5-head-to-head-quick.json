@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "label": "Search and JavaScript matched controls",
+  "models": ["qwen3.5:4b-q4_K_M"],
+  "strategies": ["search", "code"],
+  "tasks": [
+    "release-commits", "release-commits-independent",
+    "deployment-pages-wide", "deployment-pages-narrow",
+    "event-rollup-compact", "event-rollup-verbose",
+    "incident-lookup-clean", "incident-lookup-retry"
+  ],
+  "catalogSizes": [10],
+  "seeds": [7],
+  "repetitions": 1,
+  "context": 16384,
+  "maxOutput": 768,
+  "latencyMs": 0,
+  "schemaMode": "input-output"
+}

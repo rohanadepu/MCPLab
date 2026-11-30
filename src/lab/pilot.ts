@@ -31,6 +31,7 @@ const pilotConfig = z.strictObject({
   latencyMs: z.number().int().min(0).max(10_000),
   schemaMode: z.enum(schemaModes),
   coldStartTask: taskId.optional(),
+  strategies: z.array(z.enum(strategies)).min(2).max(3).optional(),
 });
 
 type PilotConfig = z.infer<typeof pilotConfig>;
@@ -46,16 +47,21 @@ const permutations: Strategy[][] = [
 export function createTrialPlan(config: PilotConfig): Trial[] {
   const plan: Trial[] = [];
   let pairNumber = 0;
+  const selected = new Set(config.strategies ?? strategies);
+  const validOrders = permutations.map(order => order.filter(strategy => selected.has(strategy)));
+  const distinctOrders = [...new Map(validOrders.map(order => [order.join(","), order])).values()];
   for (const model of config.models) {
     function append(
       taskId: TaskId, catalogSize: CatalogSize, seed: number, repetition: number, phase: Trial["phase"],
     ) {
       const pairId = `pair-${++pairNumber}`;
-      const order = permutations[(pairNumber - 1) % permutations.length];
+      const order = distinctOrders[(pairNumber - 1) % distinctOrders.length];
+      const definition = tasks[taskId];
       for (const [position, strategy] of order.entries()) {
         const id = `trial-${String(plan.length + 1).padStart(4, "0")}`;
         plan.push({ id, model, taskId, catalogSize, seed, repetition, phase, strategy,
-          pairId, order: position + 1, catalogSeed: (seed + repetition * 737) >>> 0 });
+          pairId, taskTitle: definition.title, taskFamily: definition.family, taskLevel: definition.level,
+          order: position + 1, catalogSeed: (seed + repetition * 737) >>> 0 });
       }
     }
 
@@ -88,7 +94,7 @@ async function saveJson(path: string, value: unknown, pretty = false) {
 
 export async function runPilot(configPath: string, output: string, signal: AbortSignal) {
   const config = pilotConfig.parse(JSON.parse(await readFile(configPath, "utf8")));
-  for (const group of [config.models, config.tasks, config.catalogSizes, config.seeds]) {
+  for (const group of [config.models, config.tasks, config.catalogSizes, config.seeds, config.strategies ?? strategies]) {
     if (new Set<string | number>(group).size !== group.length) throw new Error("Pilot matrix dimensions must contain unique values");
   }
   const trials = createTrialPlan(config);
@@ -184,5 +190,5 @@ export async function runPilot(configPath: string, output: string, signal: Abort
       planned: trials.length, recorded: stored.length, models, trials: stored, groups: summarize(stored),
     }, true);
   }
-  return { planned: trials.length, recorded: stored.length, strategies };
+  return { planned: trials.length, recorded: stored.length, strategies: config.strategies ?? strategies };
 }
