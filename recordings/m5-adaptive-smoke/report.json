@@ -1,0 +1,347 @@
+{
+  "formatVersion": 1,
+  "plannedTrials": 24,
+  "recordedTrials": 24,
+  "matchedGroups": 6,
+  "incompleteGroups": 0,
+  "selected": {
+    "traditional": 2,
+    "search": 2,
+    "code": 2
+  },
+  "routingTimeMs": {
+    "n": 6,
+    "max": 0.19766700000036508
+  },
+  "exact": {
+    "traditional": 4,
+    "search": 4,
+    "code": 5,
+    "adaptive": 5
+  },
+  "comparisons": {
+    "traditional": {
+      "bothExact": 4,
+      "adaptiveMinusFixedWhenBothExact": {
+        "reportedTokens": {
+          "n": 4,
+          "median": -6724
+        },
+        "elapsedMs": {
+          "n": 4,
+          "median": -8529.5003335
+        },
+        "modelCalls": {
+          "n": 4,
+          "median": 0
+        },
+        "underlyingInvocations": {
+          "n": 4,
+          "median": 0
+        }
+      }
+    },
+    "search": {
+      "bothExact": 4,
+      "adaptiveMinusFixedWhenBothExact": {
+        "reportedTokens": {
+          "n": 4,
+          "median": 997
+        },
+        "elapsedMs": {
+          "n": 4,
+          "median": -1480.1656875000008
+        },
+        "modelCalls": {
+          "n": 4,
+          "median": -0.5
+        },
+        "underlyingInvocations": {
+          "n": 4,
+          "median": 0
+        }
+      }
+    },
+    "code": {
+      "bothExact": 5,
+      "adaptiveMinusFixedWhenBothExact": {
+        "reportedTokens": {
+          "n": 5,
+          "median": 0
+        },
+        "elapsedMs": {
+          "n": 5,
+          "median": -2684.964666999993
+        },
+        "modelCalls": {
+          "n": 5,
+          "median": -1
+        },
+        "underlyingInvocations": {
+          "n": 5,
+          "median": 0
+        }
+      }
+    }
+  },
+  "matches": [
+    {
+      "id": "trial-0003",
+      "pairId": "pair-1",
+      "model": "qwen3.5:4b-q4_K_M",
+      "taskId": "deployment-service-by-id",
+      "taskTitle": "Deployment ownership lookup",
+      "taskFamily": "Lookup",
+      "seed": 103,
+      "catalogSize": 10,
+      "phase": "warm",
+      "repetition": 1,
+      "strategy": "adaptive",
+      "route": {
+        "strategy": "traditional",
+        "reason": "The full catalog fits the upfront schema allowance."
+      },
+      "outcomes": {
+        "traditional": {
+          "trial": "trial-0001",
+          "outcome": "exact",
+          "tokens": 8717,
+          "elapsedMs": 8846.353375
+        },
+        "search": {
+          "trial": "trial-0002",
+          "outcome": "exact",
+          "tokens": 6723,
+          "elapsedMs": 7896.847040999999
+        },
+        "code": {
+          "trial": "trial-0004",
+          "outcome": "exact",
+          "tokens": 9682,
+          "elapsedMs": 9676.614709000001
+        },
+        "adaptive": {
+          "trial": "trial-0003",
+          "outcome": "exact",
+          "tokens": 8717,
+          "elapsedMs": 3407.440125000001
+        }
+      }
+    },
+    {
+      "id": "trial-0008",
+      "pairId": "pair-2",
+      "model": "qwen3.5:4b-q4_K_M",
+      "taskId": "release-commit-diff",
+      "taskTitle": "Compute a release commit-set difference",
+      "taskFamily": "Joins and aggregation",
+      "seed": 103,
+      "catalogSize": 10,
+      "phase": "warm",
+      "repetition": 1,
+      "strategy": "adaptive",
+      "route": {
+        "strategy": "traditional",
+        "reason": "The full catalog fits the upfront schema allowance."
+      },
+      "outcomes": {
+        "traditional": {
+          "trial": "trial-0007",
+          "outcome": "exact",
+          "tokens": 9029,
+          "elapsedMs": 19255.808208000002
+        },
+        "search": {
+          "trial": "trial-0005",
+          "outcome": "exact",
+          "tokens": 4194,
+          "elapsedMs": 13734.852166999997
+        },
+        "code": {
+          "trial": "trial-0006",
+          "outcome": "exact",
+          "tokens": 5630,
+          "elapsedMs": 18115.893041999996
+        },
+        "adaptive": {
+          "trial": "trial-0008",
+          "outcome": "exact",
+          "tokens": 9029,
+          "elapsedMs": 14139.895749999996
+        }
+      }
+    },
+    {
+      "id": "trial-0010",
+      "pairId": "pair-3",
+      "model": "qwen3.5:4b-q4_K_M",
+      "taskId": "event-rollup-verbose",
+      "taskTitle": "Four-incident event rollup with verbose messages",
+      "taskFamily": "Payload pressure",
+      "seed": 103,
+      "catalogSize": 10,
+      "phase": "warm",
+      "repetition": 1,
+      "strategy": "adaptive",
+      "route": {
+        "strategy": "code",
+        "reason": "Reduce a likely large result before sending it to the model."
+      },
+      "outcomes": {
+        "traditional": {
+          "trial": "trial-0012",
+          "outcome": "context_overflow",
+          "tokens": null,
+          "elapsedMs": 26566.916000000012
+        },
+        "search": {
+          "trial": "trial-0011",
+          "outcome": "context_overflow",
+          "tokens": null,
+          "elapsedMs": 9570.08470800001
+        },
+        "code": {
+          "trial": "trial-0009",
+          "outcome": "exact",
+          "tokens": 4527,
+          "elapsedMs": 11789.837124999991
+        },
+        "adaptive": {
+          "trial": "trial-0010",
+          "outcome": "exact",
+          "tokens": 4527,
+          "elapsedMs": 9104.872457999998
+        }
+      }
+    },
+    {
+      "id": "trial-0013",
+      "pairId": "pair-4",
+      "model": "qwen3.5:4b-q4_K_M",
+      "taskId": "deployment-service-by-id",
+      "taskTitle": "Deployment ownership lookup",
+      "taskFamily": "Lookup",
+      "seed": 103,
+      "catalogSize": 25,
+      "phase": "warm",
+      "repetition": 1,
+      "strategy": "adaptive",
+      "route": {
+        "strategy": "search",
+        "reason": "The full catalog exceeds the upfront schema allowance."
+      },
+      "outcomes": {
+        "traditional": {
+          "trial": "trial-0014",
+          "outcome": "exact",
+          "tokens": 19183,
+          "elapsedMs": 20826.716042000015
+        },
+        "search": {
+          "trial": "trial-0016",
+          "outcome": "exact",
+          "tokens": 5735,
+          "elapsedMs": 5702.315250000014
+        },
+        "code": {
+          "trial": "trial-0015",
+          "outcome": "exact",
+          "tokens": 5690,
+          "elapsedMs": 7639.065708999988
+        },
+        "adaptive": {
+          "trial": "trial-0013",
+          "outcome": "exact",
+          "tokens": 5735,
+          "elapsedMs": 9206.628625000012
+        }
+      }
+    },
+    {
+      "id": "trial-0019",
+      "pairId": "pair-5",
+      "model": "qwen3.5:4b-q4_K_M",
+      "taskId": "release-commit-diff",
+      "taskTitle": "Compute a release commit-set difference",
+      "taskFamily": "Joins and aggregation",
+      "seed": 103,
+      "catalogSize": 25,
+      "phase": "warm",
+      "repetition": 1,
+      "strategy": "adaptive",
+      "route": {
+        "strategy": "search",
+        "reason": "The full catalog exceeds the upfront schema allowance."
+      },
+      "outcomes": {
+        "traditional": {
+          "trial": "trial-0017",
+          "outcome": "exact",
+          "tokens": 29012,
+          "elapsedMs": 34694.499167
+        },
+        "search": {
+          "trial": "trial-0018",
+          "outcome": "exact",
+          "tokens": 4354,
+          "elapsedMs": 18703.713832999987
+        },
+        "code": {
+          "trial": "trial-0020",
+          "outcome": "exact",
+          "tokens": 6229,
+          "elapsedMs": 17280.77999999997
+        },
+        "adaptive": {
+          "trial": "trial-0019",
+          "outcome": "exact",
+          "tokens": 4354,
+          "elapsedMs": 15338.338874999987
+        }
+      }
+    },
+    {
+      "id": "trial-0024",
+      "pairId": "pair-6",
+      "model": "qwen3.5:4b-q4_K_M",
+      "taskId": "event-rollup-verbose",
+      "taskTitle": "Four-incident event rollup with verbose messages",
+      "taskFamily": "Payload pressure",
+      "seed": 103,
+      "catalogSize": 25,
+      "phase": "warm",
+      "repetition": 1,
+      "strategy": "adaptive",
+      "route": {
+        "strategy": "code",
+        "reason": "Reduce a likely large result before sending it to the model."
+      },
+      "outcomes": {
+        "traditional": {
+          "trial": "trial-0023",
+          "outcome": "context_overflow",
+          "tokens": null,
+          "elapsedMs": 22568.88616699999
+        },
+        "search": {
+          "trial": "trial-0021",
+          "outcome": "context_overflow",
+          "tokens": null,
+          "elapsedMs": 11464.685209000017
+        },
+        "code": {
+          "trial": "trial-0022",
+          "outcome": "turn_budget",
+          "tokens": 15927,
+          "elapsedMs": 22771.337375000003
+        },
+        "adaptive": {
+          "trial": "trial-0024",
+          "outcome": "turn_budget",
+          "tokens": 15927,
+          "elapsedMs": 18591.460458000016
+        }
+      }
+    }
+  ]
+}

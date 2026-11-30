@@ -29,6 +29,8 @@ pnpm lab routing-report results/adaptive-smoke
 
 The smoke plan runs the adaptive arm and all three fixed arms over a lookup, a commit-set comparison, and a verbose event rollup with 10- and 25-tool catalogs. The plan rotates the arm order and uses one new seed. Compare exact answers over all recorded matched groups. Compare measured tokens and time on jointly exact pairs and report the number of pairs. A single run per case checks the integration and provides a first descriptive result.
 
+The smoke plan is complete. [Results and all 24 traces](../recordings/m5-adaptive-smoke/README.md)
+
 ## Additional tests
 
 - Compare model-initiated search with host-side semantic preselection and progressive search with a separate exact schema read. Measure required-tool recall before inference and downstream exact accuracy on the live inventory and release ambiguities. [Semantic preselection](https://arxiv.org/abs/2505.03275) · [FastMCP Tool Search](https://gofastmcp.com/docs/servers/transforms/tool-search)
