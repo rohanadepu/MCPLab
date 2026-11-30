@@ -76,4 +76,4 @@ See the [45-scenario suite and matched controls](docs/search-vs-code-scenarios.m
 
 The matched MacBook retest includes 42 attempts with frozen plans, raw traces, accuracy results, and paired cost measurements. [Read the retest and download the recordings](recordings/m5-matched-study/README.md).
 
-The commerce and product analytics suite adds fourteen scenarios and a two-seed replication panel. [Business benchmark design](docs/business-generalization.md)
+The commerce and product analytics suite adds fourteen scenarios and a two-seed replication panel. [Business benchmark design](docs/business-generalization.md) · [76-trial results and recordings](recordings/m5-business-study/README.md)

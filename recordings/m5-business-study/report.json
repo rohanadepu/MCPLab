@@ -1,0 +1,3710 @@
+{
+  "formatVersion": 1,
+  "host": {
+    "cpu": "Apple M5",
+    "cores": 10,
+    "totalMemoryBytes": 25769803776,
+    "platform": "darwin",
+    "arch": "arm64",
+    "kernel": "27.0.0",
+    "node": "v24.22.3"
+  },
+  "runs": {
+    "breadth": {
+      "archive": "breadth.zip",
+      "source": {
+        "commit": "3b76a3780af33a5bbc7cbb60e97c7b4ab7dbbc02",
+        "dirty": false
+      },
+      "models": {
+        "qwen3.5:4b-q4_K_M": {
+          "runtime": "ollama",
+          "version": "0.40.19",
+          "name": "qwen3.5:4b-q4_K_M",
+          "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "size": 3324173934,
+          "details": {
+            "parameter_size": "4.2B",
+            "quantization_level": "Q4_K_M"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ],
+          "config": {
+            "model": "qwen3.5:4b-q4_K_M",
+            "context": 16384,
+            "maxOutput": 768,
+            "samplingSeed": 7,
+            "keepAlive": "15m",
+            "temperature": 0,
+            "think": false,
+            "truncate": false
+          },
+          "templateSha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+        }
+      },
+      "planned": 28,
+      "startedAt": "2026-11-30T03:34:48.913Z",
+      "endedAt": "2026-11-30T03:43:20.060Z",
+      "config": {
+        "version": 1,
+        "label": "M5 commerce and product analytics breadth",
+        "models": [
+          "qwen3.5:4b-q4_K_M"
+        ],
+        "tasks": [
+          "commerce-customer-tier",
+          "commerce-latest-shipment",
+          "commerce-order-subtotal",
+          "commerce-refund-ledger",
+          "commerce-stock-fanout",
+          "commerce-fulfillment-shortfall",
+          "commerce-order-status-audit",
+          "analytics-official-metric",
+          "analytics-named-experiment",
+          "analytics-signup-change",
+          "analytics-conversion-winner",
+          "analytics-signup-fanout",
+          "analytics-activations-compact",
+          "analytics-activations-verbose"
+        ],
+        "catalogSizes": [
+          25
+        ],
+        "seeds": [
+          7
+        ],
+        "repetitions": 1,
+        "context": 16384,
+        "maxOutput": 768,
+        "latencyMs": 0,
+        "schemaMode": "input-output",
+        "strategies": [
+          "search",
+          "code"
+        ]
+      },
+      "score": {
+        "pairs": 14,
+        "searchExact": 10,
+        "codeExact": 11,
+        "bothExact": 9,
+        "searchOnly": 1,
+        "codeOnly": 2,
+        "neither": 2,
+        "searchOutcomes": {
+          "exact": 10,
+          "incorrect_answer": 3,
+          "context_overflow": 1
+        },
+        "codeOutcomes": {
+          "exact": 11,
+          "incorrect_answer": 2,
+          "stalled_retries": 1
+        },
+        "searchMinusCodeWhenBothExact": {
+          "elapsedMs": {
+            "n": 9,
+            "median": -1166.648,
+            "searchLower": 7,
+            "codeLower": 2
+          },
+          "tokens": {
+            "n": 9,
+            "median": -1,
+            "searchLower": 5,
+            "codeLower": 4
+          },
+          "modelCalls": {
+            "n": 9,
+            "median": 0,
+            "searchLower": 2,
+            "codeLower": 1
+          },
+          "underlyingCalls": {
+            "n": 9,
+            "median": 0,
+            "searchLower": 0,
+            "codeLower": 1
+          },
+          "intermediateBytes": {
+            "n": 9,
+            "median": -3,
+            "searchLower": 5,
+            "codeLower": 1
+          }
+        }
+      }
+    },
+    "seed-catalog": {
+      "archive": "seed-catalog.zip",
+      "source": {
+        "commit": "3b76a3780af33a5bbc7cbb60e97c7b4ab7dbbc02",
+        "dirty": false
+      },
+      "models": {
+        "qwen3.5:4b-q4_K_M": {
+          "runtime": "ollama",
+          "version": "0.40.19",
+          "name": "qwen3.5:4b-q4_K_M",
+          "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "size": 3324173934,
+          "details": {
+            "parameter_size": "4.2B",
+            "quantization_level": "Q4_K_M"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ],
+          "config": {
+            "model": "qwen3.5:4b-q4_K_M",
+            "context": 16384,
+            "maxOutput": 768,
+            "samplingSeed": 42,
+            "keepAlive": "15m",
+            "temperature": 0,
+            "think": false,
+            "truncate": false
+          },
+          "templateSha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+        }
+      },
+      "planned": 20,
+      "startedAt": "2026-11-30T03:43:20.697Z",
+      "endedAt": "2026-11-30T03:50:17.538Z",
+      "config": {
+        "version": 1,
+        "label": "M5 business anchors on the second seed across catalogs",
+        "models": [
+          "qwen3.5:4b-q4_K_M"
+        ],
+        "tasks": [
+          "commerce-stock-fanout",
+          "commerce-refund-ledger",
+          "analytics-named-experiment",
+          "analytics-activations-verbose",
+          "analytics-activations-compact"
+        ],
+        "catalogSizes": [
+          25,
+          100
+        ],
+        "seeds": [
+          42
+        ],
+        "repetitions": 1,
+        "context": 16384,
+        "maxOutput": 768,
+        "latencyMs": 0,
+        "schemaMode": "input-output",
+        "strategies": [
+          "search",
+          "code"
+        ]
+      },
+      "score": {
+        "pairs": 10,
+        "searchExact": 5,
+        "codeExact": 8,
+        "bothExact": 5,
+        "searchOnly": 0,
+        "codeOnly": 3,
+        "neither": 2,
+        "searchOutcomes": {
+          "turn_budget": 3,
+          "exact": 5,
+          "context_overflow": 2
+        },
+        "codeOutcomes": {
+          "incorrect_answer": 1,
+          "exact": 8,
+          "turn_budget": 1
+        },
+        "searchMinusCodeWhenBothExact": {
+          "elapsedMs": {
+            "n": 5,
+            "median": -261.013,
+            "searchLower": 3,
+            "codeLower": 2
+          },
+          "tokens": {
+            "n": 5,
+            "median": 45,
+            "searchLower": 1,
+            "codeLower": 3
+          },
+          "modelCalls": {
+            "n": 5,
+            "median": 0,
+            "searchLower": 1,
+            "codeLower": 0
+          },
+          "underlyingCalls": {
+            "n": 5,
+            "median": 0,
+            "searchLower": 0,
+            "codeLower": 0
+          },
+          "intermediateBytes": {
+            "n": 5,
+            "median": -1,
+            "searchLower": 3,
+            "codeLower": 2
+          }
+        }
+      }
+    },
+    "catalog-control": {
+      "archive": "catalog-control.zip",
+      "source": {
+        "commit": "3b76a3780af33a5bbc7cbb60e97c7b4ab7dbbc02",
+        "dirty": false
+      },
+      "models": {
+        "qwen3.5:4b-q4_K_M": {
+          "runtime": "ollama",
+          "version": "0.40.19",
+          "name": "qwen3.5:4b-q4_K_M",
+          "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "size": 3324173934,
+          "details": {
+            "parameter_size": "4.2B",
+            "quantization_level": "Q4_K_M"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ],
+          "config": {
+            "model": "qwen3.5:4b-q4_K_M",
+            "context": 16384,
+            "maxOutput": 768,
+            "samplingSeed": 7,
+            "keepAlive": "15m",
+            "temperature": 0,
+            "think": false,
+            "truncate": false
+          },
+          "templateSha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+        }
+      },
+      "planned": 10,
+      "startedAt": "2026-11-30T03:50:18.182Z",
+      "endedAt": "2026-11-30T03:53:30.320Z",
+      "config": {
+        "version": 1,
+        "label": "M5 business anchors on the first seed at 100 tools",
+        "models": [
+          "qwen3.5:4b-q4_K_M"
+        ],
+        "tasks": [
+          "commerce-stock-fanout",
+          "commerce-refund-ledger",
+          "analytics-named-experiment",
+          "analytics-activations-verbose",
+          "analytics-activations-compact"
+        ],
+        "catalogSizes": [
+          100
+        ],
+        "seeds": [
+          7
+        ],
+        "repetitions": 1,
+        "context": 16384,
+        "maxOutput": 768,
+        "latencyMs": 0,
+        "schemaMode": "input-output",
+        "strategies": [
+          "search",
+          "code"
+        ]
+      },
+      "score": {
+        "pairs": 5,
+        "searchExact": 2,
+        "codeExact": 4,
+        "bothExact": 2,
+        "searchOnly": 0,
+        "codeOnly": 2,
+        "neither": 1,
+        "searchOutcomes": {
+          "incorrect_answer": 2,
+          "exact": 2,
+          "context_overflow": 1
+        },
+        "codeOutcomes": {
+          "turn_budget": 1,
+          "exact": 4
+        },
+        "searchMinusCodeWhenBothExact": {
+          "elapsedMs": {
+            "n": 2,
+            "median": 2132.279,
+            "searchLower": 0,
+            "codeLower": 2
+          },
+          "tokens": {
+            "n": 2,
+            "median": 1045.0,
+            "searchLower": 0,
+            "codeLower": 2
+          },
+          "modelCalls": {
+            "n": 2,
+            "median": 0.5,
+            "searchLower": 0,
+            "codeLower": 1
+          },
+          "underlyingCalls": {
+            "n": 2,
+            "median": 0.5,
+            "searchLower": 0,
+            "codeLower": 1
+          },
+          "intermediateBytes": {
+            "n": 2,
+            "median": 460.0,
+            "searchLower": 0,
+            "codeLower": 2
+          }
+        }
+      }
+    },
+    "checkpoint": {
+      "archive": "checkpoint.zip",
+      "source": {
+        "commit": "3b76a3780af33a5bbc7cbb60e97c7b4ab7dbbc02",
+        "dirty": false
+      },
+      "models": {
+        "qwen3.5:2b-q4_K_M": {
+          "runtime": "ollama",
+          "version": "0.40.19",
+          "name": "qwen3.5:2b-q4_K_M",
+          "digest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+          "size": 1945781358,
+          "details": {
+            "parameter_size": "1.9B",
+            "quantization_level": "Q4_K_M"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ],
+          "config": {
+            "model": "qwen3.5:2b-q4_K_M",
+            "context": 16384,
+            "maxOutput": 768,
+            "samplingSeed": 7,
+            "keepAlive": "15m",
+            "temperature": 0,
+            "think": false,
+            "truncate": false
+          },
+          "templateSha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+        }
+      },
+      "planned": 10,
+      "startedAt": "2026-11-30T03:53:30.954Z",
+      "endedAt": "2026-11-30T03:55:19.990Z",
+      "config": {
+        "version": 1,
+        "label": "M5 business anchors on the 2B checkpoint",
+        "models": [
+          "qwen3.5:2b-q4_K_M"
+        ],
+        "tasks": [
+          "commerce-refund-ledger",
+          "commerce-stock-fanout",
+          "analytics-activations-verbose",
+          "analytics-named-experiment",
+          "analytics-activations-compact"
+        ],
+        "catalogSizes": [
+          25
+        ],
+        "seeds": [
+          7
+        ],
+        "repetitions": 1,
+        "context": 16384,
+        "maxOutput": 768,
+        "latencyMs": 0,
+        "schemaMode": "input-output",
+        "strategies": [
+          "search",
+          "code"
+        ]
+      },
+      "score": {
+        "pairs": 5,
+        "searchExact": 2,
+        "codeExact": 3,
+        "bothExact": 1,
+        "searchOnly": 1,
+        "codeOnly": 2,
+        "neither": 1,
+        "searchOutcomes": {
+          "incorrect_answer": 2,
+          "exact": 2,
+          "context_overflow": 1
+        },
+        "codeOutcomes": {
+          "stalled_retries": 2,
+          "exact": 3
+        },
+        "searchMinusCodeWhenBothExact": {
+          "elapsedMs": {
+            "n": 1,
+            "median": -2628.749,
+            "searchLower": 1,
+            "codeLower": 0
+          },
+          "tokens": {
+            "n": 1,
+            "median": -288,
+            "searchLower": 1,
+            "codeLower": 0
+          },
+          "modelCalls": {
+            "n": 1,
+            "median": 0,
+            "searchLower": 0,
+            "codeLower": 0
+          },
+          "underlyingCalls": {
+            "n": 1,
+            "median": 0,
+            "searchLower": 0,
+            "codeLower": 0
+          },
+          "intermediateBytes": {
+            "n": 1,
+            "median": 44,
+            "searchLower": 0,
+            "codeLower": 1
+          }
+        }
+      }
+    },
+    "context": {
+      "archive": "context.zip",
+      "source": {
+        "commit": "3b76a3780af33a5bbc7cbb60e97c7b4ab7dbbc02",
+        "dirty": false
+      },
+      "models": {
+        "qwen3.5:4b-q4_K_M": {
+          "runtime": "ollama",
+          "version": "0.40.19",
+          "name": "qwen3.5:4b-q4_K_M",
+          "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "size": 3324173934,
+          "details": {
+            "parameter_size": "4.2B",
+            "quantization_level": "Q4_K_M"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ],
+          "config": {
+            "model": "qwen3.5:4b-q4_K_M",
+            "context": 32768,
+            "maxOutput": 768,
+            "samplingSeed": 7,
+            "keepAlive": "15m",
+            "temperature": 0,
+            "think": false,
+            "truncate": false
+          },
+          "templateSha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+        }
+      },
+      "planned": 8,
+      "startedAt": "2026-11-30T03:55:24.409Z",
+      "endedAt": "2026-11-30T04:00:07.519Z",
+      "config": {
+        "version": 1,
+        "label": "M5 analytics payload contrast with 32K context",
+        "models": [
+          "qwen3.5:4b-q4_K_M"
+        ],
+        "tasks": [
+          "analytics-activations-compact",
+          "analytics-activations-verbose"
+        ],
+        "catalogSizes": [
+          25
+        ],
+        "seeds": [
+          7,
+          42
+        ],
+        "repetitions": 1,
+        "context": 32768,
+        "maxOutput": 768,
+        "latencyMs": 0,
+        "schemaMode": "input-output",
+        "strategies": [
+          "search",
+          "code"
+        ]
+      },
+      "score": {
+        "pairs": 4,
+        "searchExact": 2,
+        "codeExact": 4,
+        "bothExact": 2,
+        "searchOnly": 0,
+        "codeOnly": 2,
+        "neither": 0,
+        "searchOutcomes": {
+          "incorrect_answer": 1,
+          "timeout": 1,
+          "exact": 2
+        },
+        "codeOutcomes": {
+          "exact": 4
+        },
+        "searchMinusCodeWhenBothExact": {
+          "elapsedMs": {
+            "n": 2,
+            "median": 44962.535,
+            "searchLower": 0,
+            "codeLower": 2
+          },
+          "tokens": {
+            "n": 2,
+            "median": 13924.0,
+            "searchLower": 0,
+            "codeLower": 2
+          },
+          "modelCalls": {
+            "n": 2,
+            "median": 0.0,
+            "searchLower": 0,
+            "codeLower": 0
+          },
+          "underlyingCalls": {
+            "n": 2,
+            "median": 0.0,
+            "searchLower": 0,
+            "codeLower": 0
+          },
+          "intermediateBytes": {
+            "n": 2,
+            "median": 74904.0,
+            "searchLower": 0,
+            "codeLower": 2
+          }
+        }
+      }
+    }
+  },
+  "breadthByDomain": {
+    "commerce": {
+      "pairs": 7,
+      "searchExact": 5,
+      "codeExact": 5,
+      "bothExact": 5,
+      "searchOnly": 0,
+      "codeOnly": 0,
+      "neither": 2,
+      "searchOutcomes": {
+        "exact": 5,
+        "incorrect_answer": 2
+      },
+      "codeOutcomes": {
+        "exact": 5,
+        "incorrect_answer": 1,
+        "stalled_retries": 1
+      },
+      "searchMinusCodeWhenBothExact": {
+        "elapsedMs": {
+          "n": 5,
+          "median": -345.849,
+          "searchLower": 3,
+          "codeLower": 2
+        },
+        "tokens": {
+          "n": 5,
+          "median": 34,
+          "searchLower": 1,
+          "codeLower": 4
+        },
+        "modelCalls": {
+          "n": 5,
+          "median": 0,
+          "searchLower": 0,
+          "codeLower": 1
+        },
+        "underlyingCalls": {
+          "n": 5,
+          "median": 0,
+          "searchLower": 0,
+          "codeLower": 1
+        },
+        "intermediateBytes": {
+          "n": 5,
+          "median": 0,
+          "searchLower": 2,
+          "codeLower": 1
+        }
+      }
+    },
+    "analytics": {
+      "pairs": 7,
+      "searchExact": 5,
+      "codeExact": 6,
+      "bothExact": 4,
+      "searchOnly": 1,
+      "codeOnly": 2,
+      "neither": 0,
+      "searchOutcomes": {
+        "exact": 5,
+        "incorrect_answer": 1,
+        "context_overflow": 1
+      },
+      "codeOutcomes": {
+        "exact": 6,
+        "incorrect_answer": 1
+      },
+      "searchMinusCodeWhenBothExact": {
+        "elapsedMs": {
+          "n": 4,
+          "median": -3327.014,
+          "searchLower": 4,
+          "codeLower": 0
+        },
+        "tokens": {
+          "n": 4,
+          "median": -1096.0,
+          "searchLower": 4,
+          "codeLower": 0
+        },
+        "modelCalls": {
+          "n": 4,
+          "median": -0.5,
+          "searchLower": 2,
+          "codeLower": 0
+        },
+        "underlyingCalls": {
+          "n": 4,
+          "median": 0.0,
+          "searchLower": 0,
+          "codeLower": 0
+        },
+        "intermediateBytes": {
+          "n": 4,
+          "median": -166.5,
+          "searchLower": 3,
+          "codeLower": 0
+        }
+      }
+    }
+  },
+  "anchorCells": [
+    {
+      "model": "qwen3.5:2b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "pairs": 5,
+      "searchExact": 2,
+      "codeExact": 3,
+      "bothExact": 1,
+      "searchOnly": 1,
+      "codeOnly": 2,
+      "neither": 1,
+      "searchOutcomes": {
+        "incorrect_answer": 2,
+        "exact": 2,
+        "context_overflow": 1
+      },
+      "codeOutcomes": {
+        "stalled_retries": 2,
+        "exact": 3
+      },
+      "searchMinusCodeWhenBothExact": {
+        "elapsedMs": {
+          "n": 1,
+          "median": -2628.749,
+          "searchLower": 1,
+          "codeLower": 0
+        },
+        "tokens": {
+          "n": 1,
+          "median": -288,
+          "searchLower": 1,
+          "codeLower": 0
+        },
+        "modelCalls": {
+          "n": 1,
+          "median": 0,
+          "searchLower": 0,
+          "codeLower": 0
+        },
+        "underlyingCalls": {
+          "n": 1,
+          "median": 0,
+          "searchLower": 0,
+          "codeLower": 0
+        },
+        "intermediateBytes": {
+          "n": 1,
+          "median": 44,
+          "searchLower": 0,
+          "codeLower": 1
+        }
+      }
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "pairs": 5,
+      "searchExact": 3,
+      "codeExact": 5,
+      "bothExact": 3,
+      "searchOnly": 0,
+      "codeOnly": 2,
+      "neither": 0,
+      "searchOutcomes": {
+        "exact": 3,
+        "incorrect_answer": 1,
+        "context_overflow": 1
+      },
+      "codeOutcomes": {
+        "exact": 5
+      },
+      "searchMinusCodeWhenBothExact": {
+        "elapsedMs": {
+          "n": 3,
+          "median": -345.849,
+          "searchLower": 2,
+          "codeLower": 1
+        },
+        "tokens": {
+          "n": 3,
+          "median": 34,
+          "searchLower": 1,
+          "codeLower": 2
+        },
+        "modelCalls": {
+          "n": 3,
+          "median": 0,
+          "searchLower": 1,
+          "codeLower": 1
+        },
+        "underlyingCalls": {
+          "n": 3,
+          "median": 0,
+          "searchLower": 0,
+          "codeLower": 1
+        },
+        "intermediateBytes": {
+          "n": 3,
+          "median": -6,
+          "searchLower": 2,
+          "codeLower": 1
+        }
+      }
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 100,
+      "pairs": 5,
+      "searchExact": 2,
+      "codeExact": 4,
+      "bothExact": 2,
+      "searchOnly": 0,
+      "codeOnly": 2,
+      "neither": 1,
+      "searchOutcomes": {
+        "incorrect_answer": 2,
+        "exact": 2,
+        "context_overflow": 1
+      },
+      "codeOutcomes": {
+        "turn_budget": 1,
+        "exact": 4
+      },
+      "searchMinusCodeWhenBothExact": {
+        "elapsedMs": {
+          "n": 2,
+          "median": 2132.279,
+          "searchLower": 0,
+          "codeLower": 2
+        },
+        "tokens": {
+          "n": 2,
+          "median": 1045.0,
+          "searchLower": 0,
+          "codeLower": 2
+        },
+        "modelCalls": {
+          "n": 2,
+          "median": 0.5,
+          "searchLower": 0,
+          "codeLower": 1
+        },
+        "underlyingCalls": {
+          "n": 2,
+          "median": 0.5,
+          "searchLower": 0,
+          "codeLower": 1
+        },
+        "intermediateBytes": {
+          "n": 2,
+          "median": 460.0,
+          "searchLower": 0,
+          "codeLower": 2
+        }
+      }
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 42,
+      "catalogSize": 25,
+      "pairs": 5,
+      "searchExact": 3,
+      "codeExact": 4,
+      "bothExact": 3,
+      "searchOnly": 0,
+      "codeOnly": 1,
+      "neither": 1,
+      "searchOutcomes": {
+        "turn_budget": 1,
+        "exact": 3,
+        "context_overflow": 1
+      },
+      "codeOutcomes": {
+        "incorrect_answer": 1,
+        "exact": 4
+      },
+      "searchMinusCodeWhenBothExact": {
+        "elapsedMs": {
+          "n": 3,
+          "median": -528.571,
+          "searchLower": 2,
+          "codeLower": 1
+        },
+        "tokens": {
+          "n": 3,
+          "median": 45,
+          "searchLower": 1,
+          "codeLower": 2
+        },
+        "modelCalls": {
+          "n": 3,
+          "median": 0,
+          "searchLower": 1,
+          "codeLower": 0
+        },
+        "underlyingCalls": {
+          "n": 3,
+          "median": 0,
+          "searchLower": 0,
+          "codeLower": 0
+        },
+        "intermediateBytes": {
+          "n": 3,
+          "median": -1,
+          "searchLower": 2,
+          "codeLower": 1
+        }
+      }
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 42,
+      "catalogSize": 100,
+      "pairs": 5,
+      "searchExact": 2,
+      "codeExact": 4,
+      "bothExact": 2,
+      "searchOnly": 0,
+      "codeOnly": 2,
+      "neither": 1,
+      "searchOutcomes": {
+        "turn_budget": 2,
+        "exact": 2,
+        "context_overflow": 1
+      },
+      "codeOutcomes": {
+        "turn_budget": 1,
+        "exact": 4
+      },
+      "searchMinusCodeWhenBothExact": {
+        "elapsedMs": {
+          "n": 2,
+          "median": 11112.626,
+          "searchLower": 1,
+          "codeLower": 1
+        },
+        "tokens": {
+          "n": 2,
+          "median": 1582.5,
+          "searchLower": 0,
+          "codeLower": 1
+        },
+        "modelCalls": {
+          "n": 2,
+          "median": 0.0,
+          "searchLower": 0,
+          "codeLower": 0
+        },
+        "underlyingCalls": {
+          "n": 2,
+          "median": 0.0,
+          "searchLower": 0,
+          "codeLower": 0
+        },
+        "intermediateBytes": {
+          "n": 2,
+          "median": 3897.0,
+          "searchLower": 1,
+          "codeLower": 1
+        }
+      }
+    }
+  ],
+  "anchorScenarios": {
+    "commerce-stock-fanout": {
+      "pairs": 5,
+      "searchExact": 2,
+      "codeExact": 1,
+      "bothExact": 1,
+      "searchOnly": 1,
+      "codeOnly": 0,
+      "neither": 3,
+      "searchOutcomes": {
+        "exact": 2,
+        "turn_budget": 2,
+        "incorrect_answer": 1
+      },
+      "codeOutcomes": {
+        "exact": 1,
+        "incorrect_answer": 1,
+        "turn_budget": 2,
+        "stalled_retries": 1
+      },
+      "searchMinusCodeWhenBothExact": {
+        "elapsedMs": {
+          "n": 1,
+          "median": 23734.453,
+          "searchLower": 0,
+          "codeLower": 1
+        },
+        "tokens": {
+          "n": 1,
+          "median": 13138,
+          "searchLower": 0,
+          "codeLower": 1
+        },
+        "modelCalls": {
+          "n": 1,
+          "median": 4,
+          "searchLower": 0,
+          "codeLower": 1
+        },
+        "underlyingCalls": {
+          "n": 1,
+          "median": 5,
+          "searchLower": 0,
+          "codeLower": 1
+        },
+        "intermediateBytes": {
+          "n": 1,
+          "median": 3779,
+          "searchLower": 0,
+          "codeLower": 1
+        }
+      }
+    },
+    "commerce-refund-ledger": {
+      "pairs": 5,
+      "searchExact": 4,
+      "codeExact": 4,
+      "bothExact": 4,
+      "searchOnly": 0,
+      "codeOnly": 0,
+      "neither": 1,
+      "searchOutcomes": {
+        "exact": 4,
+        "incorrect_answer": 1
+      },
+      "codeOutcomes": {
+        "exact": 4,
+        "stalled_retries": 1
+      },
+      "searchMinusCodeWhenBothExact": {
+        "elapsedMs": {
+          "n": 4,
+          "median": -303.431,
+          "searchLower": 3,
+          "codeLower": 1
+        },
+        "tokens": {
+          "n": 4,
+          "median": 35.0,
+          "searchLower": 0,
+          "codeLower": 3
+        },
+        "modelCalls": {
+          "n": 4,
+          "median": 0.0,
+          "searchLower": 0,
+          "codeLower": 0
+        },
+        "underlyingCalls": {
+          "n": 4,
+          "median": 0.0,
+          "searchLower": 0,
+          "codeLower": 0
+        },
+        "intermediateBytes": {
+          "n": 4,
+          "median": -3.5,
+          "searchLower": 3,
+          "codeLower": 1
+        }
+      }
+    },
+    "analytics-named-experiment": {
+      "pairs": 5,
+      "searchExact": 4,
+      "codeExact": 5,
+      "bothExact": 4,
+      "searchOnly": 0,
+      "codeOnly": 1,
+      "neither": 0,
+      "searchOutcomes": {
+        "exact": 4,
+        "turn_budget": 1
+      },
+      "codeOutcomes": {
+        "exact": 5
+      },
+      "searchMinusCodeWhenBothExact": {
+        "elapsedMs": {
+          "n": 4,
+          "median": -3440.975,
+          "searchLower": 3,
+          "codeLower": 1
+        },
+        "tokens": {
+          "n": 4,
+          "median": -2487.5,
+          "searchLower": 3,
+          "codeLower": 1
+        },
+        "modelCalls": {
+          "n": 4,
+          "median": -1.0,
+          "searchLower": 2,
+          "codeLower": 1
+        },
+        "underlyingCalls": {
+          "n": 4,
+          "median": 0.0,
+          "searchLower": 0,
+          "codeLower": 1
+        },
+        "intermediateBytes": {
+          "n": 4,
+          "median": -413.5,
+          "searchLower": 2,
+          "codeLower": 2
+        }
+      }
+    },
+    "analytics-activations-verbose": {
+      "pairs": 5,
+      "searchExact": 0,
+      "codeExact": 5,
+      "bothExact": 0,
+      "searchOnly": 0,
+      "codeOnly": 5,
+      "neither": 0,
+      "searchOutcomes": {
+        "context_overflow": 5
+      },
+      "codeOutcomes": {
+        "exact": 5
+      },
+      "searchMinusCodeWhenBothExact": {
+        "elapsedMs": {
+          "n": 0,
+          "median": null,
+          "searchLower": 0,
+          "codeLower": 0
+        },
+        "tokens": {
+          "n": 0,
+          "median": null,
+          "searchLower": 0,
+          "codeLower": 0
+        },
+        "modelCalls": {
+          "n": 0,
+          "median": null,
+          "searchLower": 0,
+          "codeLower": 0
+        },
+        "underlyingCalls": {
+          "n": 0,
+          "median": null,
+          "searchLower": 0,
+          "codeLower": 0
+        },
+        "intermediateBytes": {
+          "n": 0,
+          "median": null,
+          "searchLower": 0,
+          "codeLower": 0
+        }
+      }
+    },
+    "analytics-activations-compact": {
+      "pairs": 5,
+      "searchExact": 2,
+      "codeExact": 5,
+      "bothExact": 2,
+      "searchOnly": 0,
+      "codeOnly": 3,
+      "neither": 0,
+      "searchOutcomes": {
+        "incorrect_answer": 3,
+        "exact": 2
+      },
+      "codeOutcomes": {
+        "exact": 5
+      },
+      "searchMinusCodeWhenBothExact": {
+        "elapsedMs": {
+          "n": 2,
+          "median": 21068.736,
+          "searchLower": 0,
+          "codeLower": 2
+        },
+        "tokens": {
+          "n": 2,
+          "median": 3167.0,
+          "searchLower": 0,
+          "codeLower": 2
+        },
+        "modelCalls": {
+          "n": 2,
+          "median": 0.0,
+          "searchLower": 0,
+          "codeLower": 0
+        },
+        "underlyingCalls": {
+          "n": 2,
+          "median": 0.0,
+          "searchLower": 0,
+          "codeLower": 0
+        },
+        "intermediateBytes": {
+          "n": 2,
+          "median": 7800.0,
+          "searchLower": 0,
+          "codeLower": 2
+        }
+      }
+    }
+  },
+  "contextComparison": [
+    {
+      "seed": 7,
+      "taskId": "analytics-activations-compact",
+      "context16k": {
+        "taskId": "analytics-activations-compact",
+        "taskFamily": "Payload pressure",
+        "model": "qwen3.5:4b-q4_K_M",
+        "seed": 7,
+        "catalogSize": 25,
+        "run": "breadth",
+        "pairId": "pair-13",
+        "searchFirst": true,
+        "context": 16384,
+        "expected": {
+          "counts": {
+            "cohort-1-1": 12,
+            "cohort-1-2": 6,
+            "cohort-2-1": 6,
+            "cohort-2-2": 12
+          }
+        },
+        "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "search": {
+          "trial": "trial-0025",
+          "exact": false,
+          "outcome": "incorrect_answer",
+          "partial": 0.75,
+          "answerFormat": "native",
+          "failure": null,
+          "elapsedMs": 33399.987,
+          "tokens": 8357,
+          "modelCalls": 3,
+          "underlyingCalls": 4,
+          "sandboxErrors": 0,
+          "intermediateBytes": 8248,
+          "requiredToolsNeverRevealed": [],
+          "requiredToolsWithoutSuccess": [],
+          "guestErrorCodes": {}
+        },
+        "code": {
+          "trial": "trial-0026",
+          "exact": true,
+          "outcome": "exact",
+          "partial": 1,
+          "answerFormat": "native",
+          "failure": null,
+          "elapsedMs": 13309.281,
+          "tokens": 5143,
+          "modelCalls": 3,
+          "underlyingCalls": 4,
+          "sandboxErrors": 0,
+          "intermediateBytes": 425,
+          "requiredToolsNeverRevealed": [],
+          "requiredToolsWithoutSuccess": [],
+          "guestErrorCodes": {}
+        }
+      },
+      "context32k": {
+        "taskId": "analytics-activations-compact",
+        "taskFamily": "Payload pressure",
+        "model": "qwen3.5:4b-q4_K_M",
+        "seed": 7,
+        "catalogSize": 25,
+        "run": "context",
+        "pairId": "pair-1",
+        "searchFirst": true,
+        "context": 32768,
+        "expected": {
+          "counts": {
+            "cohort-1-1": 12,
+            "cohort-1-2": 6,
+            "cohort-2-1": 6,
+            "cohort-2-2": 12
+          }
+        },
+        "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "search": {
+          "trial": "trial-0001",
+          "exact": false,
+          "outcome": "incorrect_answer",
+          "partial": 0.75,
+          "answerFormat": "native",
+          "failure": null,
+          "elapsedMs": 34695.865,
+          "tokens": 8357,
+          "modelCalls": 3,
+          "underlyingCalls": 4,
+          "sandboxErrors": 0,
+          "intermediateBytes": 8248,
+          "requiredToolsNeverRevealed": [],
+          "requiredToolsWithoutSuccess": [],
+          "guestErrorCodes": {}
+        },
+        "code": {
+          "trial": "trial-0002",
+          "exact": true,
+          "outcome": "exact",
+          "partial": 1,
+          "answerFormat": "native",
+          "failure": null,
+          "elapsedMs": 14046.495,
+          "tokens": 5143,
+          "modelCalls": 3,
+          "underlyingCalls": 4,
+          "sandboxErrors": 0,
+          "intermediateBytes": 425,
+          "requiredToolsNeverRevealed": [],
+          "requiredToolsWithoutSuccess": [],
+          "guestErrorCodes": {}
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "taskId": "analytics-activations-verbose",
+      "context16k": {
+        "taskId": "analytics-activations-verbose",
+        "taskFamily": "Payload pressure",
+        "model": "qwen3.5:4b-q4_K_M",
+        "seed": 7,
+        "catalogSize": 25,
+        "run": "breadth",
+        "pairId": "pair-14",
+        "searchFirst": false,
+        "context": 16384,
+        "expected": {
+          "counts": {
+            "cohort-1-1": 12,
+            "cohort-1-2": 6,
+            "cohort-2-1": 6,
+            "cohort-2-2": 12
+          }
+        },
+        "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "code": {
+          "trial": "trial-0027",
+          "exact": true,
+          "outcome": "exact",
+          "partial": 1,
+          "answerFormat": "native",
+          "failure": null,
+          "elapsedMs": 8752.017,
+          "tokens": 5143,
+          "modelCalls": 3,
+          "underlyingCalls": 4,
+          "sandboxErrors": 0,
+          "intermediateBytes": 425,
+          "requiredToolsNeverRevealed": [],
+          "requiredToolsWithoutSuccess": [],
+          "guestErrorCodes": {}
+        },
+        "search": {
+          "trial": "trial-0028",
+          "exact": false,
+          "outcome": "context_overflow",
+          "partial": 0,
+          "answerFormat": null,
+          "failure": "Ollama /api/chat returned HTTP 400: {\"error\":\"request (26745 tokens) exceeds the available context size (16384 tokens), try increasing it\"}",
+          "elapsedMs": 10354.351,
+          "tokens": null,
+          "modelCalls": 3,
+          "underlyingCalls": 4,
+          "sandboxErrors": 0,
+          "intermediateBytes": 142456,
+          "requiredToolsNeverRevealed": [],
+          "requiredToolsWithoutSuccess": [],
+          "guestErrorCodes": {}
+        }
+      },
+      "context32k": {
+        "taskId": "analytics-activations-verbose",
+        "taskFamily": "Payload pressure",
+        "model": "qwen3.5:4b-q4_K_M",
+        "seed": 7,
+        "catalogSize": 25,
+        "run": "context",
+        "pairId": "pair-2",
+        "searchFirst": false,
+        "context": 32768,
+        "expected": {
+          "counts": {
+            "cohort-1-1": 12,
+            "cohort-1-2": 6,
+            "cohort-2-1": 6,
+            "cohort-2-2": 12
+          }
+        },
+        "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "code": {
+          "trial": "trial-0003",
+          "exact": true,
+          "outcome": "exact",
+          "partial": 1,
+          "answerFormat": "native",
+          "failure": null,
+          "elapsedMs": 9428.604,
+          "tokens": 5143,
+          "modelCalls": 3,
+          "underlyingCalls": 4,
+          "sandboxErrors": 0,
+          "intermediateBytes": 425,
+          "requiredToolsNeverRevealed": [],
+          "requiredToolsWithoutSuccess": [],
+          "guestErrorCodes": {}
+        },
+        "search": {
+          "trial": "trial-0004",
+          "exact": false,
+          "outcome": "timeout",
+          "partial": 0,
+          "answerFormat": null,
+          "failure": "The operation was aborted due to timeout",
+          "elapsedMs": 90008.623,
+          "tokens": null,
+          "modelCalls": 3,
+          "underlyingCalls": 4,
+          "sandboxErrors": 0,
+          "intermediateBytes": 142456,
+          "requiredToolsNeverRevealed": [],
+          "requiredToolsWithoutSuccess": [],
+          "guestErrorCodes": {}
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "taskId": "analytics-activations-compact",
+      "context16k": {
+        "taskId": "analytics-activations-compact",
+        "taskFamily": "Payload pressure",
+        "model": "qwen3.5:4b-q4_K_M",
+        "seed": 42,
+        "catalogSize": 25,
+        "run": "seed-catalog",
+        "pairId": "pair-5",
+        "searchFirst": true,
+        "context": 16384,
+        "expected": {
+          "counts": {
+            "cohort-1-1": 6,
+            "cohort-1-2": 12,
+            "cohort-2-1": 6,
+            "cohort-2-2": 6
+          }
+        },
+        "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "search": {
+          "trial": "trial-0009",
+          "exact": true,
+          "outcome": "exact",
+          "partial": 1,
+          "answerFormat": "native",
+          "failure": null,
+          "elapsedMs": 29438.945,
+          "tokens": 7110,
+          "modelCalls": 3,
+          "underlyingCalls": 4,
+          "sandboxErrors": 0,
+          "intermediateBytes": 8234,
+          "requiredToolsNeverRevealed": [],
+          "requiredToolsWithoutSuccess": [],
+          "guestErrorCodes": {}
+        },
+        "code": {
+          "trial": "trial-0010",
+          "exact": true,
+          "outcome": "exact",
+          "partial": 1,
+          "answerFormat": "native",
+          "failure": null,
+          "elapsedMs": 9787.736,
+          "tokens": 3941,
+          "modelCalls": 3,
+          "underlyingCalls": 4,
+          "sandboxErrors": 0,
+          "intermediateBytes": 434,
+          "requiredToolsNeverRevealed": [],
+          "requiredToolsWithoutSuccess": [],
+          "guestErrorCodes": {}
+        }
+      },
+      "context32k": {
+        "taskId": "analytics-activations-compact",
+        "taskFamily": "Payload pressure",
+        "model": "qwen3.5:4b-q4_K_M",
+        "seed": 42,
+        "catalogSize": 25,
+        "run": "context",
+        "pairId": "pair-3",
+        "searchFirst": true,
+        "context": 32768,
+        "expected": {
+          "counts": {
+            "cohort-1-1": 6,
+            "cohort-1-2": 12,
+            "cohort-2-1": 6,
+            "cohort-2-2": 6
+          }
+        },
+        "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "search": {
+          "trial": "trial-0005",
+          "exact": true,
+          "outcome": "exact",
+          "partial": 1,
+          "answerFormat": "native",
+          "failure": null,
+          "elapsedMs": 33565.782,
+          "tokens": 7110,
+          "modelCalls": 3,
+          "underlyingCalls": 4,
+          "sandboxErrors": 0,
+          "intermediateBytes": 8234,
+          "requiredToolsNeverRevealed": [],
+          "requiredToolsWithoutSuccess": [],
+          "guestErrorCodes": {}
+        },
+        "code": {
+          "trial": "trial-0006",
+          "exact": true,
+          "outcome": "exact",
+          "partial": 1,
+          "answerFormat": "native",
+          "failure": null,
+          "elapsedMs": 12677.421,
+          "tokens": 3941,
+          "modelCalls": 3,
+          "underlyingCalls": 4,
+          "sandboxErrors": 0,
+          "intermediateBytes": 434,
+          "requiredToolsNeverRevealed": [],
+          "requiredToolsWithoutSuccess": [],
+          "guestErrorCodes": {}
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "taskId": "analytics-activations-verbose",
+      "context16k": {
+        "taskId": "analytics-activations-verbose",
+        "taskFamily": "Payload pressure",
+        "model": "qwen3.5:4b-q4_K_M",
+        "seed": 42,
+        "catalogSize": 25,
+        "run": "seed-catalog",
+        "pairId": "pair-4",
+        "searchFirst": false,
+        "context": 16384,
+        "expected": {
+          "counts": {
+            "cohort-1-1": 6,
+            "cohort-1-2": 12,
+            "cohort-2-1": 6,
+            "cohort-2-2": 6
+          }
+        },
+        "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "code": {
+          "trial": "trial-0007",
+          "exact": true,
+          "outcome": "exact",
+          "partial": 1,
+          "answerFormat": "native",
+          "failure": null,
+          "elapsedMs": 11908.322,
+          "tokens": 3941,
+          "modelCalls": 3,
+          "underlyingCalls": 4,
+          "sandboxErrors": 0,
+          "intermediateBytes": 434,
+          "requiredToolsNeverRevealed": [],
+          "requiredToolsWithoutSuccess": [],
+          "guestErrorCodes": {}
+        },
+        "search": {
+          "trial": "trial-0008",
+          "exact": false,
+          "outcome": "context_overflow",
+          "partial": 0,
+          "answerFormat": null,
+          "failure": "Ollama /api/chat returned HTTP 400: {\"error\":\"request (26127 tokens) exceeds the available context size (16384 tokens), try increasing it\"}",
+          "elapsedMs": 10302.17,
+          "tokens": null,
+          "modelCalls": 3,
+          "underlyingCalls": 4,
+          "sandboxErrors": 0,
+          "intermediateBytes": 142442,
+          "requiredToolsNeverRevealed": [],
+          "requiredToolsWithoutSuccess": [],
+          "guestErrorCodes": {}
+        }
+      },
+      "context32k": {
+        "taskId": "analytics-activations-verbose",
+        "taskFamily": "Payload pressure",
+        "model": "qwen3.5:4b-q4_K_M",
+        "seed": 42,
+        "catalogSize": 25,
+        "run": "context",
+        "pairId": "pair-4",
+        "searchFirst": false,
+        "context": 32768,
+        "expected": {
+          "counts": {
+            "cohort-1-1": 6,
+            "cohort-1-2": 12,
+            "cohort-2-1": 6,
+            "cohort-2-2": 6
+          }
+        },
+        "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "code": {
+          "trial": "trial-0007",
+          "exact": true,
+          "outcome": "exact",
+          "partial": 1,
+          "answerFormat": "native",
+          "failure": null,
+          "elapsedMs": 9177.087,
+          "tokens": 3941,
+          "modelCalls": 3,
+          "underlyingCalls": 4,
+          "sandboxErrors": 0,
+          "intermediateBytes": 434,
+          "requiredToolsNeverRevealed": [],
+          "requiredToolsWithoutSuccess": [],
+          "guestErrorCodes": {}
+        },
+        "search": {
+          "trial": "trial-0008",
+          "exact": true,
+          "outcome": "exact",
+          "partial": 1,
+          "answerFormat": "native",
+          "failure": null,
+          "elapsedMs": 78213.796,
+          "tokens": 28620,
+          "modelCalls": 3,
+          "underlyingCalls": 4,
+          "sandboxErrors": 0,
+          "intermediateBytes": 142442,
+          "requiredToolsNeverRevealed": [],
+          "requiredToolsWithoutSuccess": [],
+          "guestErrorCodes": {}
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "taskId": "commerce-customer-tier",
+      "taskFamily": "Ambiguous discovery",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "breadth",
+      "pairId": "pair-1",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "tier": "partner",
+        "region": "central"
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "search": {
+        "trial": "trial-0001",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 7360.376,
+        "tokens": 4100,
+        "modelCalls": 3,
+        "underlyingCalls": 1,
+        "sandboxErrors": 0,
+        "intermediateBytes": 386,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0002",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 6686.338,
+        "tokens": 4063,
+        "modelCalls": 3,
+        "underlyingCalls": 1,
+        "sandboxErrors": 0,
+        "intermediateBytes": 386,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "commerce-latest-shipment",
+      "taskFamily": "Lookup",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "breadth",
+      "pairId": "pair-2",
+      "searchFirst": false,
+      "context": 16384,
+      "expected": {
+        "orderId": "order-1-7",
+        "date": "2026-11-29"
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "code": {
+        "trial": "trial-0003",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 9165.054,
+        "tokens": 4928,
+        "modelCalls": 3,
+        "underlyingCalls": 1,
+        "sandboxErrors": 0,
+        "intermediateBytes": 549,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "search": {
+        "trial": "trial-0004",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 8799.7,
+        "tokens": 4927,
+        "modelCalls": 3,
+        "underlyingCalls": 1,
+        "sandboxErrors": 0,
+        "intermediateBytes": 380,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "commerce-order-subtotal",
+      "taskFamily": "Joins and aggregation",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "breadth",
+      "pairId": "pair-3",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "subtotalCents": 16840
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "search": {
+        "trial": "trial-0005",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 9119.971,
+        "tokens": 4613,
+        "modelCalls": 3,
+        "underlyingCalls": 1,
+        "sandboxErrors": 0,
+        "intermediateBytes": 570,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0006",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 10286.619,
+        "tokens": 4580,
+        "modelCalls": 3,
+        "underlyingCalls": 1,
+        "sandboxErrors": 0,
+        "intermediateBytes": 570,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "commerce-refund-ledger",
+      "taskFamily": "Joins and aggregation",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "breadth",
+      "pairId": "pair-4",
+      "searchFirst": false,
+      "context": 16384,
+      "expected": {
+        "subtotalCents": 15405,
+        "issuedRefundCents": 1070,
+        "netCents": 14335
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "code": {
+        "trial": "trial-0007",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 14082.717,
+        "tokens": 5209,
+        "modelCalls": 3,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 740,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "search": {
+        "trial": "trial-0008",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 13736.868,
+        "tokens": 5243,
+        "modelCalls": 3,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 734,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "commerce-stock-fanout",
+      "taskFamily": "Fan-out",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "breadth",
+      "pairId": "pair-5",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "available": {
+          "mug-blue": 26,
+          "tote-olive": 13
+        }
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "search": {
+        "trial": "trial-0009",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 39042.613,
+        "tokens": 18207,
+        "modelCalls": 7,
+        "underlyingCalls": 9,
+        "sandboxErrors": 0,
+        "intermediateBytes": 4461,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0010",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 15308.16,
+        "tokens": 5069,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 682,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "commerce-fulfillment-shortfall",
+      "taskFamily": "Dependencies",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "breadth",
+      "pairId": "pair-6",
+      "searchFirst": false,
+      "context": 16384,
+      "expected": {
+        "shortfallSkus": [
+          "tote-olive"
+        ]
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "code": {
+        "trial": "trial-0011",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "partial": 0,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 31845.67,
+        "tokens": 13182,
+        "modelCalls": 6,
+        "underlyingCalls": 6,
+        "sandboxErrors": 1,
+        "intermediateBytes": 2936,
+        "requiredToolsNeverRevealed": [
+          "get_stock_level"
+        ],
+        "requiredToolsWithoutSuccess": [
+          "get_stock_level"
+        ],
+        "guestErrorCodes": {
+          "invalid_arguments": 1
+        }
+      },
+      "search": {
+        "trial": "trial-0012",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "partial": 0,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 31548.787,
+        "tokens": 13038,
+        "modelCalls": 6,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 2785,
+        "requiredToolsNeverRevealed": [
+          "get_stock_level"
+        ],
+        "requiredToolsWithoutSuccess": [
+          "get_stock_level"
+        ],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "commerce-order-status-audit",
+      "taskFamily": "Pagination",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "breadth",
+      "pairId": "pair-7",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "paid": 3,
+        "shipped": 2,
+        "canceled": 2
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "search": {
+        "trial": "trial-0013",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "partial": 0.6666666666666666,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 16102.737,
+        "tokens": 9374,
+        "modelCalls": 5,
+        "underlyingCalls": 3,
+        "sandboxErrors": 0,
+        "intermediateBytes": 1775,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0014",
+        "exact": false,
+        "outcome": "stalled_retries",
+        "partial": 0,
+        "answerFormat": null,
+        "failure": null,
+        "elapsedMs": 49247.646,
+        "tokens": 14019,
+        "modelCalls": 6,
+        "underlyingCalls": 3,
+        "sandboxErrors": 5,
+        "intermediateBytes": 2745,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [
+          "list_orders"
+        ],
+        "guestErrorCodes": {
+          "invalid_arguments": 3,
+          "duplicate_script": 2
+        }
+      }
+    },
+    {
+      "taskId": "analytics-official-metric",
+      "taskFamily": "Ambiguous discovery",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "breadth",
+      "pairId": "pair-8",
+      "searchFirst": false,
+      "context": 16384,
+      "expected": {
+        "numerator": "activated_sessions",
+        "denominator": "eligible_sessions"
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "code": {
+        "trial": "trial-0015",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 10542.104,
+        "tokens": 6779,
+        "modelCalls": 4,
+        "underlyingCalls": 1,
+        "sandboxErrors": 0,
+        "intermediateBytes": 781,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "search": {
+        "trial": "trial-0016",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 8282.06,
+        "tokens": 4616,
+        "modelCalls": 3,
+        "underlyingCalls": 1,
+        "sandboxErrors": 0,
+        "intermediateBytes": 451,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-named-experiment",
+      "taskFamily": "Dependencies",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "breadth",
+      "pairId": "pair-9",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "experimentId": "exp-1",
+        "controlCohortId": "cohort-1-1"
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "search": {
+        "trial": "trial-0017",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 11341.67,
+        "tokens": 7074,
+        "modelCalls": 4,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 776,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0018",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 15735.653,
+        "tokens": 11761,
+        "modelCalls": 6,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 1647,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-signup-change",
+      "taskFamily": "Joins and aggregation",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "breadth",
+      "pairId": "pair-10",
+      "searchFirst": false,
+      "context": 16384,
+      "expected": {
+        "change": 8
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "code": {
+        "trial": "trial-0019",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 15586.318,
+        "tokens": 5298,
+        "modelCalls": 3,
+        "underlyingCalls": 1,
+        "sandboxErrors": 0,
+        "intermediateBytes": 544,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "search": {
+        "trial": "trial-0020",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 13733.263,
+        "tokens": 5272,
+        "modelCalls": 3,
+        "underlyingCalls": 1,
+        "sandboxErrors": 0,
+        "intermediateBytes": 544,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-conversion-winner",
+      "taskFamily": "Joins and aggregation",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "breadth",
+      "pairId": "pair-11",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "winner": "cohort-1-1"
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "search": {
+        "trial": "trial-0021",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 24120.694,
+        "tokens": 6526,
+        "modelCalls": 3,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 826,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0022",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 30309.661,
+        "tokens": 6555,
+        "modelCalls": 3,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 829,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-signup-fanout",
+      "taskFamily": "Fan-out",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "breadth",
+      "pairId": "pair-12",
+      "searchFirst": false,
+      "context": 16384,
+      "expected": {
+        "totals": {
+          "cohort-1-1": 69,
+          "cohort-1-2": 70,
+          "cohort-2-1": 51,
+          "cohort-2-2": 72
+        }
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "code": {
+        "trial": "trial-0023",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "partial": 0,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 18945.551,
+        "tokens": 5586,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 336,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "search": {
+        "trial": "trial-0024",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 34294.204,
+        "tokens": 6501,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 1276,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-activations-compact",
+      "taskFamily": "Payload pressure",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "breadth",
+      "pairId": "pair-13",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 12,
+          "cohort-1-2": 6,
+          "cohort-2-1": 6,
+          "cohort-2-2": 12
+        }
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "search": {
+        "trial": "trial-0025",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "partial": 0.75,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 33399.987,
+        "tokens": 8357,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 8248,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0026",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 13309.281,
+        "tokens": 5143,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 425,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-activations-verbose",
+      "taskFamily": "Payload pressure",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "breadth",
+      "pairId": "pair-14",
+      "searchFirst": false,
+      "context": 16384,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 12,
+          "cohort-1-2": 6,
+          "cohort-2-1": 6,
+          "cohort-2-2": 12
+        }
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "code": {
+        "trial": "trial-0027",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 8752.017,
+        "tokens": 5143,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 425,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "search": {
+        "trial": "trial-0028",
+        "exact": false,
+        "outcome": "context_overflow",
+        "partial": 0,
+        "answerFormat": null,
+        "failure": "Ollama /api/chat returned HTTP 400: {\"error\":\"request (26745 tokens) exceeds the available context size (16384 tokens), try increasing it\"}",
+        "elapsedMs": 10354.351,
+        "tokens": null,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 142456,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "commerce-stock-fanout",
+      "taskFamily": "Fan-out",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 42,
+      "catalogSize": 25,
+      "run": "seed-catalog",
+      "pairId": "pair-1",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "available": {
+          "mug-blue": 27,
+          "tote-olive": 17
+        }
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "search": {
+        "trial": "trial-0001",
+        "exact": false,
+        "outcome": "turn_budget",
+        "partial": 0,
+        "answerFormat": null,
+        "failure": null,
+        "elapsedMs": 63147.124,
+        "tokens": 22115,
+        "modelCalls": 8,
+        "underlyingCalls": 10,
+        "sandboxErrors": 0,
+        "intermediateBytes": 5498,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0002",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "partial": 0,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 16275.381,
+        "tokens": 5002,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 492,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "commerce-refund-ledger",
+      "taskFamily": "Joins and aggregation",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 42,
+      "catalogSize": 25,
+      "run": "seed-catalog",
+      "pairId": "pair-2",
+      "searchFirst": false,
+      "context": 16384,
+      "expected": {
+        "subtotalCents": 15970,
+        "issuedRefundCents": 1070,
+        "netCents": 14900
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "code": {
+        "trial": "trial-0003",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 18086.961,
+        "tokens": 5198,
+        "modelCalls": 3,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 735,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "search": {
+        "trial": "trial-0004",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 17558.39,
+        "tokens": 5243,
+        "modelCalls": 3,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 734,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-named-experiment",
+      "taskFamily": "Dependencies",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 42,
+      "catalogSize": 25,
+      "run": "seed-catalog",
+      "pairId": "pair-3",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "experimentId": "exp-1",
+        "controlCohortId": "cohort-1-1"
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "search": {
+        "trial": "trial-0005",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 10952.311,
+        "tokens": 7074,
+        "modelCalls": 4,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 776,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0006",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 15205.511,
+        "tokens": 11761,
+        "modelCalls": 6,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 1647,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-activations-verbose",
+      "taskFamily": "Payload pressure",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 42,
+      "catalogSize": 25,
+      "run": "seed-catalog",
+      "pairId": "pair-4",
+      "searchFirst": false,
+      "context": 16384,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 6,
+          "cohort-1-2": 12,
+          "cohort-2-1": 6,
+          "cohort-2-2": 6
+        }
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "code": {
+        "trial": "trial-0007",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 11908.322,
+        "tokens": 3941,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 434,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "search": {
+        "trial": "trial-0008",
+        "exact": false,
+        "outcome": "context_overflow",
+        "partial": 0,
+        "answerFormat": null,
+        "failure": "Ollama /api/chat returned HTTP 400: {\"error\":\"request (26127 tokens) exceeds the available context size (16384 tokens), try increasing it\"}",
+        "elapsedMs": 10302.17,
+        "tokens": null,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 142442,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-activations-compact",
+      "taskFamily": "Payload pressure",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 42,
+      "catalogSize": 25,
+      "run": "seed-catalog",
+      "pairId": "pair-5",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 6,
+          "cohort-1-2": 12,
+          "cohort-2-1": 6,
+          "cohort-2-2": 6
+        }
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "search": {
+        "trial": "trial-0009",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 29438.945,
+        "tokens": 7110,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 8234,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0010",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 9787.736,
+        "tokens": 3941,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 434,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "commerce-stock-fanout",
+      "taskFamily": "Fan-out",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 42,
+      "catalogSize": 100,
+      "run": "seed-catalog",
+      "pairId": "pair-6",
+      "searchFirst": false,
+      "context": 16384,
+      "expected": {
+        "available": {
+          "mug-blue": 27,
+          "tote-olive": 17
+        }
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "code": {
+        "trial": "trial-0011",
+        "exact": false,
+        "outcome": "turn_budget",
+        "partial": 0,
+        "answerFormat": null,
+        "failure": null,
+        "elapsedMs": 53036.316,
+        "tokens": 28014,
+        "modelCalls": 8,
+        "underlyingCalls": 14,
+        "sandboxErrors": 0,
+        "intermediateBytes": 5915,
+        "requiredToolsNeverRevealed": [
+          "get_stock_level"
+        ],
+        "requiredToolsWithoutSuccess": [
+          "get_stock_level"
+        ],
+        "guestErrorCodes": {}
+      },
+      "search": {
+        "trial": "trial-0012",
+        "exact": false,
+        "outcome": "turn_budget",
+        "partial": 0,
+        "answerFormat": null,
+        "failure": null,
+        "elapsedMs": 23375.468,
+        "tokens": 26197,
+        "modelCalls": 8,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 6108,
+        "requiredToolsNeverRevealed": [
+          "get_stock_level"
+        ],
+        "requiredToolsWithoutSuccess": [
+          "get_stock_level"
+        ],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "commerce-refund-ledger",
+      "taskFamily": "Joins and aggregation",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 42,
+      "catalogSize": 100,
+      "run": "seed-catalog",
+      "pairId": "pair-7",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "subtotalCents": 15970,
+        "issuedRefundCents": 1070,
+        "netCents": 14900
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "search": {
+        "trial": "trial-0013",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 17841.198,
+        "tokens": 4671,
+        "modelCalls": 3,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 808,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0014",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 18102.211,
+        "tokens": 4671,
+        "modelCalls": 3,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 814,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-named-experiment",
+      "taskFamily": "Dependencies",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 42,
+      "catalogSize": 100,
+      "run": "seed-catalog",
+      "pairId": "pair-8",
+      "searchFirst": false,
+      "context": 16384,
+      "expected": {
+        "experimentId": "exp-1",
+        "controlCohortId": "cohort-1-1"
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "code": {
+        "trial": "trial-0015",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 17091.975,
+        "tokens": 9240,
+        "modelCalls": 6,
+        "underlyingCalls": 2,
+        "sandboxErrors": 1,
+        "intermediateBytes": 2054,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {
+          "unspecified": 1
+        }
+      },
+      "search": {
+        "trial": "trial-0016",
+        "exact": false,
+        "outcome": "turn_budget",
+        "partial": 0,
+        "answerFormat": null,
+        "failure": null,
+        "elapsedMs": 22248.956,
+        "tokens": 12836,
+        "modelCalls": 8,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 2832,
+        "requiredToolsNeverRevealed": [
+          "list_experiments"
+        ],
+        "requiredToolsWithoutSuccess": [
+          "list_experiments"
+        ],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-activations-verbose",
+      "taskFamily": "Payload pressure",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 42,
+      "catalogSize": 100,
+      "run": "seed-catalog",
+      "pairId": "pair-9",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 6,
+          "cohort-1-2": 12,
+          "cohort-2-1": 6,
+          "cohort-2-2": 6
+        }
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "search": {
+        "trial": "trial-0017",
+        "exact": false,
+        "outcome": "context_overflow",
+        "partial": 0,
+        "answerFormat": null,
+        "failure": "Ollama /api/chat returned HTTP 400: {\"error\":\"request (26098 tokens) exceeds the available context size (16384 tokens), try increasing it\"}",
+        "elapsedMs": 9807.166,
+        "tokens": null,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 142502,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0018",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 12170.222,
+        "tokens": 3887,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 494,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-activations-compact",
+      "taskFamily": "Payload pressure",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 42,
+      "catalogSize": 100,
+      "run": "seed-catalog",
+      "pairId": "pair-10",
+      "searchFirst": false,
+      "context": 16384,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 6,
+          "cohort-1-2": 12,
+          "cohort-2-1": 6,
+          "cohort-2-2": 6
+        }
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "code": {
+        "trial": "trial-0019",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 8960.829,
+        "tokens": 3887,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 494,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "search": {
+        "trial": "trial-0020",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 31447.093,
+        "tokens": 7052,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 8294,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "commerce-stock-fanout",
+      "taskFamily": "Fan-out",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 100,
+      "run": "catalog-control",
+      "pairId": "pair-1",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "available": {
+          "mug-blue": 26,
+          "tote-olive": 13
+        }
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "search": {
+        "trial": "trial-0001",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "partial": 0,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 17558.686,
+        "tokens": 11001,
+        "modelCalls": 4,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 1296,
+        "requiredToolsNeverRevealed": [
+          "get_stock_level"
+        ],
+        "requiredToolsWithoutSuccess": [
+          "get_stock_level"
+        ],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0002",
+        "exact": false,
+        "outcome": "turn_budget",
+        "partial": 0,
+        "answerFormat": null,
+        "failure": null,
+        "elapsedMs": 36355.753,
+        "tokens": 26783,
+        "modelCalls": 8,
+        "underlyingCalls": 4,
+        "sandboxErrors": 1,
+        "intermediateBytes": 5148,
+        "requiredToolsNeverRevealed": [
+          "get_stock_level"
+        ],
+        "requiredToolsWithoutSuccess": [
+          "get_stock_level"
+        ],
+        "guestErrorCodes": {
+          "unspecified": 1
+        }
+      }
+    },
+    {
+      "taskId": "commerce-refund-ledger",
+      "taskFamily": "Joins and aggregation",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 100,
+      "run": "catalog-control",
+      "pairId": "pair-2",
+      "searchFirst": false,
+      "context": 16384,
+      "expected": {
+        "subtotalCents": 15405,
+        "issuedRefundCents": 1070,
+        "netCents": 14335
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "code": {
+        "trial": "trial-0003",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 16010.664,
+        "tokens": 4635,
+        "modelCalls": 3,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 423,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "search": {
+        "trial": "trial-0004",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 17757.822,
+        "tokens": 4671,
+        "modelCalls": 3,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 812,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-named-experiment",
+      "taskFamily": "Dependencies",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 100,
+      "run": "catalog-control",
+      "pairId": "pair-3",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "experimentId": "exp-1",
+        "controlCohortId": "cohort-1-1"
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "search": {
+        "trial": "trial-0005",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 20699.46,
+        "tokens": 11284,
+        "modelCalls": 7,
+        "underlyingCalls": 3,
+        "sandboxErrors": 0,
+        "intermediateBytes": 2609,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0006",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 18182.059,
+        "tokens": 9230,
+        "modelCalls": 6,
+        "underlyingCalls": 2,
+        "sandboxErrors": 1,
+        "intermediateBytes": 2078,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {
+          "unspecified": 1
+        }
+      }
+    },
+    {
+      "taskId": "analytics-activations-verbose",
+      "taskFamily": "Payload pressure",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 100,
+      "run": "catalog-control",
+      "pairId": "pair-4",
+      "searchFirst": false,
+      "context": 16384,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 12,
+          "cohort-1-2": 6,
+          "cohort-2-1": 6,
+          "cohort-2-2": 12
+        }
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "code": {
+        "trial": "trial-0007",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 13597.356,
+        "tokens": 5137,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 425,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "search": {
+        "trial": "trial-0008",
+        "exact": false,
+        "outcome": "context_overflow",
+        "partial": 0,
+        "answerFormat": null,
+        "failure": "Ollama /api/chat returned HTTP 400: {\"error\":\"request (26740 tokens) exceeds the available context size (16384 tokens), try increasing it\"}",
+        "elapsedMs": 10957.862,
+        "tokens": null,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 142456,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-activations-compact",
+      "taskFamily": "Payload pressure",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 100,
+      "run": "catalog-control",
+      "pairId": "pair-5",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 12,
+          "cohort-1-2": 6,
+          "cohort-2-1": 6,
+          "cohort-2-2": 12
+        }
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "search": {
+        "trial": "trial-0009",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "partial": 0.75,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 30863.797,
+        "tokens": 8347,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 8248,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0010",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 10096.196,
+        "tokens": 5137,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 425,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "commerce-refund-ledger",
+      "taskFamily": "Joins and aggregation",
+      "model": "qwen3.5:2b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "checkpoint",
+      "pairId": "pair-1",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "subtotalCents": 15405,
+        "issuedRefundCents": 1070,
+        "netCents": 14335
+      },
+      "modelDigest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+      "search": {
+        "trial": "trial-0001",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "partial": 0.3333333333333333,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 9881.687,
+        "tokens": 5303,
+        "modelCalls": 3,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 734,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0002",
+        "exact": false,
+        "outcome": "stalled_retries",
+        "partial": 0,
+        "answerFormat": null,
+        "failure": null,
+        "elapsedMs": 18813.637,
+        "tokens": 8408,
+        "modelCalls": 4,
+        "underlyingCalls": 0,
+        "sandboxErrors": 3,
+        "intermediateBytes": 876,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [
+          "list_order_lines",
+          "list_order_refunds"
+        ],
+        "guestErrorCodes": {
+          "missing_result": 1,
+          "duplicate_script": 2
+        }
+      }
+    },
+    {
+      "taskId": "commerce-stock-fanout",
+      "taskFamily": "Fan-out",
+      "model": "qwen3.5:2b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "checkpoint",
+      "pairId": "pair-2",
+      "searchFirst": false,
+      "context": 16384,
+      "expected": {
+        "available": {
+          "mug-blue": 26,
+          "tote-olive": 13
+        }
+      },
+      "modelDigest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+      "code": {
+        "trial": "trial-0003",
+        "exact": false,
+        "outcome": "stalled_retries",
+        "partial": 0,
+        "answerFormat": null,
+        "failure": null,
+        "elapsedMs": 6458.447,
+        "tokens": 6839,
+        "modelCalls": 4,
+        "underlyingCalls": 0,
+        "sandboxErrors": 3,
+        "intermediateBytes": 894,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [
+          "get_stock_level"
+        ],
+        "guestErrorCodes": {
+          "invalid_arguments": 1,
+          "duplicate_script": 2
+        }
+      },
+      "search": {
+        "trial": "trial-0004",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "reformatted",
+        "failure": null,
+        "elapsedMs": 10505.686,
+        "tokens": 5631,
+        "modelCalls": 4,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 695,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-activations-verbose",
+      "taskFamily": "Payload pressure",
+      "model": "qwen3.5:2b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "checkpoint",
+      "pairId": "pair-3",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 12,
+          "cohort-1-2": 6,
+          "cohort-2-1": 6,
+          "cohort-2-2": 12
+        }
+      },
+      "modelDigest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+      "search": {
+        "trial": "trial-0005",
+        "exact": false,
+        "outcome": "context_overflow",
+        "partial": 0,
+        "answerFormat": null,
+        "failure": "Ollama /api/chat returned HTTP 400: {\"error\":\"request (20737 tokens) exceeds the available context size (16384 tokens), try increasing it\"}",
+        "elapsedMs": 16382.535,
+        "tokens": null,
+        "modelCalls": 5,
+        "underlyingCalls": 3,
+        "sandboxErrors": 0,
+        "intermediateBytes": 213864,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0006",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 7788.652,
+        "tokens": 5236,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 473,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-named-experiment",
+      "taskFamily": "Dependencies",
+      "model": "qwen3.5:2b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "checkpoint",
+      "pairId": "pair-4",
+      "searchFirst": false,
+      "context": 16384,
+      "expected": {
+        "experimentId": "exp-1",
+        "controlCohortId": "cohort-1-1"
+      },
+      "modelDigest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+      "code": {
+        "trial": "trial-0007",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 8101.076,
+        "tokens": 7351,
+        "modelCalls": 4,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 627,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "search": {
+        "trial": "trial-0008",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 5472.327,
+        "tokens": 7063,
+        "modelCalls": 4,
+        "underlyingCalls": 2,
+        "sandboxErrors": 0,
+        "intermediateBytes": 671,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-activations-compact",
+      "taskFamily": "Payload pressure",
+      "model": "qwen3.5:2b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "checkpoint",
+      "pairId": "pair-5",
+      "searchFirst": true,
+      "context": 16384,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 12,
+          "cohort-1-2": 6,
+          "cohort-2-1": 6,
+          "cohort-2-2": 12
+        }
+      },
+      "modelDigest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+      "search": {
+        "trial": "trial-0009",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "partial": 0.75,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 17526.48,
+        "tokens": 11326,
+        "modelCalls": 4,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 10403,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0010",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 6482.88,
+        "tokens": 5236,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 473,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-activations-compact",
+      "taskFamily": "Payload pressure",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "context",
+      "pairId": "pair-1",
+      "searchFirst": true,
+      "context": 32768,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 12,
+          "cohort-1-2": 6,
+          "cohort-2-1": 6,
+          "cohort-2-2": 12
+        }
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "search": {
+        "trial": "trial-0001",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "partial": 0.75,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 34695.865,
+        "tokens": 8357,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 8248,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0002",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 14046.495,
+        "tokens": 5143,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 425,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-activations-verbose",
+      "taskFamily": "Payload pressure",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 7,
+      "catalogSize": 25,
+      "run": "context",
+      "pairId": "pair-2",
+      "searchFirst": false,
+      "context": 32768,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 12,
+          "cohort-1-2": 6,
+          "cohort-2-1": 6,
+          "cohort-2-2": 12
+        }
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "code": {
+        "trial": "trial-0003",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 9428.604,
+        "tokens": 5143,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 425,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "search": {
+        "trial": "trial-0004",
+        "exact": false,
+        "outcome": "timeout",
+        "partial": 0,
+        "answerFormat": null,
+        "failure": "The operation was aborted due to timeout",
+        "elapsedMs": 90008.623,
+        "tokens": null,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 142456,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-activations-compact",
+      "taskFamily": "Payload pressure",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 42,
+      "catalogSize": 25,
+      "run": "context",
+      "pairId": "pair-3",
+      "searchFirst": true,
+      "context": 32768,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 6,
+          "cohort-1-2": 12,
+          "cohort-2-1": 6,
+          "cohort-2-2": 6
+        }
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "search": {
+        "trial": "trial-0005",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 33565.782,
+        "tokens": 7110,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 8234,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "code": {
+        "trial": "trial-0006",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 12677.421,
+        "tokens": 3941,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 434,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "taskId": "analytics-activations-verbose",
+      "taskFamily": "Payload pressure",
+      "model": "qwen3.5:4b-q4_K_M",
+      "seed": 42,
+      "catalogSize": 25,
+      "run": "context",
+      "pairId": "pair-4",
+      "searchFirst": false,
+      "context": 32768,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 6,
+          "cohort-1-2": 12,
+          "cohort-2-1": 6,
+          "cohort-2-2": 6
+        }
+      },
+      "modelDigest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "code": {
+        "trial": "trial-0007",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 9177.087,
+        "tokens": 3941,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 434,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      },
+      "search": {
+        "trial": "trial-0008",
+        "exact": true,
+        "outcome": "exact",
+        "partial": 1,
+        "answerFormat": "native",
+        "failure": null,
+        "elapsedMs": 78213.796,
+        "tokens": 28620,
+        "modelCalls": 3,
+        "underlyingCalls": 4,
+        "sandboxErrors": 0,
+        "intermediateBytes": 142442,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "guestErrorCodes": {}
+      }
+    }
+  ]
+}
