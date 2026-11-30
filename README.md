@@ -2,7 +2,7 @@
 
 CodeModeLab studies when small local models benefit from writing JavaScript to orchestrate Model Context Protocol (MCP) tools. The CLI compares traditional calling, progressive discovery, and sandboxed JavaScript over the same seeded APIs.
 
-The reference machine is an Apple M5 MacBook Air with 24 GB unified memory. The runner uses local Ollama inference and the official MCP TypeScript SDK over stdio. The project is at the development-smoke stage.
+The reference machine is an Apple M5 MacBook Air with 24 GB unified memory. The runner uses local Ollama inference and the official MCP TypeScript SDK over stdio. The project ships a local development pilot and replayable trial data.
 
 ## Run locally
 
@@ -24,7 +24,7 @@ pnpm lab compare release-commits qwen3.5:4b-q4_K_M results/releases-4b.json
 pnpm lab compare release-commits qwen3.5:2b-q4_K_M results/releases-2b.json
 ```
 
-The runner uses a 16K context. Set `OLLAMA_URL` for an alternate loopback endpoint, `LAB_SEED` for a fixture and sampling seed, or `LAB_LATENCY_MS` for per-call simulated latency. Choose a new output path for each run. Results include failures. The CLI exits with a nonzero status when any selected strategy fails exact match.
+The runner uses a 16K context. Set `OLLAMA_URL` for an alternate loopback endpoint, `LAB_SEED` for a fixture and sampling seed, `LAB_CATALOG_SIZE` for tool count, or `LAB_LATENCY_MS` for per-call simulated latency. Choose a new output path for each run. Results include failures. The CLI exits with a nonzero status when any selected strategy fails exact match.
 
 ## How the runner works
 
@@ -34,8 +34,17 @@ The runner uses a 16K context. Set `OLLAMA_URL` for an alternate loopback endpoi
 - Code Mode uses a QuickJS Wasm guest and a short-lived subprocess. Guest JavaScript receives a JSON tool bridge with capability, memory, deadline, and byte limits. The developer runner currently uses this process and Wasm isolation. Container packaging and production hardening are future work.
 - The JSON export records catalog listing, discovery, inference, sandbox execution, and individual tool invocations, including their timing and errors. It captures runtime token counters when Ollama supplies them.
 
-## Research status
+## Run the pilot
 
-The current CLI runs two deterministic task families against a ten-tool catalog. These runs develop and verify the harness. A controlled scaling suite, additional task families, and a public static replay site come after the smoke stage.
+```sh
+pnpm lab pilot experiments/m5-qualification.json results/m5-qualification
+pnpm lab pilot experiments/m5-pilot.json results/m5-pilot
+```
+
+Use a new output directory for each invocation. The full pilot has 120 warm trials and six cold deployment lookups. It runs serially on one MacBook. Expect the full matrix to take several minutes. Model mismatches, rejected prompts, timeouts, and incorrect answers appear in the exported results.
+
+The output includes the frozen plan, incremental progress, a summary, and one full JSON trace per attempt. Press Ctrl+C once to stop between attempts or cancel the current one. The runner writes an interrupted summary for the attempts it recorded.
+
+The five task levels cover lookup, dependent calls, pagination, joins with retry, and conditional time correlation. Catalogs of 10 through 2,000 tools preserve the ten business operations and add nested, typed read-only distractors across five profiles.
 
 See [the experiment design](docs/experiment-design.md).

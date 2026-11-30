@@ -40,3 +40,18 @@ test("the independent evaluators reward matching records and enforce rank order"
   assert.ok("ranked" in answer);
   assert.equal(evaluate("critical-issue-triage", 42, { ranked: [...answer.ranked].reverse() }).exact, false);
 });
+
+test("the pilot plan pairs strategies across both models, catalog sizes and seeds", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { createTrialPlan } = await import("../src/lab/pilot.ts");
+  const plan = createTrialPlan(JSON.parse(await readFile(new URL("../experiments/m5-pilot.json", import.meta.url), "utf8")));
+  assert.equal(plan.length, 126);
+  assert.equal(plan.filter(trial => trial.phase === "warm").length, 120);
+  assert.equal(new Set(plan.map(trial => trial.id)).size, plan.length);
+  for (let index = 0; index < plan.length; index += 3) {
+    const pair = plan.slice(index, index + 3);
+    assert.equal(new Set(pair.map(trial => trial.pairId)).size, 1);
+    assert.equal(new Set(pair.map(trial => trial.catalogSeed)).size, 1);
+    assert.deepEqual(pair.map(trial => trial.strategy).sort(), ["code", "search", "traditional"]);
+  }
+});

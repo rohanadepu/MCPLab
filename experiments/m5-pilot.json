@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "label": "M5 CodeModeLab pilot",
+  "models": ["qwen3.5:4b-q4_K_M", "qwen3.5:2b-q4_K_M"],
+  "tasks": ["deployment-status", "release-commits", "failed-deployments", "critical-issue-triage", "recurring-timeouts"],
+  "catalogSizes": [10, 100],
+  "seeds": [7, 42],
+  "repetitions": 1,
+  "context": 16384,
+  "maxOutput": 768,
+  "latencyMs": 0,
+  "schemaMode": "input-output",
+  "coldStartTask": "deployment-status"
+}

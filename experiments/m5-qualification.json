@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "label": "M5 pre-pilot qualification",
+  "models": ["qwen3.5:4b-q4_K_M"],
+  "tasks": ["deployment-status", "failed-deployments"],
+  "catalogSizes": [10, 100],
+  "seeds": [7],
+  "repetitions": 1,
+  "context": 16384,
+  "maxOutput": 768,
+  "latencyMs": 0,
+  "schemaMode": "input-output",
+  "coldStartTask": "deployment-status"
+}
