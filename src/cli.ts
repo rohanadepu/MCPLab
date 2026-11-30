@@ -1,0 +1,48 @@
+import { createHash } from "node:crypto";
+import { mkdir, writeFile } from "node:fs/promises";
+import { arch, cpus, platform, release, totalmem } from "node:os";
+import { dirname } from "node:path";
+import { Ollama } from "./model/ollama.ts";
+import { runEpisode, strategies } from "./lab/experiment.ts";
+import { tasks } from "./lab/tasks.ts";
+import type { TaskId } from "./lab/tasks.ts";
+
+const [command, taskName = command === "smoke" ? "deployment-status" : "release-commits",
+  model = "qwen3.5:4b-q4_K_M", output] = process.argv.slice(2);
+
+try {
+  if (!["smoke", "compare"].includes(command) || !Object.hasOwn(tasks, taskName)) {
+    throw new Error("Usage: pnpm lab <smoke|compare> [deployment-status|release-commits] [ollama-model] [result.json]");
+  }
+  const seed = Number(process.env.LAB_SEED ?? 7);
+  const latencyMs = Number(process.env.LAB_LATENCY_MS ?? 0);
+  if (!Number.isInteger(seed) || seed < 0 || seed > 2 ** 32 - 1) throw new Error("Invalid unsigned LAB_SEED");
+  if (!Number.isInteger(latencyMs) || latencyMs < 0 || latencyMs > 10_000) throw new Error("Invalid LAB_LATENCY_MS");
+  const adapter = new Ollama({
+    model, context: 16_384, maxOutput: 768, samplingSeed: seed, keepAlive: "5m",
+  }, process.env.OLLAMA_URL);
+  const startedAt = new Date().toISOString();
+  const { template, ...metadata } = await adapter.describe(AbortSignal.timeout(10_000));
+  const episodes = [];
+  for (const strategy of command === "smoke" ? ["traditional"] as const : strategies) {
+    episodes.push(await runEpisode(adapter, taskName as TaskId, strategy, { seed, latencyMs }));
+  }
+  const loaded = await adapter.loaded(AbortSignal.timeout(10_000)).catch(() => undefined);
+  const record = {
+    formatVersion: 1, kind: "development-smoke", startedAt,
+    hardware: { cpu: cpus()[0]?.model, totalMemoryBytes: totalmem(), platform: platform(), arch: arch(), kernel: release() },
+    model: { ...metadata, templateSha256: template ? createHash("sha256").update(template).digest("hex") : undefined, loaded },
+    episodes,
+  };
+  if (output) {
+    await mkdir(dirname(output), { recursive: true });
+    await writeFile(output, JSON.stringify(record, null, 2) + "\n", { flag: "wx" });
+  }
+  console.log(JSON.stringify(episodes.map(({ strategy, outcome, exact, toolAttempts, failure, events }) => ({
+    strategy, outcome, exact, toolAttempts, failure, modelCalls: events.filter(event => event.kind === "model").length,
+  })), null, 2));
+  if (episodes.some(episode => !episode.exact)) process.exitCode = 1;
+} catch (error) {
+  console.error(error instanceof Error ? error.message : error);
+  process.exitCode = 1;
+}
