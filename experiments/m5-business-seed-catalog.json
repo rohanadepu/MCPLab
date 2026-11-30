@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "label": "M5 business anchors on the second seed across catalogs",
+  "models": [
+    "qwen3.5:4b-q4_K_M"
+  ],
+  "strategies": [
+    "search",
+    "code"
+  ],
+  "tasks": [
+    "commerce-stock-fanout",
+    "commerce-refund-ledger",
+    "analytics-named-experiment",
+    "analytics-activations-verbose",
+    "analytics-activations-compact"
+  ],
+  "catalogSizes": [
+    25,
+    100
+  ],
+  "seeds": [
+    42
+  ],
+  "repetitions": 1,
+  "context": 16384,
+  "maxOutput": 768,
+  "latencyMs": 0,
+  "schemaMode": "input-output"
+}

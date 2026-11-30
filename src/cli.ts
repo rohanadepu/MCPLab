@@ -17,6 +17,7 @@ try {
   if (command === "scenarios") {
     console.log(JSON.stringify(Object.entries(tasks).map(([id, definition]) => ({
       id, title: definition.title, family: definition.family, level: definition.level,
+      toolset: definition.toolset ?? "operations",
       capabilities: definition.capabilities, requiredTools: definition.requiredTools, fixture: definition.fixture,
     })), null, 2));
   } else if (command === "head-to-head") {

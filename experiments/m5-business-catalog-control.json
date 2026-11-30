@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "label": "M5 business anchors on the first seed at 100 tools",
+  "models": [
+    "qwen3.5:4b-q4_K_M"
+  ],
+  "strategies": [
+    "search",
+    "code"
+  ],
+  "tasks": [
+    "commerce-stock-fanout",
+    "commerce-refund-ledger",
+    "analytics-named-experiment",
+    "analytics-activations-verbose",
+    "analytics-activations-compact"
+  ],
+  "catalogSizes": [
+    100
+  ],
+  "seeds": [
+    7
+  ],
+  "repetitions": 1,
+  "context": 16384,
+  "maxOutput": 768,
+  "latencyMs": 0,
+  "schemaMode": "input-output"
+}

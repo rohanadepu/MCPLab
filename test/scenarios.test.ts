@@ -9,16 +9,22 @@ import type { TaskId } from "../src/lab/tasks.ts";
 import { createTrialPlan } from "../src/lab/pilot.ts";
 import { headToHead } from "../src/lab/head-to-head.ts";
 import { connectDomain } from "../src/mcp/client.ts";
+import { toolsets } from "../src/mcp/domain-tools.ts";
 
 test("every scenario has a valid deterministic answer and names real MCP tools", async t => {
-  const clients = await Promise.all((["delivery", "observability"] as const).map(domain => connectDomain(domain, 7)));
-  t.after(() => Promise.all(clients.map(client => client.close())));
-  const catalog = new Set((await Promise.all(clients.map(client => client.listTools())))
-    .flatMap(response => response.tools.map(tool => tool.name)));
+  const catalogs = new Map(await Promise.all(Object.entries(toolsets).map(async ([name, domains]) => {
+    const clients = await Promise.all(domains.map(domain => connectDomain(domain, 7, 0, 25)));
+    t.after(() => Promise.all(clients.map(client => client.close())));
+    const catalog = new Set((await Promise.all(clients.map(client => client.listTools())))
+      .flatMap(response => response.tools.map(tool => tool.name)));
+    assert.equal(catalog.size, 25, name);
+    return [name, catalog] as const;
+  })));
 
   assert.ok(Object.keys(tasks).length >= 40);
   assert.equal(new Set(Object.values(tasks).map(item => item.family)).size, 9);
   for (const id of Object.keys(tasks) as TaskId[]) {
+    const catalog = catalogs.get(tasks[id].toolset ?? "operations")!;
     assert.ok(tasks[id].requiredTools.every(name => catalog.has(name)), id);
     for (const seed of [0, 7, 42, 103]) {
       const first = evaluate(id, seed, {}).expected;
@@ -33,6 +39,7 @@ test("every scenario has a valid deterministic answer and names real MCP tools",
     ["release-commits", "release-commits-independent"],
     ["deployment-pages-wide", "deployment-pages-narrow"],
     ["event-rollup-compact", "event-rollup-verbose"],
+    ["analytics-activations-compact", "analytics-activations-verbose"],
     ["incident-lookup-clean", "incident-lookup-retry"],
   ] as const) {
     for (const seed of [7, 42]) assert.deepEqual(evaluate(a, seed, {}).expected, evaluate(b, seed, {}).expected, a);
@@ -77,8 +84,9 @@ test("the head-to-head plan covers all scenarios and counterbalances both strate
   assert.equal(quick.length, 16);
   assert.deepEqual(quick.slice(0, 4).map(row => row.strategy), ["search", "code", "code", "search"]);
   const full = createTrialPlan(await read("full"));
-  assert.equal(full.length, Object.keys(tasks).length * 8);
-  assert.deepEqual(new Set(full.map(row => row.taskId)), new Set(Object.keys(tasks)));
+  const operations = Object.entries(tasks).filter(([, definition]) => !definition.toolset).map(([name]) => name);
+  assert.equal(full.length, operations.length * 8);
+  assert.deepEqual(new Set(full.map(row => row.taskId)), new Set(operations));
   for (let index = 0; index < full.length; index += 2) {
     const [a, b] = full.slice(index, index + 2);
     assert.equal(a.pairId, b.pairId);
@@ -115,4 +123,38 @@ test("the report uses completed matched pairs and leaves missing token usage una
   assert.equal(report.warm.pairsWhereCodeEncounteredSandboxErrors, 1);
   assert.deepEqual(report.warm.pairedSearchMinusCode.reportedTokens, { n: 0, median: null });
   assert.deepEqual(report.warm.pairedSearchMinusCode.elapsedMs, { n: 1, median: -100 });
+});
+
+test("business MCP exposes paged orders and matched compact and verbose analytics", async t => {
+  const [commerce, compact, verbose] = await Promise.all([
+    connectDomain("commerce", 7, 0, 100, undefined, undefined, { pageCap: 2 }),
+    connectDomain("analytics", 7, 0, 100, undefined, undefined, { payload: "compact" }),
+    connectDomain("analytics", 7, 0, 100, undefined, undefined, { payload: "verbose" }),
+  ]);
+  t.after(() => Promise.all([commerce.close(), compact.close(), verbose.close()]));
+  const [commerceTools, compactTools, verboseTools] = await Promise.all(
+    [commerce, compact, verbose].map(client => client.listTools()),
+  );
+  assert.equal(commerceTools.tools.length + compactTools.tools.length, 100);
+  assert.deepEqual(compactTools.tools, verboseTools.tools);
+  const page = z.object({ items: z.array(z.object({ id: z.string(), status: z.string() })), nextCursor: z.string().nullable() });
+  const orderIds: string[] = [];
+  let cursor: string | undefined;
+  for (const expectedCursor of ["2", "4", "6", null]) {
+    const result = await commerce.callTool({ name: "list_orders", arguments: { customerId: "customer-3", limit: 10, cursor } });
+    const { items, nextCursor } = page.parse(result.structuredContent);
+    assert.equal(nextCursor, expectedCursor);
+    orderIds.push(...items.map(item => item.id));
+    cursor = nextCursor ?? undefined;
+  }
+  assert.equal(new Set(orderIds).size, 7);
+  const query = { name: "list_session_events", arguments: { cohortId: "cohort-1-1" } };
+  const rows = z.object({ items: z.array(z.object({ event: z.string(), detail: z.string() })) });
+  const [small, large] = await Promise.all([compact, verbose].map(async client =>
+    rows.parse((await client.callTool(query)).structuredContent)));
+  assert.deepEqual(small.items.map(row => row.event), large.items.map(row => row.event));
+  assert.equal(small.items.length, 24);
+  const size = (value: unknown) => Buffer.byteLength(JSON.stringify(value));
+  assert.ok(size(large) > 10 * size(small));
+  assert.ok(size(large) < 64 * 1024);
 });

@@ -3,7 +3,7 @@ import type { Client, Tool } from "@modelcontextprotocol/client";
 import { z } from "zod";
 import { connectDomain } from "../mcp/client.ts";
 import type { CatalogSize } from "../mcp/catalog.ts";
-import { domains } from "../mcp/domain-tools.ts";
+import { toolsets } from "../mcp/domain-tools.ts";
 import { datasetVersion, evaluationDate } from "../mcp/fixtures.ts";
 import { OllamaRequestError } from "../model/ollama.ts";
 import type { Message, ModelAdapter, ModelTool } from "../model/ollama.ts";
@@ -228,7 +228,7 @@ export async function runEpisode(
   }
 
   try {
-    for (const domain of domains) {
+    for (const domain of toolsets[task.toolset ?? "operations"]) {
       await observe("mcp", "tools/list", { domain }, async () => {
         const client = await connectDomain(domain, seed, latencyMs, catalogSize, task.fault, signal, task.fixture);
         clients.push(client);
@@ -353,7 +353,7 @@ export async function runEpisode(
   return {
     taskId, title: task.title, family: task.family, instruction: task.instruction, level: task.level, fixture: task.fixture,
     capabilities: task.capabilities, requiredTools: task.requiredTools, fault: task.fault,
-    strategy, seed, latencyMs, datasetVersion, evaluationDate,
+    strategy, seed, latencyMs, datasetVersion, evaluationDate, toolset: task.toolset ?? "operations",
     catalogSize, loadedCatalogSize: catalog.length, catalogSeed, catalogOrderSha256, schemaMode, progressGuard,
     outcome, failure, timeoutStage, submitted, rawCandidate, answerFormat, ...evaluate(taskId, seed, submitted),
     budget, toolAttempts, durationMs: performance.now() - origin, events,

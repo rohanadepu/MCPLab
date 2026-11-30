@@ -96,14 +96,50 @@ const patterns = [
   },
 ] as const;
 
+const businessPatterns = [
+  { domain: "commerce", category: "similar_name", name: "get_stock_level_snapshot",
+    description: "Retrieve last month's warehouse stock levels from the inventory snapshot.",
+    input: z.strictObject({ sku: identifier, month: identifier }), fields: { source: "monthly_snapshot", onHand: 29 } },
+  { domain: "analytics", category: "similar_name", name: "get_metric_definition_draft",
+    description: "Read a proposed metric definition reviewed in the analytics backlog.",
+    input: z.strictObject({ metric: identifier }), fields: { state: "draft", denominator: "page_views" } },
+  { domain: "commerce", category: "overlapping", name: "list_order_return_requests",
+    description: "List product return requests waiting for warehouse review.",
+    input: z.strictObject({ orderId: identifier, cursor, limit }), fields: { state: "requested", received: 3 } },
+  { domain: "analytics", category: "overlapping", name: "list_session_event_templates",
+    description: "List session event instrumentation templates from the tracking plan.",
+    input: z.strictObject({ cohortId: identifier.optional() }), fields: { source: "tracking_plan", templates: 5 } },
+  { domain: "commerce", category: "confusing_description", name: "get_customer_tier_history",
+    description: "Retrieve prior customer tier changes from the migration archive.",
+    input: z.strictObject({ id: identifier, cursor }), fields: { previousTier: "standard", source: "migration_archive" } },
+  { domain: "analytics", category: "confusing_description", name: "list_experiment_preview_cohorts",
+    description: "List preview cohorts from the experiment configuration editor.",
+    input: z.strictObject({ experimentId: identifier }), fields: { state: "preview", configured: 3 } },
+  { domain: "commerce", category: "complex_schema", name: "forecast_warehouse_inventory",
+    description: "Retrieve modeled inventory forecasts for a warehouse and time range.",
+    input: z.strictObject({ warehouse: identifier, range: timeRange, assumptions: z.array(identifier).max(5) }),
+    fields: { source: "forecast", projectedOnHand: 11 } },
+  { domain: "analytics", category: "complex_schema", name: "sample_audience_visits",
+    description: "Sample audience attributes by date, region, and visit source.",
+    input: z.strictObject({ range: timeRange, segments: z.array(z.object({ field: identifier, values: z.array(identifier) })) }),
+    fields: { sampleCount: 15, source: "audience_sampler" } },
+  { domain: "commerce", category: "unrelated", name: "get_supplier_contract",
+    description: "Get the effective contract period for an inventory supplier.",
+    input: z.strictObject({ supplierId: identifier }), fields: { termMonths: 18, state: "effective" } },
+  { domain: "analytics", category: "unrelated", name: "get_dashboard_refresh",
+    description: "Get a scheduled dashboard refresh status from the reporting calendar.",
+    input: z.strictObject({ dashboardId: identifier }), fields: { cadence: "daily", active: true } },
+] as const;
+
 export function isCatalogSize(size: number): size is CatalogSize {
   return catalogSizes.some(value => value === size);
 }
 
 export function distractorsFor(domain: Domain, size: CatalogSize) {
+  const candidates = domain === "commerce" || domain === "analytics" ? businessPatterns : patterns;
   return Array.from({ length: size - baseToolCount }, (_, index) => {
-    const pattern = patterns[index % patterns.length];
-    const scopeIndex = Math.floor(index / patterns.length);
+    const pattern = candidates[index % candidates.length];
+    const scopeIndex = Math.floor(index / candidates.length);
     const region = regions[scopeIndex % regions.length];
     const division = divisions[Math.floor(scopeIndex / regions.length)];
     return {

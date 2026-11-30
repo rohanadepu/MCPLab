@@ -1,4 +1,6 @@
-export const datasetVersion = "delivery-observability-v3";
+import { makeAnalyticsFixtures, makeCommerceFixtures } from "./business-fixtures.ts";
+
+export const datasetVersion = "delivery-observability-commerce-analytics-v4";
 export const evaluationDate = "2026-11-29";
 
 export const payloadProfiles = ["standard", "compact", "verbose"] as const;
@@ -84,5 +86,9 @@ export function makeFixtures(seed: number, profile: FixtureProfile = {}) {
     });
   });
 
-  return { services, repositories, releases, commits, issues, deployments, incidents, events };
+  return {
+    services, repositories, releases, commits, issues, deployments, incidents, events,
+    commerce: makeCommerceFixtures(seed),
+    analytics: makeAnalyticsFixtures(seed, profile.payload === "verbose"),
+  };
 }

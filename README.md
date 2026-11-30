@@ -75,3 +75,5 @@ pnpm lab head-to-head results/search-code-quick
 See the [45-scenario suite and matched controls](docs/search-vs-code-scenarios.md) and the [answer-format and timeout diagnosis](docs/answer-and-timeout-diagnosis.md).
 
 The matched MacBook retest includes 42 attempts with frozen plans, raw traces, accuracy results, and paired cost measurements. [Read the retest and download the recordings](recordings/m5-matched-study/README.md).
+
+The commerce and product analytics suite adds fourteen scenarios and a two-seed replication panel. [Business benchmark design](docs/business-generalization.md)

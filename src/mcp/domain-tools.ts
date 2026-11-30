@@ -4,7 +4,12 @@ import { z } from "zod";
 import { makeFixtures } from "./fixtures.ts";
 import type { FixtureProfile } from "./fixtures.ts";
 
-export const domains = ["delivery", "observability"] as const;
+export const toolsets = {
+  operations: ["delivery", "observability"],
+  business: ["commerce", "analytics"],
+} as const;
+export type Toolset = keyof typeof toolsets;
+export const domains = [...toolsets.operations, ...toolsets.business] as const;
 export type Domain = typeof domains[number];
 export type Fault = "list_incidents_once";
 
@@ -95,6 +100,63 @@ export function registerDomain(
     register("get_issue", "Retrieve a single repository issue by exact issue ID.", z.strictObject({
       id: text.describe("Exact issue ID, e.g. issue-1-1"),
     }), issue, ({ id }) => fixtures.issues.find(item => item.id === id));
+    return;
+  }
+
+  if (domain === "commerce") {
+    const { customers, orders, lines, stock, refunds } = fixtures.commerce;
+    const customerId = text.describe("Exact customer ID, such as customer-1");
+    const orderId = text.describe("Exact order ID, such as order-1-1");
+    const orderStatus = z.enum(["paid", "shipped", "canceled"]);
+    const order = z.object({ id: text, customerId, date, status: orderStatus });
+    const line = z.object({ orderId, sku: text, unitPriceCents: z.number().int(), quantity: z.number().int() });
+    const refund = z.object({ orderId, amountCents: z.number().int(), status: z.enum(["issued", "pending"]) });
+    const level = z.object({ sku: text, warehouse: text, onHand: z.number().int(), reserved: z.number().int() });
+    register("get_customer", "Read the current account tier and region for a customer by ID.", z.strictObject({
+      id: customerId,
+    }), z.object({ id: customerId, name: text, tier: text, region: text }), ({ id }) => customers.find(row => row.id === id));
+    register("list_orders", "List current customer orders newest first, optionally filtered by status.", z.strictObject({
+      customerId, status: orderStatus.optional(), ...queryPage,
+    }), pageSchema(order), ({ customerId, status, cursor, limit }) => page(orders.filter(row =>
+      row.customerId === customerId && (!status || row.status === status)), cursor, pageLimit(limit)));
+    register("list_order_lines", "Return all order line items with quantity and unit price in integer cents.", z.strictObject({
+      orderId,
+    }), z.object({ items: z.array(line) }), ({ orderId }) => ({ items: lines.filter(row => row.orderId === orderId) }));
+    register("get_stock_level", "Read live on-hand and reserved inventory for one SKU and warehouse.", z.strictObject({
+      sku: text, warehouse: z.enum(["west", "east"]),
+    }), level, ({ sku, warehouse }) => stock.find(row => row.sku === sku && row.warehouse === warehouse));
+    register("list_order_refunds", "Return all issued and pending refunds, in integer cents, for one order.", z.strictObject({
+      orderId,
+    }), z.object({ items: z.array(refund) }), ({ orderId }) => ({ items: refunds.filter(row => row.orderId === orderId) }));
+    return;
+  }
+
+  if (domain === "analytics") {
+    const { experiments, cohorts, metrics, events, definitions } = fixtures.analytics;
+    const experimentId = text.describe("Exact experiment ID, such as exp-1");
+    const cohortId = text.describe("Exact cohort ID, such as cohort-1-1");
+    register("list_experiments", "List product experiments, optionally filtered by exact slug.", z.strictObject({
+      slug: text.optional(),
+    }), z.object({ items: z.array(z.object({ id: experimentId, slug: text, state: text })) }), ({ slug }) => ({
+      items: experiments.filter(row => !slug || row.slug === slug),
+    }));
+    register("list_experiment_cohorts", "Find experiment cohorts and their control or variant labels.", z.strictObject({
+      experimentId,
+    }), z.object({ items: z.array(z.object({ id: cohortId, experimentId, label: text })) }), ({ experimentId }) => ({
+      items: cohorts.filter(row => row.experimentId === experimentId),
+    }));
+    register("get_cohort_metrics", "Read daily visits and signups for one cohort in an inclusive date range.", z.strictObject({
+      cohortId, from: date.optional(), to: date.optional(),
+    }), z.object({ items: z.array(z.object({
+      cohortId, date, visits: z.number().int(), signups: z.number().int(),
+    })) }), ({ cohortId, from, to }) => ({ items: metrics.filter(row =>
+      row.cohortId === cohortId && (!from || row.date >= from) && (!to || row.date <= to)) }));
+    register("list_session_events", "Return all recorded session events for a cohort, with event names and diagnostic details.",
+      z.strictObject({ cohortId }), z.object({ items: z.array(z.object({ cohortId, event: text, detail: text })) }),
+      ({ cohortId }) => ({ items: events.filter(row => row.cohortId === cohortId) }));
+    register("get_metric_definition", "Read the official numerator and denominator fields for a product metric.", z.strictObject({
+      metric: text,
+    }), z.object({ metric: text, numerator: text, denominator: text }), ({ metric }) => definitions.find(row => row.metric === metric));
     return;
   }
 

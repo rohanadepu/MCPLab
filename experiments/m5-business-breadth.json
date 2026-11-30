@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "label": "M5 commerce and product analytics breadth",
+  "models": [
+    "qwen3.5:4b-q4_K_M"
+  ],
+  "strategies": [
+    "search",
+    "code"
+  ],
+  "tasks": [
+    "commerce-customer-tier",
+    "commerce-latest-shipment",
+    "commerce-order-subtotal",
+    "commerce-refund-ledger",
+    "commerce-stock-fanout",
+    "commerce-fulfillment-shortfall",
+    "commerce-order-status-audit",
+    "analytics-official-metric",
+    "analytics-named-experiment",
+    "analytics-signup-change",
+    "analytics-conversion-winner",
+    "analytics-signup-fanout",
+    "analytics-activations-compact",
+    "analytics-activations-verbose"
+  ],
+  "catalogSizes": [
+    25
+  ],
+  "seeds": [
+    7
+  ],
+  "repetitions": 1,
+  "context": 16384,
+  "maxOutput": 768,
+  "latencyMs": 0,
+  "schemaMode": "input-output"
+}
