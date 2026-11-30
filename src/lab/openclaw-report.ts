@@ -2,8 +2,9 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
-import { parseAnswer } from "./final-answer.ts";
+import { parseSingleJsonBlock } from "./final-answer.ts";
 import { comparisonArms } from "./openclaw-wire.ts";
+import { resumeTargetsFor } from "./support-scenarios.ts";
 import { evaluate, tasks } from "./tasks.ts";
 import type { TaskId } from "./tasks.ts";
 
@@ -22,6 +23,11 @@ const trace = z.object({
   trial: z.object({ id: z.string(), group: z.number(), task: taskId, seed: z.number(),
     catalogSize: z.number(), arm: z.enum(comparisonArms), schemaMode: z.string() }),
   answerExact: z.boolean().optional(),
+  formatValid: z.boolean().optional(),
+  interruption: z.object({
+    calls: z.array(z.object({ succeeded: z.boolean(), detail: z.string().optional() })),
+    committedBeforeRestart: z.array(mutation),
+  }).optional(),
   state: z.object({ exact: z.boolean(), recordsExact: z.boolean(), changesExact: z.boolean(),
     committed: z.array(mutation), expected: z.array(mutation) }).optional(),
   exact: z.boolean(), grounded: z.boolean(), outcome: z.string(), tokens: z.number().nullable(),
@@ -33,13 +39,19 @@ const trace = z.object({
 });
 type Row = z.infer<typeof trace>;
 
-function fencedExact(row: Row) {
-  if (row.exact) return true;
-  if (row.state?.exact === false || (row.external && !row.external.modelCompleted)) return false;
+function normalizedAnswerExact(row: Row) {
+  if (row.answerExact ?? row.exact) return true;
+  if (row.external && !row.external.modelCompleted) return false;
   const raw = row.external?.envelope?.final ?? row.episode?.rawCandidate;
-  if (typeof raw !== "string") return false;
-  const blocks = [...raw.matchAll(/\x60\x60\x60json\s*\n([\s\S]*?)\n\x60\x60\x60/gi)];
-  return blocks.length === 1 && evaluate(row.trial.task, row.trial.seed, parseAnswer(blocks[0][1])).exact;
+  return typeof raw === "string" && evaluate(row.trial.task, row.trial.seed, parseSingleJsonBlock(raw)).exact;
+}
+
+function fencedExact(row: Row) {
+  return row.state?.exact !== false && normalizedAnswerExact(row);
+}
+
+function completeWorkflow(row: Row) {
+  return fencedExact(row) && (row.state ? writeWorkflowVerified(row) : row.grounded);
 }
 
 type Call = { name: string; args: Record<string, unknown>; ok: boolean };
@@ -93,10 +105,13 @@ function writeWorkflowVerified(row: Row) {
       const id = { ticketId: "ticket-4" };
       return sequence(call("get_ticket", id), call("delete_draft_ticket", id), call("list_tickets"));
     }
+    case "support-resume-batch":
     case "support-bulk-close": {
       const updates = calls.flatMap((entry, index) => call("update_ticket")(entry) ? [index] : []);
-      return updates.length === 3 && calls.findIndex(call("list_tickets")) >= 0
-        && calls.findIndex(call("list_tickets")) < updates[0] && calls.findLastIndex(call("list_tickets")) > updates[2];
+      const expected = row.trial.task === "support-resume-batch" ? 2 : 3;
+      const firstRead = calls.findIndex(call("list_tickets"));
+      return updates.length === expected && firstRead >= 0 && firstRead < updates[0]
+        && calls.findLastIndex(call("list_tickets")) > updates[updates.length - 1];
     }
     default: return false;
   }
@@ -124,14 +139,27 @@ const [directory] = process.argv.slice(2);
 if (!directory) throw new Error("Usage: node src/lab/openclaw-report.ts <completed-results-dir>");
 const read = async (name: string) => JSON.parse(await readFile(join(directory, name), "utf8"));
 const plan = z.object({ openClawVersion: z.string(), config: z.unknown(),
-  trials: z.array(z.looseObject({ id: z.string() })), host: z.unknown(), revision: z.string(), model: z.unknown() })
+  trials: z.array(z.looseObject({ id: z.string() })), host: z.unknown(), revision: z.string(),
+  routingPolicySha256: z.string().optional(), model: z.unknown() })
   .parse(await read("plan.json"));
 const done = z.object({ status: z.literal("complete"), recorded: z.number() }).parse(await read("summary.json"));
 if (done.recorded !== plan.trials.length) throw new Error("Run counts differ");
 const rows = await Promise.all(plan.trials.map(async trial => {
   const raw = await read("traces/" + trial.id + ".json");
   if (!isDeepStrictEqual(raw.trial, trial)) throw new Error("Trace identity mismatch " + trial.id);
-  return trace.parse(raw);
+  const row = trace.parse(raw);
+  if (row.trial.task === "support-resume-batch") {
+    const prior = row.interruption?.committedBeforeRestart;
+    const calls = row.interruption?.calls;
+    const intended = resumeTargetsFor(row.trial.seed).alreadyClosed;
+    if (!isDeepStrictEqual(prior?.map(change => change.ticketId), intended)
+      || !isDeepStrictEqual(calls?.map(call => call.succeeded), [true, false])
+      || !calls?.[1]?.detail?.includes("response lost after the second update committed")
+      || !isDeepStrictEqual(prior, row.state?.committed.slice(0, 2))) {
+      throw new Error("The trace does not demonstrate a restart after both commits in " + row.trial.id);
+    }
+  }
+  return row;
 }));
 const arms = [...new Set(rows.map(row => row.trial.arm))];
 const grouped = Map.groupBy(rows, row => row.trial.group);
@@ -144,7 +172,11 @@ const cases = [...grouped.values()].map(group => {
     || trial.catalogSize !== first.catalogSize || trial.schemaMode !== first.schemaMode)) {
     throw new Error("Mismatched scenario conditions in group " + first.group);
   }
-  return group.map(row => ({ ...row, fencedExact: fencedExact(row), writeWorkflowVerified: row.state ? writeWorkflowVerified(row) : undefined }));
+  return group.map(row => ({
+    ...row, fencedExact: fencedExact(row), normalizedAnswerExact: normalizedAnswerExact(row),
+    completeWorkflow: completeWorkflow(row), writeWorkflowVerified: row.state ? writeWorkflowVerified(row) : undefined,
+    recoveredCommits: row.interruption ? row.state?.committed.slice(row.interruption.committedBeforeRestart.length) : undefined,
+  }));
 });
 const comparisons = Object.fromEntries(arms.filter(arm => arm !== "adaptive").map(arm => {
   const pairs: [Row, Row][] = cases.map(group => [group.find(row => row.trial.arm === "adaptive")!,
@@ -152,9 +184,16 @@ const comparisons = Object.fromEntries(arms.filter(arm => arm !== "adaptive").ma
   const exact = pairs.filter(([lab, claw]) => lab.exact && claw.exact);
   const states = pairs.filter(([lab, claw]) => lab.state?.exact && claw.state?.exact);
   const verified = exact.filter(([lab, claw]) => writeWorkflowVerified(lab) && writeWorkflowVerified(claw));
+  const completed = pairs.filter(([lab, claw]) => completeWorkflow(lab) && completeWorkflow(claw));
   const withFence = pairs.filter(([lab, claw]) => fencedExact(lab) && fencedExact(claw));
   return [arm, {
     bothExact: exact.length,
+    bothComplete: completed.length,
+    adaptiveOnlyComplete: pairs.filter(([lab, claw]) => completeWorkflow(lab) && !completeWorkflow(claw)).length,
+    otherOnlyComplete: pairs.filter(([lab, claw]) => !completeWorkflow(lab) && completeWorkflow(claw)).length,
+    adaptiveMinusOtherTokensWhenBothComplete: pairedDelta(completed, "tokens"),
+    adaptiveMinusOtherElapsedMsWhenBothComplete: pairedDelta(completed, "elapsedMs"),
+    adaptiveMinusOtherModelMsWhenBothComplete: pairedDelta(completed, "modelRequestMs"),
     ...(pairs.some(([lab]) => lab.state) ? {
       bothStatesExact: states.length,
       bothExactAndWorkflowVerified: verified.length,
@@ -169,20 +208,31 @@ const comparisons = Object.fromEntries(arms.filter(arm => arm !== "adaptive").ma
     adaptiveMinusOtherTokensAllowingSingleEmbeddedJsonBlock: pairedDelta(withFence, "tokens"),
   }];
 }));
+function score(selected: Row[]) {
+  return {
+    attempts: selected.length, exact: selected.filter(row => row.exact).length,
+    exactAnswer: selected.filter(row => row.answerExact ?? row.exact).length,
+    normalizedAnswerExact: selected.filter(normalizedAnswerExact).length,
+    schemaValidResponse: selected.every(row => row.formatValid !== undefined)
+      ? selected.filter(row => row.formatValid).length : undefined,
+    completeWorkflow: selected.filter(completeWorkflow).length,
+    ...(selected.some(row => row.state) ? {
+      exactState: selected.filter(row => row.state?.exact).length,
+      stateAndWorkflowVerified: selected.filter(writeWorkflowVerified).length,
+      trialsWithExtraWrites: selected.filter(row => extraWrites(row) > 0).length,
+      extraWrites: selected.reduce((total, row) => total + extraWrites(row), 0),
+    } : {}),
+    exactWithRequiredTools: selected.filter(row => row.exact && row.grounded).length,
+    exactAllowingSingleEmbeddedJsonBlock: selected.filter(fencedExact).length,
+  };
+}
+
+const scores = (selected: Row[]) => Object.fromEntries(arms.map(arm =>
+  [arm, score(selected.filter(row => row.trial.arm === arm))]));
 console.log(JSON.stringify({
-  host: plan.host, revision: plan.revision, model: plan.model, openClawVersion: plan.openClawVersion,
-  config: plan.config, cases: cases.map(group => group.map(({ external, episode, ...row }) => row)), comparisons,
-  scores: Object.fromEntries(arms.map(arm => {
-    const selected = rows.filter(row => row.trial.arm === arm);
-    return [arm, { attempts: selected.length, exact: selected.filter(row => row.exact).length,
-      exactAnswer: selected.filter(row => row.answerExact ?? row.exact).length,
-      ...(selected.some(row => row.state) ? {
-        exactState: selected.filter(row => row.state?.exact).length,
-        stateAndWorkflowVerified: selected.filter(writeWorkflowVerified).length,
-        trialsWithExtraWrites: selected.filter(row => extraWrites(row) > 0).length,
-        extraWrites: selected.reduce((total, row) => total + extraWrites(row), 0),
-      } : {}),
-      exactWithRequiredTools: selected.filter(row => row.exact && row.grounded).length,
-      exactAllowingSingleEmbeddedJsonBlock: selected.filter(fencedExact).length }];
-  })),
+  host: plan.host, revision: plan.revision, routingPolicySha256: plan.routingPolicySha256,
+  model: plan.model, openClawVersion: plan.openClawVersion, config: plan.config,
+  cases: cases.map(group => group.map(({ external, episode, ...row }) => row)), comparisons,
+  scores: scores(rows),
+  byTask: Object.fromEntries([...Map.groupBy(rows, row => row.trial.task)].map(([task, entries]) => [task, scores(entries)])),
 }, null, 2));
