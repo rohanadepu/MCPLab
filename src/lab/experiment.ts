@@ -205,14 +205,19 @@ export async function runEpisode(
         error: "Identical failed script. Revise the source before retrying. Previous error: " + previous.outcome.error,
         ...(previous.repeats >= 2 ? { retryExhausted: true } as const : {}) };
     }
-    const result = await executeJavaScript(source, names,
-      (tool, input, abort) => invoke(tool, input, abort, id, visible),
-      { signal, timeoutMs: budget.sandboxMs, maxCalls: budget.tools });
-    const encounteredTemporaryError = task.fault && events.some(event => event.parentId === id
-      && typeof event.output === "object" && event.output !== null && "error" in event.output
-      && String(event.output.error).includes("TEMPORARILY_UNAVAILABLE"));
-    if (!result.ok && result.errorCode && !encounteredTemporaryError) stableFailures.set(key, { outcome: result, repeats: 0 });
-    return result;
+    let encounteredTemporaryError = false;
+    let argumentFailure: Extract<Outcome, { ok: false }> | undefined;
+    const result = await executeJavaScript(source, names, async (tool, input, abort) => {
+      const response = await invoke(tool, input, abort, id, visible);
+      if (!response.ok) {
+        if (response.errorCode === "invalid_arguments") argumentFailure ??= response;
+        if (response.error.includes("TEMPORARILY_UNAVAILABLE")) encounteredTemporaryError = true;
+      }
+      return response;
+    }, { signal, timeoutMs: budget.sandboxMs, maxCalls: budget.tools });
+    const outcome = !result.ok && result.errorCode === "missing_result" && argumentFailure ? argumentFailure : result;
+    if (!outcome.ok && outcome.errorCode && !encounteredTemporaryError) stableFailures.set(key, { outcome, repeats: 0 });
+    return outcome;
   }
 
   try {

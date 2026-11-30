@@ -116,3 +116,38 @@ test("strict MCP null argument errors explain the correction and prevent identic
   assert.match(JSON.stringify(failure), /Omit optional fields with no value/);
   assert.equal(measure(run).invalidArguments, 1);
 });
+
+test("a caught tool validation error remains actionable when the script yields no result", async () => {
+  const broken = `
+    async function main() {
+      return tools.list_deployments({ service: null, status: "failed", from: "2026-11-23", to: "2026-11-29", limit: 2 });
+    }
+    main().then(console.log).catch(console.error);
+  `;
+  const corrected = `
+    const counts = {};
+    let cursor;
+    do {
+      const page = await tools.list_deployments({ status: "failed", from: "2026-11-23", to: "2026-11-29", limit: 2, cursor });
+      for (const row of page.items) counts[row.service] = (counts[row.service] ?? 0) + 1;
+      cursor = page.nextCursor ?? undefined;
+    } while (cursor);
+    return { counts };
+  `;
+  let step = 0;
+  const adapter: ModelAdapter = { config, async chat(messages) {
+    const last = messages.at(-1)?.content ?? "";
+    if (step === 2) assert.match(last, /service: Invalid input: expected string, received null.*Omit optional fields/);
+    const commands = [
+      call("search_tools", { query: "list deployments" }),
+      call("execute_js", { source: broken }),
+      call("execute_js", { source: corrected }),
+    ];
+    const next = commands[step++] ?? call("submit_answer", JSON.parse(last).value);
+    return { message: { content: "", tool_calls: [next] } };
+  } };
+  const run = await runEpisode(adapter, "failed-deployments", "code", { seed: 42, latencyMs: 0 });
+  assert.equal(run.exact, true);
+  assert.equal(measure(run).invalidArguments, 1);
+  assert.ok(run.toolAttempts > 2);
+});

@@ -20,3 +20,12 @@ pnpm lab pilot experiments/m5-timeout-retest.json results/m5-timeout-retest
 ```
 
 The reruns select prior failures. Compare each case with the original trace at the same checkpoint, seed, catalog size, and budget. The results diagnose those cases. A fresh broad comparison is needed to estimate the effect across the whole suite.
+
+## MacBook retest results
+
+The original baseline finished with 126 trials. The targeted reruns matched ten warm attempts on checkpoint, seed, catalog size and ordering, expected answer, and execution limits.
+
+- **2B deployment lookup and release-to-commits, four trials.** All four moved from failed to exact. Both search cases previously returned prose. Both Code Mode cases previously exhausted the turn budget. Each rerun used one schema-constrained formatting request.
+- **4B pagination, issue triage, and incident analysis, six trials.** The two original wall timeouts completed in about 79 and 60 seconds on the rerun. Pagination ended with repeated failed scripts, and issue triage exhausted the model-turn budget. The only exact answer was search-based pagination in both rounds. The incident-analysis Code Mode rerun stayed within the output cap and still exhausted its model turns.
+
+The pagination retest showed a script catching and hiding an MCP null-argument validation error. A subsequent regression fix preserves that diagnostic when a script returns no value. A scripted test verified the error feedback and an exact corrected pagination result against the real MCP server. The live comparison above predates that final feedback change.
