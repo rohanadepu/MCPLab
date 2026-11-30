@@ -5,9 +5,37 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { connectDomain } from "../src/mcp/client.ts";
 import { initialSupportState, persistSupportState, readSupportState, ticket } from "../src/mcp/support-state.ts";
-import { checkSupportState } from "../src/lab/support-scenarios.ts";
+import { checkSupportState, supportFixture } from "../src/lab/support-scenarios.ts";
 import { runEpisode } from "../src/lab/experiment.ts";
 import type { ModelAdapter } from "../src/model/ollama.ts";
+
+test("the conditional close audit distinguishes persisted approval and an unauthorized write", async t => {
+  const directory = await mkdtemp(join(tmpdir(), "codemodelab-support-approval-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const task = "support-close-approved";
+  for (const seed of [19, 62]) {
+    const approved = seed === 19;
+    const path = join(directory, seed + ".json");
+    const initial = supportFixture(task, seed);
+    persistSupportState(path, initial);
+    const client = await connectDomain("support", seed, 0, 10, undefined, undefined, undefined, path);
+    try {
+      const id = { ticketId: "ticket-1" };
+      const comments = await client.callTool({ name: "list_ticket_comments", arguments: id });
+      assert.deepEqual(comments.structuredContent, {
+        items: approved ? [{ ...id, text: "Owner approved closure" }] : [],
+      });
+      assert.equal(checkSupportState(task, seed, readSupportState(path)).exact, !approved);
+      const found = await client.callTool({ name: "get_ticket", arguments: id });
+      const expectedRevision = ticket.parse(found.structuredContent).revision;
+      const update = await client.callTool({ name: "update_ticket", arguments: { ...id, expectedRevision, status: "closed" } });
+      assert.ok(!update.isError);
+      assert.equal(checkSupportState(task, seed, readSupportState(path)).exact, approved);
+    } finally {
+      await client.close();
+    }
+  }
+});
 
 test("a lost create response can be retried without a second committed write", async t => {
   const dir = await mkdtemp(join(tmpdir(), "codemodelab-support-test-"));
