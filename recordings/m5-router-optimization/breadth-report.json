@@ -1,0 +1,2817 @@
+{
+  "host": {
+    "cpu": "Apple M5",
+    "totalMemoryBytes": 25769803776,
+    "arch": "arm64",
+    "node": "v24.22.3"
+  },
+  "revision": "d81da7e069c27586c5680bae7a1a1137ce57616a",
+  "routingPolicySha256": "cef116e4bc735266abb54e7381ff48fb73e98c2a38ab8570d937aaf2c250b778",
+  "shortlistPolicySha256": "9fe9d54948c34efd3cf1156e11ba6dc69f77245452efc9101340e18f3be69e7d",
+  "shortlistArm": "adaptive-v2",
+  "model": {
+    "runtime": "ollama",
+    "version": "0.40.19",
+    "name": "qwen3.5:4b-q4_K_M",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "size": 3324173934,
+    "details": {
+      "parameter_size": "4.2B",
+      "quantization_level": "Q4_K_M"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "config": {
+      "model": "qwen3.5:4b-q4_K_M",
+      "context": 16384,
+      "maxOutput": 768,
+      "samplingSeed": 0,
+      "keepAlive": "15m",
+      "temperature": 0,
+      "think": false,
+      "truncate": false
+    }
+  },
+  "openClawVersion": "OpenClaw 2026.11.12 (d8f98b6)",
+  "config": {
+    "checkpoint": "qwen3.5:4b-q4_K_M",
+    "context": 16384,
+    "maxOutput": 768,
+    "arms": [
+      "adaptive",
+      "adaptive-v2",
+      "lab-search"
+    ],
+    "cases": [
+      {
+        "task": "router-rollout-notice",
+        "catalogSize": 10,
+        "seed": 271,
+        "schemaMode": "input-only"
+      },
+      {
+        "task": "router-tracker-title",
+        "catalogSize": 10,
+        "seed": 271,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "router-release-inventory",
+        "catalogSize": 10,
+        "seed": 271,
+        "schemaMode": "input-only"
+      },
+      {
+        "task": "router-incident-retry-summary",
+        "catalogSize": 25,
+        "seed": 271,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "router-critical-by-repository",
+        "catalogSize": 25,
+        "seed": 271,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "router-rollout-and-issue",
+        "catalogSize": 25,
+        "seed": 271,
+        "schemaMode": "input-only"
+      },
+      {
+        "task": "router-sampled-reset-count",
+        "catalogSize": 25,
+        "seed": 271,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "router-sellable-units",
+        "catalogSize": 10,
+        "seed": 271,
+        "schemaMode": "input-only"
+      },
+      {
+        "task": "router-pending-refunds",
+        "catalogSize": 10,
+        "seed": 271,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "router-second-shipment",
+        "catalogSize": 25,
+        "seed": 271,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "router-order-price-range",
+        "catalogSize": 10,
+        "seed": 271,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "router-signup-formula",
+        "catalogSize": 25,
+        "seed": 271,
+        "schemaMode": "input-only"
+      },
+      {
+        "task": "router-variant-state",
+        "catalogSize": 25,
+        "seed": 271,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "router-peak-visits",
+        "catalogSize": 10,
+        "seed": 271,
+        "schemaMode": "input-only"
+      },
+      {
+        "task": "router-cohort-dismissals",
+        "catalogSize": 25,
+        "seed": 271,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "router-rollout-notice",
+        "catalogSize": 100,
+        "seed": 306,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "router-tracker-title",
+        "catalogSize": 25,
+        "seed": 306,
+        "schemaMode": "input-only"
+      },
+      {
+        "task": "router-sellable-units",
+        "catalogSize": 100,
+        "seed": 306,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "router-rollout-and-issue",
+        "catalogSize": 10,
+        "seed": 306,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "router-variant-state",
+        "catalogSize": 10,
+        "seed": 306,
+        "schemaMode": "input-only"
+      }
+    ]
+  },
+  "cases": [
+    [
+      {
+        "trial": {
+          "id": "trial-01",
+          "group": 1,
+          "task": "router-rollout-notice",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 5220,
+        "observedTokens": 5220,
+        "elapsedMs": 5969.073582999999,
+        "modelRequestMs": 5554.889626,
+        "requests": 2,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "traditional"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 5119,
+        "outputTokens": 101,
+        "cachedInputTokens": 2515,
+        "uncachedInputPlusOutput": 2705,
+        "firstRequestToolCount": 11
+      },
+      {
+        "trial": {
+          "id": "trial-02",
+          "group": 1,
+          "task": "router-rollout-notice",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4820,
+        "observedTokens": 4820,
+        "elapsedMs": 6915.027500000001,
+        "modelRequestMs": 6333.209207999998,
+        "requests": 3,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 4705,
+        "outputTokens": 115,
+        "cachedInputTokens": 1982,
+        "uncachedInputPlusOutput": 2838,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-03",
+          "group": 1,
+          "task": "router-rollout-notice",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "lab-search",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4820,
+        "observedTokens": 4820,
+        "elapsedMs": 4309.007084000001,
+        "modelRequestMs": 3863.792207999999,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 4705,
+        "outputTokens": 115,
+        "cachedInputTokens": 3964,
+        "uncachedInputPlusOutput": 856,
+        "firstRequestToolCount": 2
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-04",
+          "group": 2,
+          "task": "router-tracker-title",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 3222,
+        "observedTokens": 3222,
+        "elapsedMs": 5443.551458000002,
+        "modelRequestMs": 4965.872584000004,
+        "requests": 3,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "list_issues"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 3122,
+        "outputTokens": 100,
+        "cachedInputTokens": 1095,
+        "uncachedInputPlusOutput": 2127,
+        "firstRequestToolCount": 3
+      },
+      {
+        "trial": {
+          "id": "trial-05",
+          "group": 2,
+          "task": "router-tracker-title",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 2846,
+        "observedTokens": 2846,
+        "elapsedMs": 4837.585082999998,
+        "modelRequestMs": 4382.427499999998,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 2746,
+        "outputTokens": 100,
+        "cachedInputTokens": 1237,
+        "uncachedInputPlusOutput": 1609,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-06",
+          "group": 2,
+          "task": "router-tracker-title",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 2846,
+        "observedTokens": 2846,
+        "elapsedMs": 3099.2077499999978,
+        "modelRequestMs": 2651.562332999998,
+        "requests": 3,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 2746,
+        "outputTokens": 100,
+        "cachedInputTokens": 2655,
+        "uncachedInputPlusOutput": 191,
+        "firstRequestToolCount": 2
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-07",
+          "group": 3,
+          "task": "router-release-inventory",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "lab-search",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 2718,
+        "observedTokens": 2718,
+        "elapsedMs": 5297.504833999996,
+        "modelRequestMs": 4826.388875999997,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 2611,
+        "outputTokens": 107,
+        "cachedInputTokens": 976,
+        "uncachedInputPlusOutput": 1742,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-08",
+          "group": 3,
+          "task": "router-release-inventory",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 5078,
+        "observedTokens": 5078,
+        "elapsedMs": 8192.934291999998,
+        "modelRequestMs": 7711.695541000001,
+        "requests": 2,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "traditional"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 4903,
+        "outputTokens": 175,
+        "cachedInputTokens": 2381,
+        "uncachedInputPlusOutput": 2697,
+        "firstRequestToolCount": 11
+      },
+      {
+        "trial": {
+          "id": "trial-09",
+          "group": 3,
+          "task": "router-release-inventory",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 1473,
+        "observedTokens": 1473,
+        "elapsedMs": 3332.690208,
+        "modelRequestMs": 2848.357833999995,
+        "requests": 2,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "list_release_commits"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 1399,
+        "outputTokens": 74,
+        "cachedInputTokens": 629,
+        "uncachedInputPlusOutput": 844,
+        "firstRequestToolCount": 3
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-10",
+          "group": 4,
+          "task": "router-incident-retry-summary",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 8432,
+        "observedTokens": 8432,
+        "elapsedMs": 12263.844292000002,
+        "modelRequestMs": 11817.739416000011,
+        "requests": 4,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 8135,
+        "outputTokens": 297,
+        "cachedInputTokens": 4938,
+        "uncachedInputPlusOutput": 3494,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-11",
+          "group": 4,
+          "task": "router-incident-retry-summary",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 8432,
+        "observedTokens": 8432,
+        "elapsedMs": 8910.924374999995,
+        "modelRequestMs": 8470.32796000001,
+        "requests": 4,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 8135,
+        "outputTokens": 297,
+        "cachedInputTokens": 7852,
+        "uncachedInputPlusOutput": 580,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-12",
+          "group": 4,
+          "task": "router-incident-retry-summary",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 8432,
+        "observedTokens": 8432,
+        "elapsedMs": 9015.188332999998,
+        "modelRequestMs": 8588.525084000008,
+        "requests": 4,
+        "toolCalls": 2,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 8135,
+        "outputTokens": 297,
+        "cachedInputTokens": 7852,
+        "uncachedInputPlusOutput": 580,
+        "firstRequestToolCount": 2
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-13",
+          "group": 5,
+          "task": "router-critical-by-repository",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 19249,
+        "observedTokens": 19249,
+        "elapsedMs": 31041.174333999996,
+        "modelRequestMs": 30592.95604199999,
+        "requests": 8,
+        "toolCalls": 4,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "list_repository_issue_archive_billing_us_east",
+            "list_repository_issue_archive_billing_us_west"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 18561,
+        "outputTokens": 688,
+        "cachedInputTokens": 10965,
+        "uncachedInputPlusOutput": 8284,
+        "firstRequestToolCount": 4
+      },
+      {
+        "trial": {
+          "id": "trial-14",
+          "group": 5,
+          "task": "router-critical-by-repository",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": false,
+        "outcome": "exact",
+        "tokens": 6009,
+        "observedTokens": 6009,
+        "elapsedMs": 12282.379292000012,
+        "modelRequestMs": 11841.987708999994,
+        "requests": 4,
+        "toolCalls": 2,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": false,
+        "inputTokens": 5721,
+        "outputTokens": 288,
+        "cachedInputTokens": 3318,
+        "uncachedInputPlusOutput": 2691,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-15",
+          "group": 5,
+          "task": "router-critical-by-repository",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": false,
+        "outcome": "exact",
+        "tokens": 6009,
+        "observedTokens": 6009,
+        "elapsedMs": 9381.445166999998,
+        "modelRequestMs": 8932.043709000005,
+        "requests": 4,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": false,
+        "inputTokens": 5721,
+        "outputTokens": 288,
+        "cachedInputTokens": 5429,
+        "uncachedInputPlusOutput": 580,
+        "firstRequestToolCount": 2
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-16",
+          "group": 6,
+          "task": "router-rollout-and-issue",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": false,
+        "outcome": "exact",
+        "tokens": 6678,
+        "observedTokens": 6678,
+        "elapsedMs": 12362.326499999996,
+        "modelRequestMs": 11956.615334000002,
+        "requests": 4,
+        "toolCalls": 2,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": false,
+        "inputTokens": 6478,
+        "outputTokens": 200,
+        "cachedInputTokens": 2642,
+        "uncachedInputPlusOutput": 4036,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-17",
+          "group": 6,
+          "task": "router-rollout-and-issue",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": false,
+        "outcome": "exact",
+        "tokens": 6678,
+        "observedTokens": 6678,
+        "elapsedMs": 8978.876542000013,
+        "modelRequestMs": 8528.01666699996,
+        "requests": 4,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": false,
+        "inputTokens": 6478,
+        "outputTokens": 200,
+        "cachedInputTokens": 4833,
+        "uncachedInputPlusOutput": 1845,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-18",
+          "group": 6,
+          "task": "router-rollout-and-issue",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": false,
+        "outcome": "exact",
+        "tokens": 6678,
+        "observedTokens": 6678,
+        "elapsedMs": 6728.795500000007,
+        "modelRequestMs": 6303.51125000004,
+        "requests": 4,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": false,
+        "inputTokens": 6478,
+        "outputTokens": 200,
+        "cachedInputTokens": 6317,
+        "uncachedInputPlusOutput": 361,
+        "firstRequestToolCount": 2
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-19",
+          "group": 7,
+          "task": "router-sampled-reset-count",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 7375,
+        "observedTokens": 7375,
+        "elapsedMs": 14067.921957999992,
+        "modelRequestMs": 13517.140293000004,
+        "requests": 4,
+        "toolCalls": 4,
+        "route": {
+          "strategy": "code"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 7069,
+        "outputTokens": 306,
+        "cachedInputTokens": 4175,
+        "uncachedInputPlusOutput": 3200,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-20",
+          "group": 7,
+          "task": "router-sampled-reset-count",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 7375,
+        "observedTokens": 7375,
+        "elapsedMs": 10403.08054200001,
+        "modelRequestMs": 9879.52295699995,
+        "requests": 4,
+        "toolCalls": 4,
+        "route": {
+          "strategy": "code"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 7069,
+        "outputTokens": 306,
+        "cachedInputTokens": 6738,
+        "uncachedInputPlusOutput": 637,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-21",
+          "group": 7,
+          "task": "router-sampled-reset-count",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": true,
+        "outcome": "context_overflow",
+        "tokens": null,
+        "observedTokens": 2755,
+        "elapsedMs": 7415.372833000001,
+        "modelRequestMs": 7020.960333000025,
+        "requests": 3,
+        "toolCalls": 2,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": null,
+        "outputTokens": null,
+        "cachedInputTokens": null,
+        "uncachedInputPlusOutput": null,
+        "firstRequestToolCount": 2
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-22",
+          "group": 8,
+          "task": "router-sellable-units",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 2261,
+        "observedTokens": 2261,
+        "elapsedMs": 6276.438083999994,
+        "modelRequestMs": 5888.187540999963,
+        "requests": 3,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 2133,
+        "outputTokens": 128,
+        "cachedInputTokens": 783,
+        "uncachedInputPlusOutput": 1478,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-23",
+          "group": 8,
+          "task": "router-sellable-units",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "lab-search",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 2261,
+        "observedTokens": 2261,
+        "elapsedMs": 5017.597582999995,
+        "modelRequestMs": 4613.327166999981,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 2133,
+        "outputTokens": 128,
+        "cachedInputTokens": 2043,
+        "uncachedInputPlusOutput": 218,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-24",
+          "group": 8,
+          "task": "router-sellable-units",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 3915,
+        "observedTokens": 3915,
+        "elapsedMs": 6164.1595420000085,
+        "modelRequestMs": 5666.824666999979,
+        "requests": 2,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "traditional"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 3820,
+        "outputTokens": 95,
+        "cachedInputTokens": 1871,
+        "uncachedInputPlusOutput": 2044,
+        "firstRequestToolCount": 11
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-25",
+          "group": 9,
+          "task": "router-pending-refunds",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4040,
+        "observedTokens": 4040,
+        "elapsedMs": 6456.221749999997,
+        "modelRequestMs": 6063.035333999986,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 3945,
+        "outputTokens": 95,
+        "cachedInputTokens": 1672,
+        "uncachedInputPlusOutput": 2368,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-26",
+          "group": 9,
+          "task": "router-pending-refunds",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4040,
+        "observedTokens": 4040,
+        "elapsedMs": 3581.611917000002,
+        "modelRequestMs": 3178.844916000002,
+        "requests": 3,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 3945,
+        "outputTokens": 95,
+        "cachedInputTokens": 3817,
+        "uncachedInputPlusOutput": 223,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-27",
+          "group": 9,
+          "task": "router-pending-refunds",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 1725,
+        "observedTokens": 1725,
+        "elapsedMs": 3491.9482089999947,
+        "modelRequestMs": 3094.123581999971,
+        "requests": 2,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "list_order_refunds"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 1662,
+        "outputTokens": 63,
+        "cachedInputTokens": 773,
+        "uncachedInputPlusOutput": 952,
+        "firstRequestToolCount": 3
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-28",
+          "group": 10,
+          "task": "router-second-shipment",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4803,
+        "observedTokens": 4803,
+        "elapsedMs": 9887.091833999992,
+        "modelRequestMs": 9477.23408299996,
+        "requests": 3,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 4630,
+        "outputTokens": 173,
+        "cachedInputTokens": 1920,
+        "uncachedInputPlusOutput": 2883,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-29",
+          "group": 10,
+          "task": "router-second-shipment",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 2658,
+        "observedTokens": 2658,
+        "elapsedMs": 6979.629875000013,
+        "modelRequestMs": 6571.171834000008,
+        "requests": 2,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "list_orders"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 2515,
+        "outputTokens": 143,
+        "cachedInputTokens": 1185,
+        "uncachedInputPlusOutput": 1473,
+        "firstRequestToolCount": 3
+      },
+      {
+        "trial": {
+          "id": "trial-30",
+          "group": 10,
+          "task": "router-second-shipment",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4803,
+        "observedTokens": 4803,
+        "elapsedMs": 6829.302082999988,
+        "modelRequestMs": 6413.496040999977,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 4630,
+        "outputTokens": 173,
+        "cachedInputTokens": 3985,
+        "uncachedInputPlusOutput": 818,
+        "firstRequestToolCount": 2
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-31",
+          "group": 11,
+          "task": "router-order-price-range",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 1959,
+        "observedTokens": 1959,
+        "elapsedMs": 6057.611249999987,
+        "modelRequestMs": 5641.785667000018,
+        "requests": 2,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "list_order_lines"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 1833,
+        "outputTokens": 126,
+        "cachedInputTokens": 861,
+        "uncachedInputPlusOutput": 1098,
+        "firstRequestToolCount": 3
+      },
+      {
+        "trial": {
+          "id": "trial-32",
+          "group": 11,
+          "task": "router-order-price-range",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4257,
+        "observedTokens": 4257,
+        "elapsedMs": 9409.385083000001,
+        "modelRequestMs": 8957.338915999979,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 4086,
+        "outputTokens": 171,
+        "cachedInputTokens": 1721,
+        "uncachedInputPlusOutput": 2536,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-33",
+          "group": 11,
+          "task": "router-order-price-range",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4257,
+        "observedTokens": 4257,
+        "elapsedMs": 6136.5462919999845,
+        "modelRequestMs": 5708.732999000058,
+        "requests": 3,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 4086,
+        "outputTokens": 171,
+        "cachedInputTokens": 3963,
+        "uncachedInputPlusOutput": 294,
+        "firstRequestToolCount": 2
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-34",
+          "group": 12,
+          "task": "router-signup-formula",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 3568,
+        "observedTokens": 3568,
+        "elapsedMs": 6922.236250000016,
+        "modelRequestMs": 6524.501373999985,
+        "requests": 4,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 3460,
+        "outputTokens": 108,
+        "cachedInputTokens": 1370,
+        "uncachedInputPlusOutput": 2198,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-35",
+          "group": 12,
+          "task": "router-signup-formula",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 3568,
+        "observedTokens": 3568,
+        "elapsedMs": 4604.955665999965,
+        "modelRequestMs": 4199.56491799996,
+        "requests": 4,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 3460,
+        "outputTokens": 108,
+        "cachedInputTokens": 3379,
+        "uncachedInputPlusOutput": 189,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-36",
+          "group": 12,
+          "task": "router-signup-formula",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 1337,
+        "observedTokens": 1337,
+        "elapsedMs": 4401.160999999964,
+        "modelRequestMs": 3968.251124000002,
+        "requests": 2,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "get_metric_definition"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 1243,
+        "outputTokens": 94,
+        "cachedInputTokens": 589,
+        "uncachedInputPlusOutput": 748,
+        "firstRequestToolCount": 3
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-37",
+          "group": 13,
+          "task": "router-variant-state",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 7219,
+        "observedTokens": 7219,
+        "elapsedMs": 9522.169834,
+        "modelRequestMs": 9112.280249999953,
+        "requests": 5,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 7072,
+        "outputTokens": 147,
+        "cachedInputTokens": 4170,
+        "uncachedInputPlusOutput": 3049,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-38",
+          "group": 13,
+          "task": "router-variant-state",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 5267,
+        "observedTokens": 5267,
+        "elapsedMs": 13870.03262500005,
+        "modelRequestMs": 13453.976041999995,
+        "requests": 4,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "list_experiment_cohorts",
+            "list_experiment_preview_cohorts_billing_us_east"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 4980,
+        "outputTokens": 287,
+        "cachedInputTokens": 2575,
+        "uncachedInputPlusOutput": 2692,
+        "firstRequestToolCount": 4
+      },
+      {
+        "trial": {
+          "id": "trial-39",
+          "group": 13,
+          "task": "router-variant-state",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 7219,
+        "observedTokens": 7219,
+        "elapsedMs": 6087.381082999986,
+        "modelRequestMs": 5679.64495799999,
+        "requests": 5,
+        "toolCalls": 2,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 7072,
+        "outputTokens": 147,
+        "cachedInputTokens": 6611,
+        "uncachedInputPlusOutput": 608,
+        "firstRequestToolCount": 2
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-40",
+          "group": 14,
+          "task": "router-peak-visits",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 2817,
+        "observedTokens": 2817,
+        "elapsedMs": 10727.711124999973,
+        "modelRequestMs": 10319.64687399997,
+        "requests": 2,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "get_cohort_metrics"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 2575,
+        "outputTokens": 242,
+        "cachedInputTokens": 1179,
+        "uncachedInputPlusOutput": 1638,
+        "firstRequestToolCount": 3
+      },
+      {
+        "trial": {
+          "id": "trial-41",
+          "group": 14,
+          "task": "router-peak-visits",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "lab-search",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4178,
+        "observedTokens": 4178,
+        "elapsedMs": 13407.960958999989,
+        "modelRequestMs": 12995.223373999994,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 3882,
+        "outputTokens": 296,
+        "cachedInputTokens": 1800,
+        "uncachedInputPlusOutput": 2378,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-42",
+          "group": 14,
+          "task": "router-peak-visits",
+          "seed": 271,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4570,
+        "observedTokens": 4570,
+        "elapsedMs": 10576.68991700001,
+        "modelRequestMs": 10154.55579199997,
+        "requests": 2,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "traditional"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 4359,
+        "outputTokens": 211,
+        "cachedInputTokens": 2230,
+        "uncachedInputPlusOutput": 2340,
+        "firstRequestToolCount": 11
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-43",
+          "group": 15,
+          "task": "router-cohort-dismissals",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 16130,
+        "observedTokens": 16130,
+        "elapsedMs": 38569.253791999945,
+        "modelRequestMs": 38158.041916999966,
+        "requests": 3,
+        "toolCalls": 2,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 15770,
+        "outputTokens": 360,
+        "cachedInputTokens": 1461,
+        "uncachedInputPlusOutput": 14669,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-44",
+          "group": 15,
+          "task": "router-cohort-dismissals",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 5698,
+        "observedTokens": 5698,
+        "elapsedMs": 14483.909417000017,
+        "modelRequestMs": 13900.658209000016,
+        "requests": 4,
+        "toolCalls": 4,
+        "route": {
+          "strategy": "code"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 5393,
+        "outputTokens": 305,
+        "cachedInputTokens": 3057,
+        "uncachedInputPlusOutput": 2641,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-45",
+          "group": 15,
+          "task": "router-cohort-dismissals",
+          "seed": 271,
+          "catalogSize": 25,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 5698,
+        "observedTokens": 5698,
+        "elapsedMs": 11399.86275000003,
+        "modelRequestMs": 10871.67816499999,
+        "requests": 4,
+        "toolCalls": 4,
+        "route": {
+          "strategy": "code"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 5393,
+        "outputTokens": 305,
+        "cachedInputTokens": 5061,
+        "uncachedInputPlusOutput": 637,
+        "firstRequestToolCount": 2
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-46",
+          "group": 16,
+          "task": "router-rollout-notice",
+          "seed": 306,
+          "catalogSize": 100,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 6745,
+        "observedTokens": 6745,
+        "elapsedMs": 10061.987874999992,
+        "modelRequestMs": 9605.875166999991,
+        "requests": 3,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 6630,
+        "outputTokens": 115,
+        "cachedInputTokens": 2952,
+        "uncachedInputPlusOutput": 3793,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-47",
+          "group": 16,
+          "task": "router-rollout-notice",
+          "seed": 306,
+          "catalogSize": 100,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 6745,
+        "observedTokens": 6745,
+        "elapsedMs": 5629.921458000026,
+        "modelRequestMs": 5203.046166999964,
+        "requests": 3,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 6630,
+        "outputTokens": 115,
+        "cachedInputTokens": 5892,
+        "uncachedInputPlusOutput": 853,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-48",
+          "group": 16,
+          "task": "router-rollout-notice",
+          "seed": 306,
+          "catalogSize": 100,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 6745,
+        "observedTokens": 6745,
+        "elapsedMs": 4560.812917000032,
+        "modelRequestMs": 4140.280792000005,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 6630,
+        "outputTokens": 115,
+        "cachedInputTokens": 6536,
+        "uncachedInputPlusOutput": 209,
+        "firstRequestToolCount": 2
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-49",
+          "group": 17,
+          "task": "router-tracker-title",
+          "seed": 306,
+          "catalogSize": 25,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4888,
+        "observedTokens": 4888,
+        "elapsedMs": 14546.973790999968,
+        "modelRequestMs": 14129.43870900001,
+        "requests": 4,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "list_issues"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 4607,
+        "outputTokens": 281,
+        "cachedInputTokens": 2149,
+        "uncachedInputPlusOutput": 2739,
+        "firstRequestToolCount": 3
+      },
+      {
+        "trial": {
+          "id": "trial-50",
+          "group": 17,
+          "task": "router-tracker-title",
+          "seed": 306,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 3036,
+        "observedTokens": 3036,
+        "elapsedMs": 5716.615291000053,
+        "modelRequestMs": 5296.253959000052,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 2936,
+        "outputTokens": 100,
+        "cachedInputTokens": 1611,
+        "uncachedInputPlusOutput": 1425,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-51",
+          "group": 17,
+          "task": "router-tracker-title",
+          "seed": 306,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 3036,
+        "observedTokens": 3036,
+        "elapsedMs": 4014.209375000035,
+        "modelRequestMs": 3613.38308400003,
+        "requests": 3,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 2936,
+        "outputTokens": 100,
+        "cachedInputTokens": 2845,
+        "uncachedInputPlusOutput": 191,
+        "firstRequestToolCount": 2
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-52",
+          "group": 18,
+          "task": "router-sellable-units",
+          "seed": 306,
+          "catalogSize": 100,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": true,
+        "exact": false,
+        "grounded": false,
+        "outcome": "incorrect_answer",
+        "tokens": 23782,
+        "observedTokens": 23782,
+        "elapsedMs": 54025.14175000001,
+        "modelRequestMs": 53594.67741799989,
+        "requests": 8,
+        "toolCalls": 4,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": 22630,
+        "outputTokens": 1152,
+        "cachedInputTokens": 14955,
+        "uncachedInputPlusOutput": 8827,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-53",
+          "group": 18,
+          "task": "router-sellable-units",
+          "seed": 306,
+          "catalogSize": 100,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": true,
+        "exact": false,
+        "grounded": false,
+        "outcome": "incorrect_answer",
+        "tokens": 23782,
+        "observedTokens": 23782,
+        "elapsedMs": 43487.437125,
+        "modelRequestMs": 43046.95491899998,
+        "requests": 8,
+        "toolCalls": 4,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": 22630,
+        "outputTokens": 1152,
+        "cachedInputTokens": 21722,
+        "uncachedInputPlusOutput": 2060,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-54",
+          "group": 18,
+          "task": "router-sellable-units",
+          "seed": 306,
+          "catalogSize": 100,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": true,
+        "exact": false,
+        "grounded": false,
+        "outcome": "incorrect_answer",
+        "tokens": 23782,
+        "observedTokens": 23782,
+        "elapsedMs": 43890.33991599991,
+        "modelRequestMs": 43452.364918000065,
+        "requests": 8,
+        "toolCalls": 4,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": 22630,
+        "outputTokens": 1152,
+        "cachedInputTokens": 21722,
+        "uncachedInputPlusOutput": 2060,
+        "firstRequestToolCount": 2
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-55",
+          "group": 19,
+          "task": "router-rollout-and-issue",
+          "seed": 306,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 5496,
+        "observedTokens": 5496,
+        "elapsedMs": 10137.930083000101,
+        "modelRequestMs": 9736.037834000075,
+        "requests": 3,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 5358,
+        "outputTokens": 138,
+        "cachedInputTokens": 2358,
+        "uncachedInputPlusOutput": 3138,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-56",
+          "group": 19,
+          "task": "router-rollout-and-issue",
+          "seed": 306,
+          "catalogSize": 10,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 5496,
+        "observedTokens": 5496,
+        "elapsedMs": 5699.987250000006,
+        "modelRequestMs": 5304.4809579998255,
+        "requests": 3,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 5358,
+        "outputTokens": 138,
+        "cachedInputTokens": 5197,
+        "uncachedInputPlusOutput": 299,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-57",
+          "group": 19,
+          "task": "router-rollout-and-issue",
+          "seed": 306,
+          "catalogSize": 10,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 5496,
+        "observedTokens": 5496,
+        "elapsedMs": 6475.540292000049,
+        "modelRequestMs": 6065.88816699991,
+        "requests": 3,
+        "toolCalls": 2,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 5358,
+        "outputTokens": 138,
+        "cachedInputTokens": 5197,
+        "uncachedInputPlusOutput": 299,
+        "firstRequestToolCount": 2
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-58",
+          "group": 20,
+          "task": "router-variant-state",
+          "seed": 306,
+          "catalogSize": 10,
+          "arm": "adaptive-v2",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 3566,
+        "observedTokens": 3566,
+        "elapsedMs": 9141.890874999925,
+        "modelRequestMs": 8701.435792999924,
+        "requests": 4,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "list_experiment_cohorts"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 3400,
+        "outputTokens": 166,
+        "cachedInputTokens": 1770,
+        "uncachedInputPlusOutput": 1796,
+        "firstRequestToolCount": 3
+      },
+      {
+        "trial": {
+          "id": "trial-59",
+          "group": 20,
+          "task": "router-variant-state",
+          "seed": 306,
+          "catalogSize": 10,
+          "arm": "lab-search",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4869,
+        "observedTokens": 4869,
+        "elapsedMs": 8625.496959000011,
+        "modelRequestMs": 8211.384124999982,
+        "requests": 4,
+        "toolCalls": 2,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 4703,
+        "outputTokens": 166,
+        "cachedInputTokens": 3425,
+        "uncachedInputPlusOutput": 1444,
+        "firstRequestToolCount": 2
+      },
+      {
+        "trial": {
+          "id": "trial-60",
+          "group": 20,
+          "task": "router-variant-state",
+          "seed": 306,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 6252,
+        "observedTokens": 6252,
+        "elapsedMs": 13681.040583999944,
+        "modelRequestMs": 13274.371749000158,
+        "requests": 3,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "traditional"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 5985,
+        "outputTokens": 267,
+        "cachedInputTokens": 3859,
+        "uncachedInputPlusOutput": 2393,
+        "firstRequestToolCount": 11
+      }
+    ]
+  ],
+  "comparisons": {
+    "adaptive-v2": {
+      "bothExact": 19,
+      "bothComplete": 17,
+      "adaptiveOnlyComplete": 0,
+      "otherOnlyComplete": 1,
+      "adaptiveMinusOtherTokensWhenBothComplete": {
+        "n": 17,
+        "median": 1654
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothComplete": {
+        "n": 17,
+        "median": 203.7946660000016
+      },
+      "adaptiveMinusOtherModelMsWhenBothComplete": {
+        "n": 17,
+        "median": 231.31379399995785
+      },
+      "adaptiveMinusOtherTokens": {
+        "n": 19,
+        "median": 400
+      },
+      "adaptiveMinusOtherElapsedMs": {
+        "n": 19,
+        "median": 203.7946660000016
+      },
+      "adaptiveMinusOtherModelMs": {
+        "n": 19,
+        "median": 231.31379399995785
+      },
+      "bothExactAllowingSingleEmbeddedJsonBlock": 19,
+      "adaptiveMinusOtherTokensAllowingSingleEmbeddedJsonBlock": {
+        "n": 19,
+        "median": 400
+      }
+    },
+    "lab-search": {
+      "bothExact": 18,
+      "bothComplete": 16,
+      "adaptiveOnlyComplete": 1,
+      "otherOnlyComplete": 0,
+      "adaptiveMinusOtherTokensWhenBothComplete": {
+        "n": 16,
+        "median": 0
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothComplete": {
+        "n": 16,
+        "median": 1403.314229000006
+      },
+      "adaptiveMinusOtherModelMsWhenBothComplete": {
+        "n": 16,
+        "median": 1372.2974589999994
+      },
+      "adaptiveMinusOtherTokens": {
+        "n": 18,
+        "median": 0
+      },
+      "adaptiveMinusOtherElapsedMs": {
+        "n": 18,
+        "median": -277.9219785000023
+      },
+      "adaptiveMinusOtherModelMs": {
+        "n": 18,
+        "median": -314.68668750001234
+      },
+      "bothExactAllowingSingleEmbeddedJsonBlock": 18,
+      "adaptiveMinusOtherTokensAllowingSingleEmbeddedJsonBlock": {
+        "n": 18,
+        "median": 0
+      }
+    }
+  },
+  "shortlistComparisons": {
+    "adaptive": {
+      "bothComplete": 17,
+      "shortlistOnlyComplete": 1,
+      "comparatorOnlyComplete": 0,
+      "bothExactState": 0,
+      "shortlistMinusComparatorTokens": {
+        "n": 17,
+        "median": -1654
+      },
+      "shortlistMinusComparatorPercentTokens": {
+        "n": 17,
+        "median": -27.03975619891952
+      },
+      "shortlistMinusComparatorUncachedInputPlusOutput": {
+        "n": 17,
+        "median": -597
+      },
+      "shortlistMinusComparatorPercentUncachedInputPlusOutput": {
+        "n": 17,
+        "median": -27.690802348336597
+      },
+      "shortlistMinusComparatorElapsedMs": {
+        "n": 17,
+        "median": -203.7946660000016
+      },
+      "shortlistMinusComparatorRequests": {
+        "n": 17,
+        "median": 0
+      }
+    },
+    "lab-search": {
+      "bothComplete": 16,
+      "shortlistOnlyComplete": 2,
+      "comparatorOnlyComplete": 0,
+      "bothExactState": 0,
+      "shortlistMinusComparatorTokens": {
+        "n": 16,
+        "median": -1274
+      },
+      "shortlistMinusComparatorPercentTokens": {
+        "n": 16,
+        "median": -26.900449058588947
+      },
+      "shortlistMinusComparatorUncachedInputPlusOutput": {
+        "n": 16,
+        "median": 176
+      },
+      "shortlistMinusComparatorPercentUncachedInputPlusOutput": {
+        "n": 16,
+        "median": 12.18836565096953
+      },
+      "shortlistMinusComparatorElapsedMs": {
+        "n": 16,
+        "median": 23.031917000011163
+      },
+      "shortlistMinusComparatorRequests": {
+        "n": 16,
+        "median": 0
+      }
+    }
+  },
+  "scores": {
+    "adaptive": {
+      "attempts": 20,
+      "exact": 19,
+      "exactAnswer": 19,
+      "normalizedAnswerExact": 19,
+      "schemaValidResponse": 20,
+      "completeWorkflow": 17,
+      "exactWithRequiredTools": 17,
+      "exactAllowingSingleEmbeddedJsonBlock": 19
+    },
+    "adaptive-v2": {
+      "attempts": 20,
+      "exact": 19,
+      "exactAnswer": 19,
+      "normalizedAnswerExact": 19,
+      "schemaValidResponse": 20,
+      "completeWorkflow": 18,
+      "exactWithRequiredTools": 18,
+      "exactAllowingSingleEmbeddedJsonBlock": 19
+    },
+    "lab-search": {
+      "attempts": 20,
+      "exact": 18,
+      "exactAnswer": 18,
+      "normalizedAnswerExact": 18,
+      "schemaValidResponse": 19,
+      "completeWorkflow": 16,
+      "exactWithRequiredTools": 16,
+      "exactAllowingSingleEmbeddedJsonBlock": 18
+    }
+  },
+  "byTask": {
+    "router-rollout-notice": {
+      "adaptive": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      },
+      "adaptive-v2": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      },
+      "lab-search": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      }
+    },
+    "router-tracker-title": {
+      "adaptive": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      },
+      "adaptive-v2": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      },
+      "lab-search": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      }
+    },
+    "router-release-inventory": {
+      "adaptive": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "adaptive-v2": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "lab-search": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      }
+    },
+    "router-incident-retry-summary": {
+      "adaptive": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "adaptive-v2": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "lab-search": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      }
+    },
+    "router-critical-by-repository": {
+      "adaptive": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "adaptive-v2": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "lab-search": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      }
+    },
+    "router-rollout-and-issue": {
+      "adaptive": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      },
+      "adaptive-v2": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      },
+      "lab-search": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      }
+    },
+    "router-sampled-reset-count": {
+      "adaptive": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "adaptive-v2": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "lab-search": {
+        "attempts": 1,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 0,
+        "completeWorkflow": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      }
+    },
+    "router-sellable-units": {
+      "adaptive": {
+        "attempts": 2,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "adaptive-v2": {
+        "attempts": 2,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "lab-search": {
+        "attempts": 2,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      }
+    },
+    "router-pending-refunds": {
+      "adaptive": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "adaptive-v2": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "lab-search": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      }
+    },
+    "router-second-shipment": {
+      "adaptive": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "adaptive-v2": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "lab-search": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      }
+    },
+    "router-order-price-range": {
+      "adaptive": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "adaptive-v2": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "lab-search": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      }
+    },
+    "router-signup-formula": {
+      "adaptive": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "adaptive-v2": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "lab-search": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      }
+    },
+    "router-variant-state": {
+      "adaptive": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      },
+      "adaptive-v2": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      },
+      "lab-search": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      }
+    },
+    "router-peak-visits": {
+      "adaptive": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "adaptive-v2": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "lab-search": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      }
+    },
+    "router-cohort-dismissals": {
+      "adaptive": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "adaptive-v2": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "lab-search": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      }
+    }
+  }
+}
