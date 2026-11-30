@@ -38,15 +38,25 @@ On the six paired successes with OpenClaw Search, Adaptive used 10,979 fewer tot
 
 Fixed Search exceeded context after adding the raw log results to the prompt. Code Mode counted events in the sandbox and fed compact results back to the model. Fixed Code Mode exhausted the request cap on each release lookup. OpenClaw Search exhausted the same cap on every log rollup, and OpenClaw Direct hit the wall-clock limit on each of those attempts. [Scored read report](heldout-report.json) · [Frozen plan and all 45 traces](heldout.zip)
 
+## Full-catalog recovery control
+
+After the first recovery panel, we tested CodeModeLab's fixed Direct mode with the same 9B checkpoint, three seeds, and limits. Each first model request contained all 25 MCP tools, including `update_ticket`, and the answer submission control.
+
+Direct made exactly the two remaining writes and verified the resulting state in all three seeds. It returned the exact final answer once. The other two trials reached the 90-second cap after the verification read, during the next model request. The one complete Direct trial used 44,708 tokens, compared with 27,067 for OpenClaw Search on that seed.
+
+The control shows that the same model and MCP tools could finish the state changes once the write tool was available from the start. Loading the full catalog still left two runs without a final answer under the time limit. This diagnostic reused the recovery task after the initial comparison. [Scored control report](direct-report.json) · [Frozen plan and all three traces](direct.zip)
+
 ## Replay
 
-The archives contain the plans, traces, reported model usage, and calls to the synthetic MCP servers. Local workspace paths are replaced with a placeholder. The plans record the MacBook's local commit IDs. GitHub has matching source trees for both runs. [Recovery source](https://github.com/rohanadepu/CodeModeLab/tree/0df2d8350906c9d9c38cb5af6e749e174ba3d99c) · [Held-out source](https://github.com/rohanadepu/CodeModeLab/tree/33f4c67cd85293186e307ee027638d6e1eac6246) · [Archive checksums](SHA256SUMS)
+The archives contain the plans, traces, reported model usage, and calls to the synthetic MCP servers. Local workspace paths are replaced with a placeholder. The plans record the MacBook's local commit IDs. GitHub has matching source trees for the three runs. [Recovery source](https://github.com/rohanadepu/CodeModeLab/tree/0df2d8350906c9d9c38cb5af6e749e174ba3d99c) · [Held-out source](https://github.com/rohanadepu/CodeModeLab/tree/33f4c67cd85293186e307ee027638d6e1eac6246) · [Control source](https://github.com/rohanadepu/CodeModeLab/tree/4773d30c5c1a2e1c6680266105be8203e8be08a0) · [Archive checksums](SHA256SUMS)
 
 ```sh
 unzip recordings/m5-validation/resume.zip -d results/published-validation-resume
 node src/lab/openclaw-report.ts results/published-validation-resume
 unzip recordings/m5-validation/heldout.zip -d results/published-validation-heldout
 node src/lab/openclaw-report.ts results/published-validation-heldout
+unzip recordings/m5-validation/direct.zip -d results/published-validation-direct
+node src/lab/openclaw-report.ts results/published-validation-direct
 ```
 
 The panels cover one synthetic write workflow and three synthetic read workflows on different checkpoints. The seeded repeats exercise fixture variation within each workflow. Repository checks ran briefly during the held-out panel, so treat wall-clock comparisons as descriptive.
