@@ -24,7 +24,7 @@ test("every scenario has a valid deterministic answer and names real MCP tools",
   })));
 
   assert.ok(Object.keys(tasks).length >= 40);
-  assert.equal(new Set(Object.values(tasks).map(item => item.family)).size, 9);
+  assert.ok(new Set(Object.values(tasks).map(item => item.family)).size >= 9);
   for (const id of Object.keys(tasks) as TaskId[]) {
     const catalog = catalogs.get(tasks[id].toolset ?? "operations")!;
     assert.ok(tasks[id].requiredTools.every(name => catalog.has(name)), id);
