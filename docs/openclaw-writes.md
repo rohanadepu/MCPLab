@@ -22,3 +22,5 @@ node src/lab/openclaw-study.ts experiments/m5-openclaw-writes.json \
   work/openclaw-runtime/node_modules/.bin/openclaw results/openclaw-writes work/openclaw-write-state
 node src/lab/openclaw-report.ts results/openclaw-writes
 ```
+
+All 20 attempts are recorded. [Results, state checks, and raw traces](../recordings/m5-openclaw-writes/README.md)

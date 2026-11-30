@@ -85,3 +85,5 @@ The 9B checkpoint was tested against the 4B checkpoint on matched commerce and a
 Run `pnpm lab route deployment-service-by-id` to choose an execution strategy locally. The decision is recorded before the first model call. [Router design and benchmarks](docs/adaptive-routing.md)
 
 The cross-host comparison ran the same local checkpoint and MCP tasks in CodeModeLab and OpenClaw. [OpenClaw comparison](recordings/m5-openclaw-comparison/README.md)
+
+The write comparison gives both hosts the complete synthetic support MCP catalog and verifies every committed mutation. [Full MCP catalog and write results](recordings/m5-openclaw-writes/README.md)
