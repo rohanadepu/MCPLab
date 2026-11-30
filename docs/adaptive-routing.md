@@ -41,3 +41,5 @@ The smoke plan is complete. [Results and all 24 traces](../recordings/m5-adaptiv
 ## Follow-up plans
 
 The token-cutoff and output-recovery plans repeat three smoke cases after lowering the direct schema allowance and surfacing oversized sandbox results as a retryable correction. Identical failed scripts receive the original reduction guidance without reissuing their tool calls. The lean-catalog plan checks an input-only catalog on a separate lookup and seed. Each plan compares all four arms. The repeated cases measure changes against the original run. The lean-catalog case checks a separate regime.
+
+The follow-up completed all 16 attempts. [Follow-up results and traces](../recordings/m5-adaptive-refined/README.md)

@@ -1,0 +1,980 @@
+{
+  "formatVersion": 1,
+  "stages": {
+    "token-cutoff": {
+      "config": {
+        "version": 1,
+        "label": "M5 Adaptive token cutoff replay",
+        "models": [
+          "qwen3.5:4b-q4_K_M"
+        ],
+        "tasks": [
+          "deployment-service-by-id",
+          "release-commit-diff"
+        ],
+        "catalogSizes": [
+          10
+        ],
+        "seeds": [
+          103
+        ],
+        "repetitions": 1,
+        "context": 16384,
+        "maxOutput": 768,
+        "latencyMs": 0,
+        "schemaMode": "input-output",
+        "strategies": [
+          "traditional",
+          "search",
+          "code",
+          "adaptive"
+        ]
+      },
+      "source": {
+        "commit": "3d945565eb25edfe46b9ea1c4845d45a4666778b",
+        "dirty": false
+      },
+      "report": {
+        "formatVersion": 1,
+        "plannedTrials": 8,
+        "recordedTrials": 8,
+        "matchedGroups": 2,
+        "incompleteGroups": 0,
+        "selected": {
+          "traditional": 0,
+          "search": 2,
+          "code": 0
+        },
+        "routingTimeMs": {
+          "n": 2,
+          "max": 0.140332999999373
+        },
+        "exact": {
+          "traditional": 2,
+          "search": 2,
+          "code": 2,
+          "adaptive": 2
+        },
+        "comparisons": {
+          "traditional": {
+            "bothExact": 2,
+            "adaptiveMinusFixedWhenBothExact": {
+              "reportedTokens": {
+                "n": 2,
+                "median": -3414.5
+              },
+              "elapsedMs": {
+                "n": 2,
+                "median": -5508.902812500003
+              },
+              "modelCalls": {
+                "n": 2,
+                "median": 1
+              },
+              "underlyingInvocations": {
+                "n": 2,
+                "median": 0
+              }
+            }
+          },
+          "search": {
+            "bothExact": 2,
+            "adaptiveMinusFixedWhenBothExact": {
+              "reportedTokens": {
+                "n": 2,
+                "median": 0
+              },
+              "elapsedMs": {
+                "n": 2,
+                "median": -2402.233479000004
+              },
+              "modelCalls": {
+                "n": 2,
+                "median": 0
+              },
+              "underlyingInvocations": {
+                "n": 2,
+                "median": 0
+              }
+            }
+          },
+          "code": {
+            "bothExact": 2,
+            "adaptiveMinusFixedWhenBothExact": {
+              "reportedTokens": {
+                "n": 2,
+                "median": -2197.5
+              },
+              "elapsedMs": {
+                "n": 2,
+                "median": -5433.520020500002
+              },
+              "modelCalls": {
+                "n": 2,
+                "median": -0.5
+              },
+              "underlyingInvocations": {
+                "n": 2,
+                "median": 0
+              }
+            }
+          }
+        },
+        "matches": [
+          {
+            "id": "trial-0003",
+            "pairId": "pair-1",
+            "model": "qwen3.5:4b-q4_K_M",
+            "taskId": "deployment-service-by-id",
+            "taskTitle": "Deployment ownership lookup",
+            "taskFamily": "Lookup",
+            "seed": 103,
+            "catalogSize": 10,
+            "phase": "warm",
+            "repetition": 1,
+            "strategy": "adaptive",
+            "route": {
+              "strategy": "search",
+              "reason": "The full catalog exceeds the upfront schema allowance."
+            },
+            "outcomes": {
+              "traditional": {
+                "trial": "trial-0001",
+                "outcome": "exact",
+                "tokens": 8717,
+                "elapsedMs": 8330.603125
+              },
+              "search": {
+                "trial": "trial-0002",
+                "outcome": "exact",
+                "tokens": 6723,
+                "elapsedMs": 7666.679708
+              },
+              "code": {
+                "trial": "trial-0004",
+                "outcome": "exact",
+                "tokens": 9682,
+                "elapsedMs": 9596.389416000002
+              },
+              "adaptive": {
+                "trial": "trial-0003",
+                "outcome": "exact",
+                "tokens": 6723,
+                "elapsedMs": 4362.376250000001
+              }
+            }
+          },
+          {
+            "id": "trial-0008",
+            "pairId": "pair-2",
+            "model": "qwen3.5:4b-q4_K_M",
+            "taskId": "release-commit-diff",
+            "taskTitle": "Compute a release commit-set difference",
+            "taskFamily": "Joins and aggregation",
+            "seed": 103,
+            "catalogSize": 10,
+            "phase": "warm",
+            "repetition": 1,
+            "strategy": "adaptive",
+            "route": {
+              "strategy": "search",
+              "reason": "The full catalog exceeds the upfront schema allowance."
+            },
+            "outcomes": {
+              "traditional": {
+                "trial": "trial-0007",
+                "outcome": "exact",
+                "tokens": 9029,
+                "elapsedMs": 18940.677499999998
+              },
+              "search": {
+                "trial": "trial-0005",
+                "outcome": "exact",
+                "tokens": 4194,
+                "elapsedMs": 13391.26225
+              },
+              "code": {
+                "trial": "trial-0006",
+                "outcome": "exact",
+                "tokens": 5630,
+                "elapsedMs": 17524.125624999993
+              },
+              "adaptive": {
+                "trial": "trial-0008",
+                "outcome": "exact",
+                "tokens": 4194,
+                "elapsedMs": 11891.09874999999
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output-recovery": {
+      "config": {
+        "version": 1,
+        "label": "M5 Adaptive oversized log rollup retest",
+        "models": [
+          "qwen3.5:4b-q4_K_M"
+        ],
+        "tasks": [
+          "event-rollup-verbose"
+        ],
+        "catalogSizes": [
+          25
+        ],
+        "seeds": [
+          103
+        ],
+        "repetitions": 1,
+        "context": 16384,
+        "maxOutput": 768,
+        "latencyMs": 0,
+        "schemaMode": "input-output",
+        "strategies": [
+          "traditional",
+          "search",
+          "code",
+          "adaptive"
+        ]
+      },
+      "source": {
+        "commit": "3d945565eb25edfe46b9ea1c4845d45a4666778b",
+        "dirty": false
+      },
+      "report": {
+        "formatVersion": 1,
+        "plannedTrials": 4,
+        "recordedTrials": 4,
+        "matchedGroups": 1,
+        "incompleteGroups": 0,
+        "selected": {
+          "traditional": 0,
+          "search": 0,
+          "code": 1
+        },
+        "routingTimeMs": {
+          "n": 1,
+          "max": 0.27924999999959255
+        },
+        "exact": {
+          "traditional": 0,
+          "search": 0,
+          "code": 1,
+          "adaptive": 1
+        },
+        "comparisons": {
+          "traditional": {
+            "bothExact": 0,
+            "adaptiveMinusFixedWhenBothExact": {
+              "reportedTokens": {
+                "n": 0,
+                "median": null
+              },
+              "elapsedMs": {
+                "n": 0,
+                "median": null
+              },
+              "modelCalls": {
+                "n": 0,
+                "median": null
+              },
+              "underlyingInvocations": {
+                "n": 0,
+                "median": null
+              }
+            }
+          },
+          "search": {
+            "bothExact": 0,
+            "adaptiveMinusFixedWhenBothExact": {
+              "reportedTokens": {
+                "n": 0,
+                "median": null
+              },
+              "elapsedMs": {
+                "n": 0,
+                "median": null
+              },
+              "modelCalls": {
+                "n": 0,
+                "median": null
+              },
+              "underlyingInvocations": {
+                "n": 0,
+                "median": null
+              }
+            }
+          },
+          "code": {
+            "bothExact": 1,
+            "adaptiveMinusFixedWhenBothExact": {
+              "reportedTokens": {
+                "n": 1,
+                "median": 0
+              },
+              "elapsedMs": {
+                "n": 1,
+                "median": 2951.5890409999956
+              },
+              "modelCalls": {
+                "n": 1,
+                "median": 0
+              },
+              "underlyingInvocations": {
+                "n": 1,
+                "median": 0
+              }
+            }
+          }
+        },
+        "matches": [
+          {
+            "id": "trial-0003",
+            "pairId": "pair-1",
+            "model": "qwen3.5:4b-q4_K_M",
+            "taskId": "event-rollup-verbose",
+            "taskTitle": "Four-incident event rollup with verbose messages",
+            "taskFamily": "Payload pressure",
+            "seed": 103,
+            "catalogSize": 25,
+            "phase": "warm",
+            "repetition": 1,
+            "strategy": "adaptive",
+            "route": {
+              "strategy": "code",
+              "reason": "Reduce a likely large result before sending it to the model."
+            },
+            "outcomes": {
+              "traditional": {
+                "trial": "trial-0001",
+                "outcome": "context_overflow",
+                "tokens": null,
+                "elapsedMs": 15736.609125
+              },
+              "search": {
+                "trial": "trial-0002",
+                "outcome": "context_overflow",
+                "tokens": null,
+                "elapsedMs": 9008.887666999999
+              },
+              "code": {
+                "trial": "trial-0004",
+                "outcome": "exact",
+                "tokens": 13863,
+                "elapsedMs": 13775.145125000003
+              },
+              "adaptive": {
+                "trial": "trial-0003",
+                "outcome": "exact",
+                "tokens": 13863,
+                "elapsedMs": 16726.734166
+              }
+            }
+          }
+        ]
+      }
+    },
+    "lean-catalog": {
+      "config": {
+        "version": 1,
+        "label": "M5 Adaptive routing with lean input-only schemas",
+        "models": [
+          "qwen3.5:4b-q4_K_M"
+        ],
+        "tasks": [
+          "issue-status-by-id"
+        ],
+        "catalogSizes": [
+          10
+        ],
+        "seeds": [
+          42
+        ],
+        "repetitions": 1,
+        "context": 16384,
+        "maxOutput": 768,
+        "latencyMs": 0,
+        "schemaMode": "input-only",
+        "strategies": [
+          "traditional",
+          "search",
+          "code",
+          "adaptive"
+        ]
+      },
+      "source": {
+        "commit": "3d945565eb25edfe46b9ea1c4845d45a4666778b",
+        "dirty": false
+      },
+      "report": {
+        "formatVersion": 1,
+        "plannedTrials": 4,
+        "recordedTrials": 4,
+        "matchedGroups": 1,
+        "incompleteGroups": 0,
+        "selected": {
+          "traditional": 1,
+          "search": 0,
+          "code": 0
+        },
+        "routingTimeMs": {
+          "n": 1,
+          "max": 0.12808299999960582
+        },
+        "exact": {
+          "traditional": 1,
+          "search": 1,
+          "code": 1,
+          "adaptive": 1
+        },
+        "comparisons": {
+          "traditional": {
+            "bothExact": 1,
+            "adaptiveMinusFixedWhenBothExact": {
+              "reportedTokens": {
+                "n": 1,
+                "median": 0
+              },
+              "elapsedMs": {
+                "n": 1,
+                "median": -2844.961875000001
+              },
+              "modelCalls": {
+                "n": 1,
+                "median": 0
+              },
+              "underlyingInvocations": {
+                "n": 1,
+                "median": 0
+              }
+            }
+          },
+          "search": {
+            "bothExact": 1,
+            "adaptiveMinusFixedWhenBothExact": {
+              "reportedTokens": {
+                "n": 1,
+                "median": 2017
+              },
+              "elapsedMs": {
+                "n": 1,
+                "median": -2967.995041
+              },
+              "modelCalls": {
+                "n": 1,
+                "median": -1
+              },
+              "underlyingInvocations": {
+                "n": 1,
+                "median": 0
+              }
+            }
+          },
+          "code": {
+            "bothExact": 1,
+            "adaptiveMinusFixedWhenBothExact": {
+              "reportedTokens": {
+                "n": 1,
+                "median": 1075
+              },
+              "elapsedMs": {
+                "n": 1,
+                "median": -4669.497667
+              },
+              "modelCalls": {
+                "n": 1,
+                "median": -1
+              },
+              "underlyingInvocations": {
+                "n": 1,
+                "median": 0
+              }
+            }
+          }
+        },
+        "matches": [
+          {
+            "id": "trial-0003",
+            "pairId": "pair-1",
+            "model": "qwen3.5:4b-q4_K_M",
+            "taskId": "issue-status-by-id",
+            "taskTitle": "Issue escalation lookup",
+            "taskFamily": "Lookup",
+            "seed": 42,
+            "catalogSize": 10,
+            "phase": "warm",
+            "repetition": 1,
+            "strategy": "adaptive",
+            "route": {
+              "strategy": "traditional",
+              "reason": "The full catalog fits the upfront schema allowance."
+            },
+            "outcomes": {
+              "traditional": {
+                "trial": "trial-0001",
+                "outcome": "exact",
+                "tokens": 4853,
+                "elapsedMs": 5311.644542
+              },
+              "search": {
+                "trial": "trial-0002",
+                "outcome": "exact",
+                "tokens": 2836,
+                "elapsedMs": 5434.677707999999
+              },
+              "code": {
+                "trial": "trial-0004",
+                "outcome": "exact",
+                "tokens": 3778,
+                "elapsedMs": 7136.180333999999
+              },
+              "adaptive": {
+                "trial": "trial-0003",
+                "outcome": "exact",
+                "tokens": 4853,
+                "elapsedMs": 2466.682666999999
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "repeat": [
+    {
+      "stage": "token-cutoff",
+      "task": "deployment-service-by-id",
+      "strategy": "traditional",
+      "originalArmOrder": 1,
+      "newArmOrder": 1,
+      "before": {
+        "trial": "trial-0001",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": null,
+        "elapsedMs": 8846.353375,
+        "tokens": 8717,
+        "toolCalls": 1,
+        "modelCalls": 2,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      },
+      "after": {
+        "trial": "trial-0001",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": null,
+        "elapsedMs": 8330.603125,
+        "tokens": 8717,
+        "toolCalls": 1,
+        "modelCalls": 2,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      }
+    },
+    {
+      "stage": "token-cutoff",
+      "task": "deployment-service-by-id",
+      "strategy": "search",
+      "originalArmOrder": 2,
+      "newArmOrder": 2,
+      "before": {
+        "trial": "trial-0002",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": null,
+        "elapsedMs": 7896.847040999999,
+        "tokens": 6723,
+        "toolCalls": 1,
+        "modelCalls": 3,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      },
+      "after": {
+        "trial": "trial-0002",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": null,
+        "elapsedMs": 7666.679708,
+        "tokens": 6723,
+        "toolCalls": 1,
+        "modelCalls": 3,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      }
+    },
+    {
+      "stage": "token-cutoff",
+      "task": "deployment-service-by-id",
+      "strategy": "adaptive",
+      "originalArmOrder": 3,
+      "newArmOrder": 3,
+      "before": {
+        "trial": "trial-0003",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": {
+          "strategy": "traditional",
+          "reason": "The full catalog fits the upfront schema allowance.",
+          "catalogSchemaBytes": 10906,
+          "estimatedCatalogTokens": 2727,
+          "directCatalogTokenLimit": 3904,
+          "bulkAggregation": false
+        },
+        "elapsedMs": 3407.440125000001,
+        "tokens": 8717,
+        "toolCalls": 1,
+        "modelCalls": 2,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      },
+      "after": {
+        "trial": "trial-0003",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": {
+          "strategy": "search",
+          "reason": "The full catalog exceeds the upfront schema allowance.",
+          "catalogSchemaBytes": 10906,
+          "estimatedCatalogTokens": 2727,
+          "directCatalogTokenLimit": 2000,
+          "bulkAggregation": false
+        },
+        "elapsedMs": 4362.376250000001,
+        "tokens": 6723,
+        "toolCalls": 1,
+        "modelCalls": 3,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      }
+    },
+    {
+      "stage": "token-cutoff",
+      "task": "deployment-service-by-id",
+      "strategy": "code",
+      "originalArmOrder": 4,
+      "newArmOrder": 4,
+      "before": {
+        "trial": "trial-0004",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": null,
+        "elapsedMs": 9676.614709000001,
+        "tokens": 9682,
+        "toolCalls": 1,
+        "modelCalls": 4,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      },
+      "after": {
+        "trial": "trial-0004",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": null,
+        "elapsedMs": 9596.389416000002,
+        "tokens": 9682,
+        "toolCalls": 1,
+        "modelCalls": 4,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      }
+    },
+    {
+      "stage": "token-cutoff",
+      "task": "release-commit-diff",
+      "strategy": "search",
+      "originalArmOrder": 1,
+      "newArmOrder": 1,
+      "before": {
+        "trial": "trial-0005",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": null,
+        "elapsedMs": 13734.852166999997,
+        "tokens": 4194,
+        "toolCalls": 2,
+        "modelCalls": 3,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      },
+      "after": {
+        "trial": "trial-0005",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": null,
+        "elapsedMs": 13391.26225,
+        "tokens": 4194,
+        "toolCalls": 2,
+        "modelCalls": 3,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      }
+    },
+    {
+      "stage": "token-cutoff",
+      "task": "release-commit-diff",
+      "strategy": "code",
+      "originalArmOrder": 2,
+      "newArmOrder": 2,
+      "before": {
+        "trial": "trial-0006",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": null,
+        "elapsedMs": 18115.893041999996,
+        "tokens": 5630,
+        "toolCalls": 2,
+        "modelCalls": 3,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      },
+      "after": {
+        "trial": "trial-0006",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": null,
+        "elapsedMs": 17524.125624999993,
+        "tokens": 5630,
+        "toolCalls": 2,
+        "modelCalls": 3,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      }
+    },
+    {
+      "stage": "token-cutoff",
+      "task": "release-commit-diff",
+      "strategy": "traditional",
+      "originalArmOrder": 3,
+      "newArmOrder": 3,
+      "before": {
+        "trial": "trial-0007",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": null,
+        "elapsedMs": 19255.808208000002,
+        "tokens": 9029,
+        "toolCalls": 2,
+        "modelCalls": 2,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      },
+      "after": {
+        "trial": "trial-0007",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": null,
+        "elapsedMs": 18940.677499999998,
+        "tokens": 9029,
+        "toolCalls": 2,
+        "modelCalls": 2,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      }
+    },
+    {
+      "stage": "token-cutoff",
+      "task": "release-commit-diff",
+      "strategy": "adaptive",
+      "originalArmOrder": 4,
+      "newArmOrder": 4,
+      "before": {
+        "trial": "trial-0008",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": {
+          "strategy": "traditional",
+          "reason": "The full catalog fits the upfront schema allowance.",
+          "catalogSchemaBytes": 10906,
+          "estimatedCatalogTokens": 2727,
+          "directCatalogTokenLimit": 3904,
+          "bulkAggregation": false
+        },
+        "elapsedMs": 14139.895749999996,
+        "tokens": 9029,
+        "toolCalls": 2,
+        "modelCalls": 2,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      },
+      "after": {
+        "trial": "trial-0008",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": {
+          "strategy": "search",
+          "reason": "The full catalog exceeds the upfront schema allowance.",
+          "catalogSchemaBytes": 10906,
+          "estimatedCatalogTokens": 2727,
+          "directCatalogTokenLimit": 2000,
+          "bulkAggregation": false
+        },
+        "elapsedMs": 11891.09874999999,
+        "tokens": 4194,
+        "toolCalls": 2,
+        "modelCalls": 3,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      }
+    },
+    {
+      "stage": "output-recovery",
+      "task": "event-rollup-verbose",
+      "strategy": "traditional",
+      "originalArmOrder": 3,
+      "newArmOrder": 1,
+      "before": {
+        "trial": "trial-0023",
+        "exact": false,
+        "outcome": "context_overflow",
+        "routing": null,
+        "elapsedMs": 22568.88616699999,
+        "tokens": null,
+        "toolCalls": 1,
+        "modelCalls": 2,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      },
+      "after": {
+        "trial": "trial-0001",
+        "exact": false,
+        "outcome": "context_overflow",
+        "routing": null,
+        "elapsedMs": 15736.609125,
+        "tokens": null,
+        "toolCalls": 1,
+        "modelCalls": 2,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      }
+    },
+    {
+      "stage": "output-recovery",
+      "task": "event-rollup-verbose",
+      "strategy": "search",
+      "originalArmOrder": 1,
+      "newArmOrder": 2,
+      "before": {
+        "trial": "trial-0021",
+        "exact": false,
+        "outcome": "context_overflow",
+        "routing": null,
+        "elapsedMs": 11464.685209000017,
+        "tokens": null,
+        "toolCalls": 4,
+        "modelCalls": 3,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      },
+      "after": {
+        "trial": "trial-0002",
+        "exact": false,
+        "outcome": "context_overflow",
+        "routing": null,
+        "elapsedMs": 9008.887666999999,
+        "tokens": null,
+        "toolCalls": 4,
+        "modelCalls": 3,
+        "duplicateScripts": 0,
+        "guestErrors": []
+      }
+    },
+    {
+      "stage": "output-recovery",
+      "task": "event-rollup-verbose",
+      "strategy": "adaptive",
+      "originalArmOrder": 4,
+      "newArmOrder": 3,
+      "before": {
+        "trial": "trial-0024",
+        "exact": false,
+        "outcome": "turn_budget",
+        "routing": {
+          "strategy": "code",
+          "reason": "Reduce a likely large result before sending it to the model.",
+          "catalogSchemaBytes": 27674,
+          "estimatedCatalogTokens": 6919,
+          "directCatalogTokenLimit": 3904,
+          "bulkAggregation": true
+        },
+        "elapsedMs": 18591.460458000016,
+        "tokens": 15927,
+        "toolCalls": 7,
+        "modelCalls": 8,
+        "duplicateScripts": 0,
+        "guestErrors": [
+          "Guest output exceeds the byte limit",
+          "Guest output exceeds the byte limit",
+          "Guest output exceeds the byte limit",
+          "Guest output exceeds the byte limit",
+          "Guest output exceeds the byte limit",
+          "Guest output exceeds the byte limit",
+          "Guest output exceeds the byte limit"
+        ]
+      },
+      "after": {
+        "trial": "trial-0003",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": {
+          "strategy": "code",
+          "reason": "Reduce a likely large result before sending it to the model.",
+          "catalogSchemaBytes": 27674,
+          "estimatedCatalogTokens": 6919,
+          "directCatalogTokenLimit": 2000,
+          "bulkAggregation": true
+        },
+        "elapsedMs": 16726.734166,
+        "tokens": 13863,
+        "toolCalls": 5,
+        "modelCalls": 7,
+        "duplicateScripts": 0,
+        "guestErrors": [
+          "output_too_large"
+        ]
+      }
+    },
+    {
+      "stage": "output-recovery",
+      "task": "event-rollup-verbose",
+      "strategy": "code",
+      "originalArmOrder": 2,
+      "newArmOrder": 4,
+      "before": {
+        "trial": "trial-0022",
+        "exact": false,
+        "outcome": "turn_budget",
+        "routing": null,
+        "elapsedMs": 22771.337375000003,
+        "tokens": 15927,
+        "toolCalls": 7,
+        "modelCalls": 8,
+        "duplicateScripts": 0,
+        "guestErrors": [
+          "Guest output exceeds the byte limit",
+          "Guest output exceeds the byte limit",
+          "Guest output exceeds the byte limit",
+          "Guest output exceeds the byte limit",
+          "Guest output exceeds the byte limit",
+          "Guest output exceeds the byte limit",
+          "Guest output exceeds the byte limit"
+        ]
+      },
+      "after": {
+        "trial": "trial-0004",
+        "exact": true,
+        "outcome": "submitted",
+        "routing": null,
+        "elapsedMs": 13775.145125000003,
+        "tokens": 13863,
+        "toolCalls": 5,
+        "modelCalls": 7,
+        "duplicateScripts": 0,
+        "guestErrors": [
+          "output_too_large"
+        ]
+      }
+    }
+  ]
+}
