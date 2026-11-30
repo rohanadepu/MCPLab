@@ -1,0 +1,1633 @@
+{
+  "host": {
+    "cpu": "Apple M5",
+    "totalMemoryBytes": 25769803776,
+    "arch": "arm64",
+    "node": "v24.22.3"
+  },
+  "revision": "1330283c05550015cf41c30a1edd33e38031e2e0",
+  "routingPolicySha256": "cef116e4bc735266abb54e7381ff48fb73e98c2a38ab8570d937aaf2c250b778",
+  "model": {
+    "runtime": "ollama",
+    "version": "0.40.19",
+    "name": "qwen3.5:4b-q4_K_M",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "size": 3324173934,
+    "details": {
+      "parameter_size": "4.2B",
+      "quantization_level": "Q4_K_M"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "config": {
+      "model": "qwen3.5:4b-q4_K_M",
+      "context": 16384,
+      "maxOutput": 768,
+      "samplingSeed": 0,
+      "keepAlive": "15m",
+      "temperature": 0,
+      "think": false,
+      "truncate": false
+    }
+  },
+  "openClawVersion": "OpenClaw 2026.11.12 (d8f98b6)",
+  "config": {
+    "checkpoint": "qwen3.5:4b-q4_K_M",
+    "context": 16384,
+    "maxOutput": 768,
+    "arms": [
+      "adaptive",
+      "lab-search",
+      "lab-code",
+      "openclaw-direct",
+      "openclaw-search"
+    ],
+    "cases": [
+      {
+        "task": "holdout-release-identification",
+        "catalogSize": 10,
+        "seed": 19,
+        "schemaMode": "input-only"
+      },
+      {
+        "task": "holdout-live-rollout",
+        "catalogSize": 100,
+        "seed": 19,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "holdout-queue-delay-rollup",
+        "catalogSize": 25,
+        "seed": 19,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "holdout-release-identification",
+        "catalogSize": 10,
+        "seed": 62,
+        "schemaMode": "input-only"
+      },
+      {
+        "task": "holdout-live-rollout",
+        "catalogSize": 100,
+        "seed": 62,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "holdout-queue-delay-rollup",
+        "catalogSize": 25,
+        "seed": 62,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "holdout-release-identification",
+        "catalogSize": 10,
+        "seed": 105,
+        "schemaMode": "input-only"
+      },
+      {
+        "task": "holdout-live-rollout",
+        "catalogSize": 100,
+        "seed": 105,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "holdout-queue-delay-rollup",
+        "catalogSize": 25,
+        "seed": 105,
+        "schemaMode": "input-output"
+      }
+    ]
+  },
+  "cases": [
+    [
+      {
+        "trial": {
+          "id": "trial-01",
+          "group": 1,
+          "task": "holdout-release-identification",
+          "seed": 19,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4846,
+        "observedTokens": 4846,
+        "elapsedMs": 8950.039792,
+        "modelRequestMs": 8491.768917,
+        "requests": 2,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "traditional"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-02",
+          "group": 1,
+          "task": "holdout-release-identification",
+          "seed": 19,
+          "catalogSize": 10,
+          "arm": "lab-search",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 2157,
+        "observedTokens": 2157,
+        "elapsedMs": 7811.732958000002,
+        "modelRequestMs": 7343.676707000002,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-03",
+          "group": 1,
+          "task": "holdout-release-identification",
+          "seed": 19,
+          "catalogSize": 10,
+          "arm": "lab-code",
+          "schemaMode": "input-only"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": true,
+        "outcome": "turn_budget",
+        "tokens": 8553,
+        "observedTokens": 8553,
+        "elapsedMs": 28521.769542000002,
+        "modelRequestMs": 25756.65883299999,
+        "requests": 8,
+        "toolCalls": 6,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false
+      },
+      {
+        "trial": {
+          "id": "trial-04",
+          "group": 1,
+          "task": "holdout-release-identification",
+          "seed": 19,
+          "catalogSize": 10,
+          "arm": "openclaw-direct",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 7678,
+        "observedTokens": 7678,
+        "elapsedMs": 17490.420625,
+        "modelRequestMs": 11114.298166,
+        "requests": 2,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-05",
+          "group": 1,
+          "task": "holdout-release-identification",
+          "seed": 19,
+          "catalogSize": 10,
+          "arm": "openclaw-search",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 11789,
+        "observedTokens": 11789,
+        "elapsedMs": 19763.250208000005,
+        "modelRequestMs": 13890.579458000022,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-06",
+          "group": 2,
+          "task": "holdout-live-rollout",
+          "seed": 19,
+          "catalogSize": 100,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4534,
+        "observedTokens": 4534,
+        "elapsedMs": 11597.759874999989,
+        "modelRequestMs": 11129.207624999995,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-07",
+          "group": 2,
+          "task": "holdout-live-rollout",
+          "seed": 19,
+          "catalogSize": 100,
+          "arm": "lab-code",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4572,
+        "observedTokens": 4572,
+        "elapsedMs": 12589.381832999992,
+        "modelRequestMs": 12073.938082999986,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-08",
+          "group": 2,
+          "task": "holdout-live-rollout",
+          "seed": 19,
+          "catalogSize": 100,
+          "arm": "openclaw-direct",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": false,
+        "outcome": "runner_error",
+        "tokens": null,
+        "observedTokens": null,
+        "elapsedMs": 5368.541916999995,
+        "modelRequestMs": 0,
+        "requests": 0,
+        "toolCalls": 0,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "diagnostic": "host_context_precheck"
+      },
+      {
+        "trial": {
+          "id": "trial-09",
+          "group": 2,
+          "task": "holdout-live-rollout",
+          "seed": 19,
+          "catalogSize": 100,
+          "arm": "openclaw-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 19535,
+        "observedTokens": 19535,
+        "elapsedMs": 28691.84704199998,
+        "modelRequestMs": 23152.696541999976,
+        "requests": 4,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-10",
+          "group": 2,
+          "task": "holdout-live-rollout",
+          "seed": 19,
+          "catalogSize": 100,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4534,
+        "observedTokens": 4534,
+        "elapsedMs": 7757.825209000002,
+        "modelRequestMs": 7216.188874000014,
+        "requests": 3,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-11",
+          "group": 3,
+          "task": "holdout-queue-delay-rollup",
+          "seed": 19,
+          "catalogSize": 25,
+          "arm": "lab-code",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 5033,
+        "observedTokens": 5033,
+        "elapsedMs": 18237.885958,
+        "modelRequestMs": 17693.747375000006,
+        "requests": 3,
+        "toolCalls": 3,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-12",
+          "group": 3,
+          "task": "holdout-queue-delay-rollup",
+          "seed": 19,
+          "catalogSize": 25,
+          "arm": "openclaw-direct",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": true,
+        "outcome": "timeout",
+        "tokens": null,
+        "observedTokens": 41511,
+        "elapsedMs": 90005.028708,
+        "modelRequestMs": 82212.92029200002,
+        "requests": 5,
+        "toolCalls": 8,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false
+      },
+      {
+        "trial": {
+          "id": "trial-13",
+          "group": 3,
+          "task": "holdout-queue-delay-rollup",
+          "seed": 19,
+          "catalogSize": 25,
+          "arm": "openclaw-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": true,
+        "outcome": "turn_budget",
+        "tokens": 41408,
+        "observedTokens": 41408,
+        "elapsedMs": 48137.48570899997,
+        "modelRequestMs": 40869.52845699998,
+        "requests": 8,
+        "toolCalls": 6,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false
+      },
+      {
+        "trial": {
+          "id": "trial-14",
+          "group": 3,
+          "task": "holdout-queue-delay-rollup",
+          "seed": 19,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 5033,
+        "observedTokens": 5033,
+        "elapsedMs": 12621.254041999986,
+        "modelRequestMs": 12020.924583999906,
+        "requests": 3,
+        "toolCalls": 3,
+        "route": {
+          "strategy": "code"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-15",
+          "group": 3,
+          "task": "holdout-queue-delay-rollup",
+          "seed": 19,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": true,
+        "outcome": "context_overflow",
+        "tokens": null,
+        "observedTokens": 2781,
+        "elapsedMs": 15120.268249999965,
+        "modelRequestMs": 14604.931125000003,
+        "requests": 3,
+        "toolCalls": 3,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-16",
+          "group": 4,
+          "task": "holdout-release-identification",
+          "seed": 62,
+          "catalogSize": 10,
+          "arm": "openclaw-direct",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 7672,
+        "observedTokens": 7672,
+        "elapsedMs": 19560.199416999996,
+        "modelRequestMs": 13118.826000000001,
+        "requests": 2,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-17",
+          "group": 4,
+          "task": "holdout-release-identification",
+          "seed": 62,
+          "catalogSize": 10,
+          "arm": "openclaw-search",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 11801,
+        "observedTokens": 11801,
+        "elapsedMs": 21821.837500000023,
+        "modelRequestMs": 15563.52687500004,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-18",
+          "group": 4,
+          "task": "holdout-release-identification",
+          "seed": 62,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4846,
+        "observedTokens": 4846,
+        "elapsedMs": 10476.451750000007,
+        "modelRequestMs": 10028.240667000064,
+        "requests": 2,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "traditional"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-19",
+          "group": 4,
+          "task": "holdout-release-identification",
+          "seed": 62,
+          "catalogSize": 10,
+          "arm": "lab-search",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 2157,
+        "observedTokens": 2157,
+        "elapsedMs": 8811.872499999998,
+        "modelRequestMs": 8370.129833999963,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-20",
+          "group": 4,
+          "task": "holdout-release-identification",
+          "seed": 62,
+          "catalogSize": 10,
+          "arm": "lab-code",
+          "schemaMode": "input-only"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": true,
+        "outcome": "turn_budget",
+        "tokens": 8553,
+        "observedTokens": 8553,
+        "elapsedMs": 25924.839833000035,
+        "modelRequestMs": 25003.15549799998,
+        "requests": 8,
+        "toolCalls": 6,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-21",
+          "group": 5,
+          "task": "holdout-live-rollout",
+          "seed": 62,
+          "catalogSize": 100,
+          "arm": "openclaw-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 19714,
+        "observedTokens": 19714,
+        "elapsedMs": 30902.489,
+        "modelRequestMs": 24451.395874000096,
+        "requests": 4,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-22",
+          "group": 5,
+          "task": "holdout-live-rollout",
+          "seed": 62,
+          "catalogSize": 100,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4454,
+        "observedTokens": 4454,
+        "elapsedMs": 11261.239584000024,
+        "modelRequestMs": 10751.30050000007,
+        "requests": 3,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-23",
+          "group": 5,
+          "task": "holdout-live-rollout",
+          "seed": 62,
+          "catalogSize": 100,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4454,
+        "observedTokens": 4454,
+        "elapsedMs": 9129.141583000019,
+        "modelRequestMs": 8617.439916000003,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-24",
+          "group": 5,
+          "task": "holdout-live-rollout",
+          "seed": 62,
+          "catalogSize": 100,
+          "arm": "lab-code",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4530,
+        "observedTokens": 4530,
+        "elapsedMs": 14281.195292000019,
+        "modelRequestMs": 13684.703123999992,
+        "requests": 3,
+        "toolCalls": 2,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-25",
+          "group": 5,
+          "task": "holdout-live-rollout",
+          "seed": 62,
+          "catalogSize": 100,
+          "arm": "openclaw-direct",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": false,
+        "outcome": "runner_error",
+        "tokens": null,
+        "observedTokens": null,
+        "elapsedMs": 6328.624499999976,
+        "modelRequestMs": 0,
+        "requests": 0,
+        "toolCalls": 0,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "diagnostic": "host_context_precheck"
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-26",
+          "group": 6,
+          "task": "holdout-queue-delay-rollup",
+          "seed": 62,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 5153,
+        "observedTokens": 5153,
+        "elapsedMs": 21820.054833000002,
+        "modelRequestMs": 21273.676625000022,
+        "requests": 3,
+        "toolCalls": 3,
+        "route": {
+          "strategy": "code"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-27",
+          "group": 6,
+          "task": "holdout-queue-delay-rollup",
+          "seed": 62,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": true,
+        "outcome": "context_overflow",
+        "tokens": null,
+        "observedTokens": 2781,
+        "elapsedMs": 14636.427458000078,
+        "modelRequestMs": 14213.045999000024,
+        "requests": 3,
+        "toolCalls": 3,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false
+      },
+      {
+        "trial": {
+          "id": "trial-28",
+          "group": 6,
+          "task": "holdout-queue-delay-rollup",
+          "seed": 62,
+          "catalogSize": 25,
+          "arm": "lab-code",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 5153,
+        "observedTokens": 5153,
+        "elapsedMs": 20286.807541999966,
+        "modelRequestMs": 19245.458208999946,
+        "requests": 3,
+        "toolCalls": 3,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-29",
+          "group": 6,
+          "task": "holdout-queue-delay-rollup",
+          "seed": 62,
+          "catalogSize": 25,
+          "arm": "openclaw-direct",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": true,
+        "outcome": "timeout",
+        "tokens": null,
+        "observedTokens": 19099,
+        "elapsedMs": 90012.390167,
+        "modelRequestMs": 81204.71962500014,
+        "requests": 3,
+        "toolCalls": 4,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false
+      },
+      {
+        "trial": {
+          "id": "trial-30",
+          "group": 6,
+          "task": "holdout-queue-delay-rollup",
+          "seed": 62,
+          "catalogSize": 25,
+          "arm": "openclaw-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": true,
+        "outcome": "turn_budget",
+        "tokens": 43914,
+        "observedTokens": 43914,
+        "elapsedMs": 56216.78133300005,
+        "modelRequestMs": 49064.354793000035,
+        "requests": 8,
+        "toolCalls": 6,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-31",
+          "group": 7,
+          "task": "holdout-release-identification",
+          "seed": 105,
+          "catalogSize": 10,
+          "arm": "lab-search",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 2157,
+        "observedTokens": 2157,
+        "elapsedMs": 8138.187082999968,
+        "modelRequestMs": 7352.801250000019,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-32",
+          "group": 7,
+          "task": "holdout-release-identification",
+          "seed": 105,
+          "catalogSize": 10,
+          "arm": "lab-code",
+          "schemaMode": "input-only"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": true,
+        "outcome": "turn_budget",
+        "tokens": 8553,
+        "observedTokens": 8553,
+        "elapsedMs": 28020.10950000002,
+        "modelRequestMs": 26831.689874999807,
+        "requests": 8,
+        "toolCalls": 6,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false
+      },
+      {
+        "trial": {
+          "id": "trial-33",
+          "group": 7,
+          "task": "holdout-release-identification",
+          "seed": 105,
+          "catalogSize": 10,
+          "arm": "openclaw-direct",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 7682,
+        "observedTokens": 7682,
+        "elapsedMs": 22466.5665839999,
+        "modelRequestMs": 14821.434499999974,
+        "requests": 2,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-34",
+          "group": 7,
+          "task": "holdout-release-identification",
+          "seed": 105,
+          "catalogSize": 10,
+          "arm": "openclaw-search",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 11803,
+        "observedTokens": 11803,
+        "elapsedMs": 22195.557917000027,
+        "modelRequestMs": 15413.083083000034,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-35",
+          "group": 7,
+          "task": "holdout-release-identification",
+          "seed": 105,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-only"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4846,
+        "observedTokens": 4846,
+        "elapsedMs": 9997.657917000004,
+        "modelRequestMs": 9495.658666999894,
+        "requests": 2,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "traditional"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-36",
+          "group": 8,
+          "task": "holdout-live-rollout",
+          "seed": 105,
+          "catalogSize": 100,
+          "arm": "lab-code",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4528,
+        "observedTokens": 4528,
+        "elapsedMs": 15292.858750000014,
+        "modelRequestMs": 14765.34929199994,
+        "requests": 3,
+        "toolCalls": 2,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-37",
+          "group": 8,
+          "task": "holdout-live-rollout",
+          "seed": 105,
+          "catalogSize": 100,
+          "arm": "openclaw-direct",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": false,
+        "outcome": "runner_error",
+        "tokens": null,
+        "observedTokens": null,
+        "elapsedMs": 6513.546457999968,
+        "modelRequestMs": 0,
+        "requests": 0,
+        "toolCalls": 0,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "diagnostic": "host_context_precheck"
+      },
+      {
+        "trial": {
+          "id": "trial-38",
+          "group": 8,
+          "task": "holdout-live-rollout",
+          "seed": 105,
+          "catalogSize": 100,
+          "arm": "openclaw-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 19691,
+        "observedTokens": 19691,
+        "elapsedMs": 27436.052125000046,
+        "modelRequestMs": 21921.218916999875,
+        "requests": 4,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-39",
+          "group": 8,
+          "task": "holdout-live-rollout",
+          "seed": 105,
+          "catalogSize": 100,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4452,
+        "observedTokens": 4452,
+        "elapsedMs": 12240.557499999995,
+        "modelRequestMs": 11734.339916000026,
+        "requests": 3,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-40",
+          "group": 8,
+          "task": "holdout-live-rollout",
+          "seed": 105,
+          "catalogSize": 100,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4452,
+        "observedTokens": 4452,
+        "elapsedMs": 8326.274790999945,
+        "modelRequestMs": 7846.352417000104,
+        "requests": 3,
+        "toolCalls": 1,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-41",
+          "group": 9,
+          "task": "holdout-queue-delay-rollup",
+          "seed": 105,
+          "catalogSize": 25,
+          "arm": "openclaw-direct",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": true,
+        "outcome": "timeout",
+        "tokens": null,
+        "observedTokens": 19102,
+        "elapsedMs": 90010.720875,
+        "modelRequestMs": 83681.34841600014,
+        "requests": 3,
+        "toolCalls": 4,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false
+      },
+      {
+        "trial": {
+          "id": "trial-42",
+          "group": 9,
+          "task": "holdout-queue-delay-rollup",
+          "seed": 105,
+          "catalogSize": 25,
+          "arm": "openclaw-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": true,
+        "outcome": "turn_budget",
+        "tokens": 41848,
+        "observedTokens": 41848,
+        "elapsedMs": 46690.42550000001,
+        "modelRequestMs": 39916.39204299997,
+        "requests": 8,
+        "toolCalls": 7,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false
+      },
+      {
+        "trial": {
+          "id": "trial-43",
+          "group": 9,
+          "task": "holdout-queue-delay-rollup",
+          "seed": 105,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 5033,
+        "observedTokens": 5033,
+        "elapsedMs": 14481.413208000013,
+        "modelRequestMs": 13880.649167000083,
+        "requests": 3,
+        "toolCalls": 3,
+        "route": {
+          "strategy": "code"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      },
+      {
+        "trial": {
+          "id": "trial-44",
+          "group": 9,
+          "task": "holdout-queue-delay-rollup",
+          "seed": 105,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": true,
+        "outcome": "context_overflow",
+        "tokens": null,
+        "observedTokens": 2781,
+        "elapsedMs": 14001.534708000021,
+        "modelRequestMs": 13545.968001000001,
+        "requests": 3,
+        "toolCalls": 3,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false
+      },
+      {
+        "trial": {
+          "id": "trial-45",
+          "group": 9,
+          "task": "holdout-queue-delay-rollup",
+          "seed": 105,
+          "catalogSize": 25,
+          "arm": "lab-code",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 5033,
+        "observedTokens": 5033,
+        "elapsedMs": 13271.279165999964,
+        "modelRequestMs": 12787.381874999846,
+        "requests": 3,
+        "toolCalls": 3,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true
+      }
+    ]
+  ],
+  "comparisons": {
+    "lab-search": {
+      "bothExact": 6,
+      "bothComplete": 6,
+      "adaptiveOnlyComplete": 3,
+      "otherOnlyComplete": 0,
+      "adaptiveMinusOtherTokensWhenBothComplete": {
+        "n": 6,
+        "median": 1344.5
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothComplete": {
+        "n": 6,
+        "median": 1762.025042000023
+      },
+      "adaptiveMinusOtherModelMsWhenBothComplete": {
+        "n": 6,
+        "median": 1895.985708500084
+      },
+      "adaptiveMinusOtherTokens": {
+        "n": 6,
+        "median": 1344.5
+      },
+      "adaptiveMinusOtherElapsedMs": {
+        "n": 6,
+        "median": 1762.025042000023
+      },
+      "adaptiveMinusOtherModelMs": {
+        "n": 6,
+        "median": 1895.985708500084
+      },
+      "bothExactAllowingSingleEmbeddedJsonBlock": 6,
+      "adaptiveMinusOtherTokensAllowingSingleEmbeddedJsonBlock": {
+        "n": 6,
+        "median": 1344.5
+      }
+    },
+    "lab-code": {
+      "bothExact": 6,
+      "bothComplete": 6,
+      "adaptiveOnlyComplete": 3,
+      "otherOnlyComplete": 0,
+      "adaptiveMinusOtherTokensWhenBothComplete": {
+        "n": 6,
+        "median": -19
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothComplete": {
+        "n": 6,
+        "median": -3036.1284790000063
+      },
+      "adaptiveMinusOtherModelMsWhenBothComplete": {
+        "n": 6,
+        "median": -2982.2059999999183
+      },
+      "adaptiveMinusOtherTokens": {
+        "n": 6,
+        "median": -19
+      },
+      "adaptiveMinusOtherElapsedMs": {
+        "n": 6,
+        "median": -3036.1284790000063
+      },
+      "adaptiveMinusOtherModelMs": {
+        "n": 6,
+        "median": -2982.2059999999183
+      },
+      "bothExactAllowingSingleEmbeddedJsonBlock": 6,
+      "adaptiveMinusOtherTokensAllowingSingleEmbeddedJsonBlock": {
+        "n": 6,
+        "median": -19
+      }
+    },
+    "openclaw-direct": {
+      "bothExact": 3,
+      "bothComplete": 3,
+      "adaptiveOnlyComplete": 6,
+      "otherOnlyComplete": 0,
+      "adaptiveMinusOtherTokensWhenBothComplete": {
+        "n": 3,
+        "median": -2832
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothComplete": {
+        "n": 3,
+        "median": -9083.747666999989
+      },
+      "adaptiveMinusOtherModelMsWhenBothComplete": {
+        "n": 3,
+        "median": -3090.5853329999372
+      },
+      "adaptiveMinusOtherTokens": {
+        "n": 3,
+        "median": -2832
+      },
+      "adaptiveMinusOtherElapsedMs": {
+        "n": 3,
+        "median": -9083.747666999989
+      },
+      "adaptiveMinusOtherModelMs": {
+        "n": 3,
+        "median": -3090.5853329999372
+      },
+      "bothExactAllowingSingleEmbeddedJsonBlock": 3,
+      "adaptiveMinusOtherTokensAllowingSingleEmbeddedJsonBlock": {
+        "n": 3,
+        "median": -2832
+      }
+    },
+    "openclaw-search": {
+      "bothExact": 6,
+      "bothComplete": 6,
+      "adaptiveOnlyComplete": 3,
+      "otherOnlyComplete": 0,
+      "adaptiveMinusOtherTokensWhenBothComplete": {
+        "n": 6,
+        "median": -10979
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothComplete": {
+        "n": 6,
+        "median": -13696.697312500037
+      },
+      "adaptiveMinusOtherModelMsWhenBothComplete": {
+        "n": 6,
+        "median": -8052.151708499994
+      },
+      "adaptiveMinusOtherTokens": {
+        "n": 6,
+        "median": -10979
+      },
+      "adaptiveMinusOtherElapsedMs": {
+        "n": 6,
+        "median": -13696.697312500037
+      },
+      "adaptiveMinusOtherModelMs": {
+        "n": 6,
+        "median": -8052.151708499994
+      },
+      "bothExactAllowingSingleEmbeddedJsonBlock": 6,
+      "adaptiveMinusOtherTokensAllowingSingleEmbeddedJsonBlock": {
+        "n": 6,
+        "median": -10979
+      }
+    }
+  },
+  "scores": {
+    "adaptive": {
+      "attempts": 9,
+      "exact": 9,
+      "exactAnswer": 9,
+      "normalizedAnswerExact": 9,
+      "schemaValidResponse": 9,
+      "completeWorkflow": 9,
+      "exactWithRequiredTools": 9,
+      "exactAllowingSingleEmbeddedJsonBlock": 9
+    },
+    "lab-search": {
+      "attempts": 9,
+      "exact": 6,
+      "exactAnswer": 6,
+      "normalizedAnswerExact": 6,
+      "schemaValidResponse": 6,
+      "completeWorkflow": 6,
+      "exactWithRequiredTools": 6,
+      "exactAllowingSingleEmbeddedJsonBlock": 6
+    },
+    "lab-code": {
+      "attempts": 9,
+      "exact": 6,
+      "exactAnswer": 6,
+      "normalizedAnswerExact": 6,
+      "schemaValidResponse": 6,
+      "completeWorkflow": 6,
+      "exactWithRequiredTools": 6,
+      "exactAllowingSingleEmbeddedJsonBlock": 6
+    },
+    "openclaw-direct": {
+      "attempts": 9,
+      "exact": 3,
+      "exactAnswer": 3,
+      "normalizedAnswerExact": 3,
+      "schemaValidResponse": 3,
+      "completeWorkflow": 3,
+      "exactWithRequiredTools": 3,
+      "exactAllowingSingleEmbeddedJsonBlock": 3
+    },
+    "openclaw-search": {
+      "attempts": 9,
+      "exact": 6,
+      "exactAnswer": 6,
+      "normalizedAnswerExact": 6,
+      "schemaValidResponse": 6,
+      "completeWorkflow": 6,
+      "exactWithRequiredTools": 6,
+      "exactAllowingSingleEmbeddedJsonBlock": 6
+    }
+  },
+  "byTask": {
+    "holdout-release-identification": {
+      "adaptive": {
+        "attempts": 3,
+        "exact": 3,
+        "exactAnswer": 3,
+        "normalizedAnswerExact": 3,
+        "schemaValidResponse": 3,
+        "completeWorkflow": 3,
+        "exactWithRequiredTools": 3,
+        "exactAllowingSingleEmbeddedJsonBlock": 3
+      },
+      "lab-search": {
+        "attempts": 3,
+        "exact": 3,
+        "exactAnswer": 3,
+        "normalizedAnswerExact": 3,
+        "schemaValidResponse": 3,
+        "completeWorkflow": 3,
+        "exactWithRequiredTools": 3,
+        "exactAllowingSingleEmbeddedJsonBlock": 3
+      },
+      "lab-code": {
+        "attempts": 3,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 0,
+        "completeWorkflow": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      },
+      "openclaw-direct": {
+        "attempts": 3,
+        "exact": 3,
+        "exactAnswer": 3,
+        "normalizedAnswerExact": 3,
+        "schemaValidResponse": 3,
+        "completeWorkflow": 3,
+        "exactWithRequiredTools": 3,
+        "exactAllowingSingleEmbeddedJsonBlock": 3
+      },
+      "openclaw-search": {
+        "attempts": 3,
+        "exact": 3,
+        "exactAnswer": 3,
+        "normalizedAnswerExact": 3,
+        "schemaValidResponse": 3,
+        "completeWorkflow": 3,
+        "exactWithRequiredTools": 3,
+        "exactAllowingSingleEmbeddedJsonBlock": 3
+      }
+    },
+    "holdout-live-rollout": {
+      "adaptive": {
+        "attempts": 3,
+        "exact": 3,
+        "exactAnswer": 3,
+        "normalizedAnswerExact": 3,
+        "schemaValidResponse": 3,
+        "completeWorkflow": 3,
+        "exactWithRequiredTools": 3,
+        "exactAllowingSingleEmbeddedJsonBlock": 3
+      },
+      "lab-search": {
+        "attempts": 3,
+        "exact": 3,
+        "exactAnswer": 3,
+        "normalizedAnswerExact": 3,
+        "schemaValidResponse": 3,
+        "completeWorkflow": 3,
+        "exactWithRequiredTools": 3,
+        "exactAllowingSingleEmbeddedJsonBlock": 3
+      },
+      "lab-code": {
+        "attempts": 3,
+        "exact": 3,
+        "exactAnswer": 3,
+        "normalizedAnswerExact": 3,
+        "schemaValidResponse": 3,
+        "completeWorkflow": 3,
+        "exactWithRequiredTools": 3,
+        "exactAllowingSingleEmbeddedJsonBlock": 3
+      },
+      "openclaw-direct": {
+        "attempts": 3,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 0,
+        "completeWorkflow": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      },
+      "openclaw-search": {
+        "attempts": 3,
+        "exact": 3,
+        "exactAnswer": 3,
+        "normalizedAnswerExact": 3,
+        "schemaValidResponse": 3,
+        "completeWorkflow": 3,
+        "exactWithRequiredTools": 3,
+        "exactAllowingSingleEmbeddedJsonBlock": 3
+      }
+    },
+    "holdout-queue-delay-rollup": {
+      "adaptive": {
+        "attempts": 3,
+        "exact": 3,
+        "exactAnswer": 3,
+        "normalizedAnswerExact": 3,
+        "schemaValidResponse": 3,
+        "completeWorkflow": 3,
+        "exactWithRequiredTools": 3,
+        "exactAllowingSingleEmbeddedJsonBlock": 3
+      },
+      "lab-search": {
+        "attempts": 3,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 0,
+        "completeWorkflow": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      },
+      "lab-code": {
+        "attempts": 3,
+        "exact": 3,
+        "exactAnswer": 3,
+        "normalizedAnswerExact": 3,
+        "schemaValidResponse": 3,
+        "completeWorkflow": 3,
+        "exactWithRequiredTools": 3,
+        "exactAllowingSingleEmbeddedJsonBlock": 3
+      },
+      "openclaw-direct": {
+        "attempts": 3,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 0,
+        "completeWorkflow": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      },
+      "openclaw-search": {
+        "attempts": 3,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 0,
+        "completeWorkflow": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      }
+    }
+  }
+}

@@ -867,6 +867,7 @@
         "fencedExact": false,
         "normalizedAnswerExact": false,
         "completeWorkflow": false,
+        "diagnostic": "json_schema_mismatch",
         "writeWorkflowVerified": true,
         "recoveredCommits": [
           {
