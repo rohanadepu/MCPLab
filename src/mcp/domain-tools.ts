@@ -5,6 +5,7 @@ import { makeFixtures } from "./fixtures.ts";
 
 export const domains = ["delivery", "observability"] as const;
 export type Domain = typeof domains[number];
+export type Fault = "list_incidents_once";
 
 const text = z.string();
 const date = z.iso.date();
@@ -35,8 +36,9 @@ function pageSchema<T extends z.ZodType>(item: T) {
   return z.object({ items: z.array(item), nextCursor: text.nullable() });
 }
 
-export function registerDomain(server: McpServer, domain: Domain, seed: number, latencyMs: number) {
+export function registerDomain(server: McpServer, domain: Domain, seed: number, latencyMs: number, fault?: Fault) {
   const fixtures = makeFixtures(seed);
+  let pendingFault = fault === "list_incidents_once";
   function register<Input extends z.ZodType>(
     name: string, description: string, inputSchema: Input, outputSchema: z.ZodType,
     run: (input: z.output<Input>) => JSONObject | undefined,
@@ -46,6 +48,11 @@ export function registerDomain(server: McpServer, domain: Domain, seed: number, 
       annotations: { readOnlyHint: true, openWorldHint: false },
     }, async (input, context) => {
       if (latencyMs) await delay(latencyMs, undefined, { signal: context.mcpReq.signal });
+      if (pendingFault && name === "list_incidents") {
+        pendingFault = false;
+        const detail = JSON.stringify({ code: "TEMPORARILY_UNAVAILABLE", retryable: true });
+        return { isError: true, content: [{ type: "text", text: detail }] };
+      }
       const result = run(input as z.output<Input>);
       if (result === undefined) {
         return { isError: true, content: [{ type: "text", text: "No record matched this lookup." }] };

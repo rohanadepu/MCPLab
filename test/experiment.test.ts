@@ -29,3 +29,14 @@ test("Code Mode requires the sandbox even for a revealed business tool", async (
   assert.ok(sandbox);
   assert.equal(underlying?.parentId, sandbox.id);
 });
+
+test("the independent evaluators reward matching records and enforce rank order", async () => {
+  const { evaluate } = await import("../src/lab/tasks.ts");
+  assert.equal(evaluate("deployment-status", 42, { status: "succeeded" }).exact, true);
+  assert.equal(evaluate("recurring-timeouts", 7, { services: ["identity", "catalog", "checkout"] }).exact, true);
+  assert.equal(evaluate("recurring-timeouts", 7, { services: ["identity"] }).partial, 1 / 3);
+  assert.equal(evaluate("recurring-timeouts", 7, { services: ["identity", "identity"] }).partial, 1 / 3);
+  const answer = evaluate("critical-issue-triage", 42, {}).expected;
+  assert.ok("ranked" in answer);
+  assert.equal(evaluate("critical-issue-triage", 42, { ranked: [...answer.ranked].reverse() }).exact, false);
+});

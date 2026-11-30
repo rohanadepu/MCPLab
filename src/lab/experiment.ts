@@ -1,8 +1,11 @@
+import { createHash } from "node:crypto";
 import type { Client, Tool } from "@modelcontextprotocol/client";
 import { z } from "zod";
 import { connectDomain } from "../mcp/client.ts";
+import type { CatalogSize } from "../mcp/catalog.ts";
 import { domains } from "../mcp/domain-tools.ts";
-import { datasetVersion } from "../mcp/fixtures.ts";
+import { datasetVersion, evaluationDate } from "../mcp/fixtures.ts";
+import { OllamaRequestError } from "../model/ollama.ts";
 import type { Message, ModelAdapter, ModelTool } from "../model/ollama.ts";
 import { executeJavaScript } from "../sandbox/sandbox.ts";
 import { sandboxLimits } from "../sandbox/protocol.ts";
@@ -11,11 +14,17 @@ import { evaluate, tasks } from "./tasks.ts";
 import type { TaskId } from "./tasks.ts";
 
 export const strategies = ["traditional", "search", "code"] as const;
-type Strategy = typeof strategies[number];
+export type Strategy = typeof strategies[number];
+export const schemaModes = ["input-output", "input-only"] as const;
+export type SchemaMode = typeof schemaModes[number];
+type EpisodeOptions = {
+  seed: number; latencyMs: number; catalogSize?: CatalogSize;
+  catalogSeed?: number; schemaMode?: SchemaMode; signal?: AbortSignal;
+};
 const budget = { turns: 8, tools: 24, wallMs: 90_000, sandboxMs: 10_000, concurrency: 4 } as const;
-type Event = {
+export type Event = {
   id: number; parentId?: number; kind: string; name: string;
-  startMs: number; durationMs?: number; input?: unknown; output?: unknown; error?: string;
+  startMs: number; durationMs?: number; input?: unknown; output?: unknown; error?: string; brokered?: boolean;
 };
 
 function definition(name: string, description: string, parameters: Record<string, unknown>): ModelTool {
@@ -49,8 +58,8 @@ function search(catalog: Tool[], query: string) {
     .sort((a, b) => b.score - a.score || a.order - b.order).slice(0, 4).map(item => item.tool);
 }
 
-function describeTool(tool: Tool) {
-  return [tool.description, tool.outputSchema ? `Returns ${JSON.stringify(tool.outputSchema)}` : ""]
+function describeTool(tool: Tool, schemaMode: SchemaMode) {
+  return [tool.description, schemaMode === "input-output" && tool.outputSchema ? `Returns ${JSON.stringify(tool.outputSchema)}` : ""]
     .filter(Boolean).join(" ");
 }
 
@@ -60,12 +69,13 @@ function errorText(error: unknown) {
 
 export async function runEpisode(
   model: ModelAdapter, taskId: TaskId, strategy: Strategy,
-  { seed, latencyMs }: { seed: number; latencyMs: number },
+  { seed, latencyMs, catalogSize = 10, catalogSeed = seed, schemaMode = "input-output", signal: cancellation }: EpisodeOptions,
 ) {
   const task = tasks[taskId];
   const origin = performance.now();
   const events: Event[] = [];
-  const signal = AbortSignal.timeout(budget.wallMs);
+  const deadline = AbortSignal.timeout(budget.wallMs);
+  const signal = cancellation ? AbortSignal.any([deadline, cancellation]) : deadline;
   const clients: Client[] = [];
   const catalog: Tool[] = [];
   const route = new Map<string, Client>();
@@ -74,6 +84,7 @@ export async function runEpisode(
   let reservedCalls = 0;
   let toolAttempts = 0;
   let submitted: unknown;
+  let catalogOrderSha256: string | undefined;
   const instruction = [
     "Find the answer using tool results. Submit it by calling submit_answer with the requested fields. The submit_answer call is required for scoring.",
     strategy === "traditional" ? "" : "Use search_tools to reveal a capability before calling it.",
@@ -102,7 +113,7 @@ export async function runEpisode(
     name: string, args: Record<string, unknown>, callSignal: AbortSignal,
     parentId: number, visible: ReadonlySet<string>,
   ): Promise<Outcome> {
-    return observe("tool", name, args, async () => {
+    return observe("tool", name, args, async eventId => {
       const client = route.get(name);
       if (!client || !visible.has(name)) return { ok: false, error: "Tool was not revealed" };
       if (reservedCalls >= budget.tools) return { ok: false, error: "Underlying tool budget exhausted" };
@@ -113,6 +124,7 @@ export async function runEpisode(
         try {
           callSignal.throwIfAborted();
           toolAttempts++;
+          events[eventId - 1].brokered = true;
           const result = await client.callTool({ name, arguments: args }, { signal: callSignal });
           if (result.isError) {
             const detail = result.content.find(item => item.type === "text");
@@ -141,7 +153,7 @@ export async function runEpisode(
   try {
     for (const domain of domains) {
       await observe("mcp", "tools/list", { domain }, async () => {
-        const client = await connectDomain(domain, seed, latencyMs);
+        const client = await connectDomain(domain, seed, latencyMs, catalogSize, task.fault, signal);
         clients.push(client);
         const { tools } = await client.listTools(undefined, { signal });
         for (const tool of tools) {
@@ -152,27 +164,34 @@ export async function runEpisode(
         return tools;
       });
     }
+    if (catalog.length !== catalogSize) throw new Error(`Expected ${catalogSize} MCP tools, received ${catalog.length}`);
+    const order = new Map(catalog.map(tool => [tool.name, createHash("sha256").update(`${catalogSeed}:${tool.name}`).digest("hex")]));
+    catalog.sort((a, b) => order.get(a.name)!.localeCompare(order.get(b.name)!) || a.name.localeCompare(b.name));
+    catalogOrderSha256 = createHash("sha256").update(JSON.stringify(catalog.map(tool => tool.name))).digest("hex");
     if (strategy === "traditional") for (const tool of catalog) revealed.add(tool.name);
     for (let turn = 0; turn < budget.turns; turn++) {
       const visible = new Set(revealed);
       const available = catalog.filter(tool => visible.has(tool.name));
       const functions = [submit];
       if (strategy !== "traditional") functions.push(searchTool);
+      let guestDefinitions = "";
       if (strategy === "code" && available.length) {
         functions.push(executeTool);
-        messages[0] = {
-          role: "system", content: `${instruction}\nRevealed tools:\n${available.map(tool =>
-            `await tools.${tool.name}(args). Argument schema ${JSON.stringify(tool.inputSchema)}. ${describeTool(tool)}`).join("\n")}`,
-        };
+        guestDefinitions = `\nRevealed tools:\n${available.map(tool =>
+          `await tools.${tool.name}(args). Argument schema ${JSON.stringify(tool.inputSchema)}. ${describeTool(tool, schemaMode)}`).join("\n")}`;
+        messages[0] = { role: "system", content: instruction + guestDefinitions };
       }
       if (strategy !== "code") {
-        functions.push(...available.map(tool => definition(tool.name, describeTool(tool), tool.inputSchema)));
+        functions.push(...available.map(tool => definition(tool.name, describeTool(tool, schemaMode), tool.inputSchema)));
       }
 
       const modelEventId = events.length + 1;
       const requestMessages = [...messages];
       const response = await observe("model", "ollama.chat", {
         messages: requestMessages, tools: functions, turn: turn + 1,
+        schemaBytes: Buffer.byteLength(JSON.stringify(functions)) + Buffer.byteLength(guestDefinitions),
+        intermediateBytes: requestMessages.filter(message => message.role === "tool")
+          .reduce((bytes, message) => bytes + Buffer.byteLength(message.content), 0),
       }, () => model.chat(requestMessages, functions, signal));
       const calls = response.message.tool_calls ?? [];
       if (!calls.length) {
@@ -221,7 +240,10 @@ export async function runEpisode(
       messages.push(...results);
     }
   } catch (error) {
-    outcome = signal.aborted ? "timeout" : "execution_error";
+    outcome = cancellation?.aborted ? "cancelled"
+      : deadline.aborted ? "timeout"
+      : error instanceof OllamaRequestError ? error.kind
+      : "execution_error";
     failure = errorText(error);
   } finally {
     await Promise.allSettled(clients.map(client => client.close()));
@@ -229,7 +251,9 @@ export async function runEpisode(
 
   return {
     taskId, instruction: task.instruction, level: task.level,
-    strategy, seed, latencyMs, datasetVersion, catalogSize: catalog.length,
+    capabilities: task.capabilities, requiredTools: task.requiredTools, fault: task.fault,
+    strategy, seed, latencyMs, datasetVersion, evaluationDate,
+    catalogSize, loadedCatalogSize: catalog.length, catalogSeed, catalogOrderSha256, schemaMode,
     outcome, failure, submitted, ...evaluate(taskId, seed, submitted),
     budget, toolAttempts, durationMs: performance.now() - origin, events,
   };

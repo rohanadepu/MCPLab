@@ -51,6 +51,16 @@ const registryResponse = z.object({
   })),
 });
 
+export class OllamaRequestError extends Error {
+  readonly kind: "context_overflow" | "provider_error";
+
+  constructor(path: string, status: number, detail: string) {
+    super(`Ollama ${path} returned HTTP ${status}: ${detail}`);
+    this.kind = /context length|context window|exceeds.*context|prompt.*too long|too many tokens|input length/i.test(detail)
+      ? "context_overflow" : "provider_error";
+  }
+}
+
 export class Ollama implements ModelAdapter {
   readonly config: ModelConfig;
   readonly endpoint: URL;
@@ -75,7 +85,7 @@ export class Ollama implements ModelAdapter {
         body: JSON.stringify(body),
       }),
     });
-    if (!response.ok) throw new Error(`Ollama ${path} returned HTTP ${response.status}: ${(await response.text()).slice(0, 500)}`);
+    if (!response.ok) throw new OllamaRequestError(path, response.status, (await response.text()).slice(0, 500));
     return response.json();
   }
 
@@ -90,6 +100,13 @@ export class Ollama implements ModelAdapter {
     if (!model) throw new Error(`No local artifact found for ${this.config.model}`);
     if (!show.capabilities.includes("tools")) throw new Error("The checkpoint does not declare tool calling");
     return { runtime: "ollama", version: version.version, ...model, ...show, config: { ...this.config, ...inferenceOptions } };
+  }
+
+  async setResidency(keepAlive: string | number, signal: AbortSignal) {
+    await this.#request("/api/generate", signal, {
+      model: this.config.model, keep_alive: keepAlive, stream: false,
+      options: { num_ctx: this.config.context },
+    });
   }
 
   async loaded(signal: AbortSignal) {
