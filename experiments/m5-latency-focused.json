@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "label": "M5 dependency control at 150 ms per API call",
+  "models": [
+    "qwen3.5:4b-q4_K_M"
+  ],
+  "strategies": [
+    "search",
+    "code"
+  ],
+  "tasks": [
+    "release-commits",
+    "release-commits-independent"
+  ],
+  "catalogSizes": [
+    10
+  ],
+  "seeds": [
+    7
+  ],
+  "repetitions": 1,
+  "context": 16384,
+  "maxOutput": 768,
+  "latencyMs": 150,
+  "schemaMode": "input-output"
+}
