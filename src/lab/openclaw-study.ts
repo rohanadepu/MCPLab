@@ -22,10 +22,12 @@ import type { TaskId } from "./tasks.ts";
 import { workflowPromptStyles } from "./workflow-scenarios.ts";
 
 const runProgram = promisify(execFile);
+const currentRequestHeading = "\n\n## Current request\n\n";
 const planSchema = z.strictObject({
   checkpoint: z.string().min(1), context: z.number().int().min(4096).max(65536),
   maxOutput: z.number().int().min(128).max(2048),
   resetModelCache: z.boolean().optional(),
+  routeFromCurrentRequest: z.boolean().optional(),
   arms: z.array(z.enum(comparisonArms)).min(1)
     .refine(values => new Set(values).size === values.length).optional(),
   cases: z.array(z.strictObject({
@@ -68,7 +70,7 @@ async function studyInstruction(scenario: Case) {
   const sources = [new URL((task.toolset ?? "operations") + "-context.md", directory),
     new URL(scenario.task + ".md", directory)];
   const packet = await Promise.all(sources.map(path => readFile(path, "utf8")));
-  return packet.map(text => text.trim()).join("\n\n") + "\n\n## Current request\n\n" + task.instruction;
+  return packet.map(text => text.trim()).join("\n\n") + currentRequestHeading + task.instruction;
 }
 
 async function openClaw(
@@ -179,6 +181,8 @@ try {
   if (!config.resetModelCache) await warmCheckpoint();
   for (const trial of trials) {
     const instruction = instructions[trial.group - 1];
+    const sectionStart = config.routeFromCurrentRequest ? instruction.lastIndexOf(currentRequestHeading) : -1;
+    const routingInstruction = sectionStart < 0 ? undefined : instruction.slice(sectionStart + currentRequestHeading.length);
     if (config.resetModelCache) {
       await native.setResidency(0, AbortSignal.timeout(30_000));
       if (await native.loaded(AbortSignal.timeout(10_000))) throw new Error("The previous model state is still loaded");
@@ -198,7 +202,7 @@ try {
         const adapter = new Ollama({ ...native.config, samplingSeed: trial.seed }, wire.url);
         episode = await runEpisode(adapter, trial.task, labStrategies[trial.arm], {
           seed: trial.seed, catalogSeed: trial.seed + 737, catalogSize: trial.catalogSize, latencyMs: 0,
-          schemaMode: trial.schemaMode, signal, supportFile, userInstruction: instruction,
+          schemaMode: trial.schemaMode, signal, supportFile, userInstruction: instruction, routingInstruction,
           adaptivePolicy: trial.arm === "adaptive-v3" ? "refined-shortlist" : trial.arm === "adaptive-v2" ? "shortlist" : undefined,
         });
       } else {

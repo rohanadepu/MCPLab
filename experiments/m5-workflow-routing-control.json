@@ -1,0 +1,41 @@
+{
+  "checkpoint": "qwen3.5:4b-q4_K_M",
+  "context": 32768,
+  "maxOutput": 768,
+  "resetModelCache": true,
+  "arms": [
+    "adaptive-v3",
+    "lab-direct"
+  ],
+  "cases": [
+    {
+      "task": "work-stock-promise",
+      "catalogSize": 25,
+      "seed": 17,
+      "schemaMode": "input-output",
+      "promptStyle": "packet"
+    },
+    {
+      "task": "commerce-refund-ledger",
+      "catalogSize": 10,
+      "seed": 206,
+      "schemaMode": "input-output",
+      "promptStyle": "packet"
+    },
+    {
+      "task": "work-release-readiness",
+      "catalogSize": 100,
+      "seed": 37,
+      "schemaMode": "input-output",
+      "promptStyle": "packet"
+    },
+    {
+      "task": "router-cohort-dismissals",
+      "catalogSize": 25,
+      "seed": 113,
+      "schemaMode": "input-output",
+      "promptStyle": "packet"
+    }
+  ],
+  "routeFromCurrentRequest": true
+}

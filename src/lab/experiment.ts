@@ -33,6 +33,7 @@ type EpisodeOptions = {
   catalogSeed?: number; schemaMode?: SchemaMode; progressGuard?: boolean; signal?: AbortSignal; supportFile?: string;
   adaptivePolicy?: "shortlist" | "refined-shortlist" | "refined-read-only";
   userInstruction?: string;
+  routingInstruction?: string;
 };
 const budget = { turns: 8, tools: 24, wallMs: 90_000, sandboxMs: 10_000, concurrency: 4 } as const;
 export type Event = {
@@ -83,10 +84,11 @@ function errorText(error: unknown) {
 export async function runEpisode(
   model: ModelAdapter, taskId: TaskId, requestedStrategy: Strategy,
   { seed, latencyMs, catalogSize = 10, catalogSeed = seed, schemaMode = "input-output",
-    progressGuard = false, signal: cancellation, supportFile, adaptivePolicy, userInstruction }: EpisodeOptions,
+    progressGuard = false, signal: cancellation, supportFile, adaptivePolicy, userInstruction, routingInstruction }: EpisodeOptions,
 ) {
   const task = tasks[taskId];
   const requestInstruction = userInstruction ?? task.instruction;
+  const routingText = routingInstruction ?? requestInstruction;
   let ownedSupport: string | undefined;
   let strategy: FixedStrategy | undefined = requestedStrategy === "adaptive" ? undefined : requestedStrategy;
   let routing: (ReturnType<typeof chooseStrategy> & { initiallyRevealed?: string[] }) | undefined;
@@ -269,10 +271,10 @@ export async function runEpisode(
           const schemaBytes = new Map(schemas.map(tool => [
             tool.function.name, Buffer.byteLength(JSON.stringify(tool)),
           ]));
-          return chooseShortlistStrategy(requestInstruction, catalog, schemaBytes, catalogSchemaBytes, context, maxOutput,
+          return chooseShortlistStrategy(routingText, catalog, schemaBytes, catalogSchemaBytes, context, maxOutput,
             adaptivePolicy !== "shortlist");
         }
-        return chooseStrategy(requestInstruction, catalogSchemaBytes, context, maxOutput);
+        return chooseStrategy(routingText, catalogSchemaBytes, context, maxOutput);
       });
       strategy = routing.strategy;
     }
