@@ -1,0 +1,575 @@
+{
+  "host": {
+    "cpu": "Apple M5",
+    "totalMemoryBytes": 25769803776,
+    "arch": "arm64",
+    "node": "v24.22.3"
+  },
+  "revision": "4debbaa0cfb231f3ac5e0759b4346948a18eb165",
+  "routingPolicySha256": "cef116e4bc735266abb54e7381ff48fb73e98c2a38ab8570d937aaf2c250b778",
+  "shortlistPolicySha256": "d093e0713533af05ce80caae2f5b13b6e4c2eb0f8cb4dcf7bf1a6a453e0f7de3",
+  "shortlistArm": "adaptive-v3",
+  "model": {
+    "runtime": "ollama",
+    "version": "0.40.19",
+    "name": "qwen3.5:4b-q4_K_M",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "size": 3324173934,
+    "details": {
+      "parameter_size": "4.2B",
+      "quantization_level": "Q4_K_M"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "config": {
+      "model": "qwen3.5:4b-q4_K_M",
+      "context": 32768,
+      "maxOutput": 768,
+      "samplingSeed": 0,
+      "keepAlive": "15m",
+      "temperature": 0,
+      "think": false,
+      "truncate": false
+    }
+  },
+  "openClawVersion": "OpenClaw 2026.11.12 (d8f98b6)",
+  "config": {
+    "checkpoint": "qwen3.5:4b-q4_K_M",
+    "context": 32768,
+    "maxOutput": 768,
+    "resetModelCache": true,
+    "routeFromCurrentRequest": true,
+    "arms": [
+      "adaptive-v3",
+      "lab-direct"
+    ],
+    "cases": [
+      {
+        "task": "work-stock-promise",
+        "catalogSize": 25,
+        "seed": 17,
+        "schemaMode": "input-output",
+        "promptStyle": "packet"
+      },
+      {
+        "task": "commerce-refund-ledger",
+        "catalogSize": 10,
+        "seed": 206,
+        "schemaMode": "input-output",
+        "promptStyle": "packet"
+      },
+      {
+        "task": "work-release-readiness",
+        "catalogSize": 100,
+        "seed": 37,
+        "schemaMode": "input-output",
+        "promptStyle": "packet"
+      },
+      {
+        "task": "router-cohort-dismissals",
+        "catalogSize": 25,
+        "seed": 113,
+        "schemaMode": "input-output",
+        "promptStyle": "packet"
+      }
+    ]
+  },
+  "cases": [
+    [
+      {
+        "trial": {
+          "id": "trial-01",
+          "group": 1,
+          "task": "work-stock-promise",
+          "seed": 17,
+          "catalogSize": 25,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "packet"
+        },
+        "prompt": {
+          "bytes": 6332,
+          "words": 1035,
+          "sha256": "c77b94e36973353ffeee0716c34989acb37b9eefbab7f72524a5bf3cfe7fcc5f"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 16225,
+        "observedTokens": 16225,
+        "elapsedMs": 31807.674833000005,
+        "modelRequestMs": 31360.310959,
+        "requests": 5,
+        "toolCalls": 3,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "list_order_lines"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 15721,
+        "outputTokens": 504,
+        "cachedInputTokens": 9586,
+        "uncachedInputPlusOutput": 6639,
+        "firstRequestToolCount": 3,
+        "firstRequestInputTokens": 2049
+      },
+      {
+        "trial": {
+          "id": "trial-02",
+          "group": 1,
+          "task": "work-stock-promise",
+          "seed": 17,
+          "catalogSize": 25,
+          "arm": "lab-direct",
+          "schemaMode": "input-output",
+          "promptStyle": "packet"
+        },
+        "prompt": {
+          "bytes": 6332,
+          "words": 1035,
+          "sha256": "c77b94e36973353ffeee0716c34989acb37b9eefbab7f72524a5bf3cfe7fcc5f"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 27597,
+        "observedTokens": 27597,
+        "elapsedMs": 45141.430375,
+        "modelRequestMs": 44711.71670699999,
+        "requests": 3,
+        "toolCalls": 3,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 27026,
+        "outputTokens": 571,
+        "cachedInputTokens": 17822,
+        "uncachedInputPlusOutput": 9775,
+        "firstRequestToolCount": 26,
+        "firstRequestInputTokens": 8836
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-03",
+          "group": 2,
+          "task": "commerce-refund-ledger",
+          "seed": 206,
+          "catalogSize": 10,
+          "arm": "lab-direct",
+          "schemaMode": "input-output",
+          "promptStyle": "packet"
+        },
+        "prompt": {
+          "bytes": 6602,
+          "words": 1068,
+          "sha256": "3b87340b3968ac0461854dfb904b1d0033ddb5f0670453b6d277970797e876fb"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 15801,
+        "observedTokens": 15801,
+        "elapsedMs": 34253.27808300001,
+        "modelRequestMs": 33811.80445899999,
+        "requests": 3,
+        "toolCalls": 2,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 15253,
+        "outputTokens": 548,
+        "cachedInputTokens": 10000,
+        "uncachedInputPlusOutput": 5801,
+        "firstRequestToolCount": 11,
+        "firstRequestInputTokens": 4899
+      },
+      {
+        "trial": {
+          "id": "trial-04",
+          "group": 2,
+          "task": "commerce-refund-ledger",
+          "seed": 206,
+          "catalogSize": 10,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "packet"
+        },
+        "prompt": {
+          "bytes": 6602,
+          "words": 1068,
+          "sha256": "3b87340b3968ac0461854dfb904b1d0033ddb5f0670453b6d277970797e876fb"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 5318,
+        "observedTokens": 5318,
+        "elapsedMs": 18697.882207999995,
+        "modelRequestMs": 18267.694292,
+        "requests": 2,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "list_order_lines",
+            "list_order_refunds"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 4982,
+        "outputTokens": 336,
+        "cachedInputTokens": 2364,
+        "uncachedInputPlusOutput": 2954,
+        "firstRequestToolCount": 4,
+        "firstRequestInputTokens": 2368
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-05",
+          "group": 3,
+          "task": "work-release-readiness",
+          "seed": 37,
+          "catalogSize": 100,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "packet"
+        },
+        "prompt": {
+          "bytes": 6386,
+          "words": 1035,
+          "sha256": "d2276a0d634712e4bdf617ba4803c9e9a0ff33ce11195ccb705605f00477426a"
+        },
+        "answerExact": false,
+        "formatValid": true,
+        "exact": false,
+        "grounded": false,
+        "outcome": "incorrect_answer",
+        "tokens": 14341,
+        "observedTokens": 14341,
+        "elapsedMs": 48725.682542000024,
+        "modelRequestMs": 48251.82321,
+        "requests": 5,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": 13597,
+        "outputTokens": 744,
+        "cachedInputTokens": 3792,
+        "uncachedInputPlusOutput": 10549,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 1736
+      },
+      {
+        "trial": {
+          "id": "trial-06",
+          "group": 3,
+          "task": "work-release-readiness",
+          "seed": 37,
+          "catalogSize": 100,
+          "arm": "lab-direct",
+          "schemaMode": "input-output",
+          "promptStyle": "packet"
+        },
+        "prompt": {
+          "bytes": 6386,
+          "words": 1035,
+          "sha256": "d2276a0d634712e4bdf617ba4803c9e9a0ff33ce11195ccb705605f00477426a"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": false,
+        "outcome": "context_overflow",
+        "tokens": null,
+        "observedTokens": null,
+        "elapsedMs": 494.5854999999865,
+        "modelRequestMs": 23.576124999992317,
+        "requests": 1,
+        "toolCalls": 0,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": null,
+        "outputTokens": null,
+        "cachedInputTokens": null,
+        "uncachedInputPlusOutput": null,
+        "firstRequestToolCount": 101,
+        "firstRequestInputTokens": null
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-07",
+          "group": 4,
+          "task": "router-cohort-dismissals",
+          "seed": 113,
+          "catalogSize": 25,
+          "arm": "lab-direct",
+          "schemaMode": "input-output",
+          "promptStyle": "packet"
+        },
+        "prompt": {
+          "bytes": 6040,
+          "words": 975,
+          "sha256": "b82cf9f8159be218cc16f77748b7101c54f1fb7d5ac8a03de991e29b81a28b83"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 30423,
+        "observedTokens": 30423,
+        "elapsedMs": 73575.98995800002,
+        "modelRequestMs": 73147.237208,
+        "requests": 2,
+        "toolCalls": 2,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 29838,
+        "outputTokens": 585,
+        "cachedInputTokens": 8727,
+        "uncachedInputPlusOutput": 21696,
+        "firstRequestToolCount": 26,
+        "firstRequestInputTokens": 8731
+      },
+      {
+        "trial": {
+          "id": "trial-08",
+          "group": 4,
+          "task": "router-cohort-dismissals",
+          "seed": 113,
+          "catalogSize": 25,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "packet"
+        },
+        "prompt": {
+          "bytes": 6040,
+          "words": 975,
+          "sha256": "b82cf9f8159be218cc16f77748b7101c54f1fb7d5ac8a03de991e29b81a28b83"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 12013,
+        "observedTokens": 12013,
+        "elapsedMs": 23365.693084,
+        "modelRequestMs": 22810.55704199997,
+        "requests": 4,
+        "toolCalls": 4,
+        "route": {
+          "strategy": "code"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 11708,
+        "outputTokens": 305,
+        "cachedInputTokens": 6529,
+        "uncachedInputPlusOutput": 5484,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 1656
+      }
+    ]
+  ],
+  "comparisons": {},
+  "shortlistComparisons": {
+    "lab-direct": {
+      "bothComplete": 3,
+      "shortlistOnlyComplete": 0,
+      "comparatorOnlyComplete": 0,
+      "bothExactState": 0,
+      "shortlistMinusComparatorTokens": {
+        "n": 3,
+        "median": -11372
+      },
+      "shortlistMinusComparatorPercentTokens": {
+        "n": 3,
+        "median": -60.513427341156365
+      },
+      "shortlistMinusComparatorUncachedInputPlusOutput": {
+        "n": 3,
+        "median": -3136
+      },
+      "shortlistMinusComparatorPercentUncachedInputPlusOutput": {
+        "n": 3,
+        "median": -49.07774521634201
+      },
+      "shortlistMinusComparatorElapsedMs": {
+        "n": 3,
+        "median": -15555.395875000017
+      },
+      "shortlistMinusComparatorRequests": {
+        "n": 3,
+        "median": 2
+      }
+    }
+  },
+  "scores": {
+    "adaptive-v3": {
+      "attempts": 4,
+      "exact": 3,
+      "exactAnswer": 3,
+      "normalizedAnswerExact": 3,
+      "schemaValidResponse": 4,
+      "completeWorkflow": 3,
+      "exactWithRequiredTools": 3,
+      "exactAllowingSingleEmbeddedJsonBlock": 3
+    },
+    "lab-direct": {
+      "attempts": 4,
+      "exact": 3,
+      "exactAnswer": 3,
+      "normalizedAnswerExact": 3,
+      "schemaValidResponse": 3,
+      "completeWorkflow": 3,
+      "exactWithRequiredTools": 3,
+      "exactAllowingSingleEmbeddedJsonBlock": 3
+    }
+  },
+  "byTask": {
+    "work-stock-promise": {
+      "adaptive-v3": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "lab-direct": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      }
+    },
+    "commerce-refund-ledger": {
+      "adaptive-v3": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "lab-direct": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      }
+    },
+    "work-release-readiness": {
+      "adaptive-v3": {
+        "attempts": 1,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      },
+      "lab-direct": {
+        "attempts": 1,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 0,
+        "completeWorkflow": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      }
+    },
+    "router-cohort-dismissals": {
+      "adaptive-v3": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "lab-direct": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      }
+    }
+  },
+  "byPromptStyle": {
+    "packet": {
+      "adaptive-v3": {
+        "attempts": 4,
+        "exact": 3,
+        "exactAnswer": 3,
+        "normalizedAnswerExact": 3,
+        "schemaValidResponse": 4,
+        "completeWorkflow": 3,
+        "exactWithRequiredTools": 3,
+        "exactAllowingSingleEmbeddedJsonBlock": 3
+      },
+      "lab-direct": {
+        "attempts": 4,
+        "exact": 3,
+        "exactAnswer": 3,
+        "normalizedAnswerExact": 3,
+        "schemaValidResponse": 3,
+        "completeWorkflow": 3,
+        "exactWithRequiredTools": 3,
+        "exactAllowingSingleEmbeddedJsonBlock": 3
+      }
+    }
+  }
+}

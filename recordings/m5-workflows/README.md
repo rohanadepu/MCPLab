@@ -1,6 +1,6 @@
 # Long handoffs and MCP write workflows
 
-This study uses realistic handoff text and fictional records on an Apple M5 MacBook. Its reads cover warehouse dispatch, finance, release readiness, and product analytics. Each read condition has a 20–49-word brief and a 975–1,068-word handoff packet. Both supply the same current request and use the same task, fixture seed, catalog, and answer checks. First requests on the long read packets used 1,624–1,808 input tokens, including host instructions and visible tool schemas. [Protocol and run commands](../../docs/workflow-validation.md)
+This study ran 50 attempts with realistic handoff text and fictional records on an Apple M5 MacBook. Its reads cover warehouse dispatch, finance, release readiness, and product analytics. Each read condition has a 20–49-word brief and a 975–1,068-word handoff packet. Both supply the same current request and use the same task, fixture seed, catalog, and answer checks. First requests on the long read packets used 1,624–1,808 input tokens, including host instructions and visible tool schemas. [Protocol and run commands](../../docs/workflow-validation.md)
 
 ## Reads
 
@@ -39,6 +39,21 @@ The complete-workflow column accepts a single correct JSON block within prose. O
 
 The adaptive modes tied on complete workflows and had two shared completions. The experimental refinement spent 1,869 more tokens on the long create retry and 9,111 more on close-and-comment. Its two additional successes came from the missing-approval and resume cases. Frozen Adaptive alone completed the approved close and the brief create retry. [Write scores](writes-report.json) · [All 18 write traces](writes.zip)
 
+## Route from the current request
+
+After inspecting the initial read failures, we reran the four long packets using only the explicit current request for the routing decision. The model received the full original handoff, with matching prompt fingerprints across both panels. Fixed Direct received those same packets with the full catalog available.
+
+| Long workflow | Refined Adaptive, full-packet routing | Refined Adaptive, request-only routing | Fixed Direct |
+| --- | ---: | ---: | ---: |
+| Warehouse availability | Request cap | 16,225 tokens | 27,597 tokens |
+| Refund reconciliation | 8,333 tokens | 5,318 tokens | 15,801 tokens |
+| Release readiness | Incorrect evidence | Incorrect evidence | Context overflow |
+| Analytics dismissals | 12,013 tokens | 12,013 tokens | 30,423 tokens |
+
+The request-only route completed three of four handoffs. It exposed the order-line tool first for warehouse dispatch. After reading the lines, the model issued a more specific inventory search that surfaced the live stock tool. It then checked both SKUs and returned the correct result. Fixed Direct also completed the warehouse task. In refund reconciliation, request-only routing kept the result exact and cut token usage by 36.2% against full-packet routing. The 100-tool release remained unresolved. The model still selected tools for the wrong records, and Fixed Direct exceeded its 32,768-token context.
+
+The routing control is a post hoc diagnostic on four authored packets with a clearly marked request section. The write panel uses four scripted support workflows. These results describe the tested configurations and local stores. [Routing control scores](routing-control-report.json) · [All eight control traces](routing-control.zip)
+
 ## Replay
 
 ```sh
@@ -46,6 +61,8 @@ unzip recordings/m5-workflows/reads.zip -d results/published-workflow-reads
 node src/lab/openclaw-report.ts results/published-workflow-reads
 unzip recordings/m5-workflows/writes.zip -d results/published-workflow-writes
 node src/lab/openclaw-report.ts results/published-workflow-writes
+unzip recordings/m5-workflows/routing-control.zip -d results/published-workflow-routing-control
+node src/lab/openclaw-report.ts results/published-workflow-routing-control
 ```
 
-Each archive contains the plan, all traces, and the prompt fingerprints. The public source trees match the MacBook commits in the plans. [Read benchmark source](https://github.com/rohanadepu/CodeModeLab/tree/f65fc5191f4f465a9d153792dac8f46aa2a6c2a9) · [Write benchmark source](https://github.com/rohanadepu/CodeModeLab/tree/8603a9b6414821b76e49a44d2e1c72a7976954ca) · [Archive checksums](SHA256SUMS)
+Each archive contains the plan, all traces, and the prompt fingerprints. The public source trees match the MacBook commits in the plans. [Read benchmark source](https://github.com/rohanadepu/CodeModeLab/tree/f65fc5191f4f465a9d153792dac8f46aa2a6c2a9) · [Write benchmark source](https://github.com/rohanadepu/CodeModeLab/tree/8603a9b6414821b76e49a44d2e1c72a7976954ca) · [Routing control source](https://github.com/rohanadepu/CodeModeLab/tree/4896ac9e57561d28b46ef3ed1c4c57d143558c48) · [Archive checksums](SHA256SUMS)
