@@ -1,0 +1,36 @@
+{
+  "checkpoint": "qwen3.5:9b-q4_K_M",
+  "context": 16384,
+  "maxOutput": 768,
+  "arms": [
+    "adaptive",
+    "adaptive-v2",
+    "lab-search"
+  ],
+  "cases": [
+    {
+      "task": "support-resume-batch",
+      "catalogSize": 25,
+      "seed": 19,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "support-resume-batch",
+      "catalogSize": 25,
+      "seed": 62,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "support-create-retry",
+      "catalogSize": 10,
+      "seed": 19,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "support-close-and-comment",
+      "catalogSize": 10,
+      "seed": 105,
+      "schemaMode": "input-output"
+    }
+  ]
+}

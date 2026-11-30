@@ -3,6 +3,7 @@ import { z } from "zod";
 import { evaluationDate, makeFixtures } from "../mcp/fixtures.ts";
 import { task } from "./task-definition.ts";
 import { holdoutScenarios } from "./holdout-scenarios.ts";
+import { routerScenarios } from "./router-scenarios.ts";
 import { supportScenarios } from "./support-scenarios.ts";
 import { businessScenarios } from "./business-scenarios.ts";
 import { scenarios } from "./scenarios.ts";
@@ -118,6 +119,7 @@ export const tasks = {
   ...businessScenarios,
   ...supportScenarios,
   ...holdoutScenarios,
+  ...routerScenarios,
 } as const;
 
 export type TaskId = keyof typeof tasks;
