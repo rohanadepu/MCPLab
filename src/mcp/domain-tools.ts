@@ -12,7 +12,8 @@ export const toolsets = {
 export type Toolset = keyof typeof toolsets;
 export const domains = [...toolsets.operations, ...toolsets.business, ...toolsets.support] as const;
 export type Domain = typeof domains[number];
-export const faults = ["list_incidents_once", "support_create_lost_response", "support_second_update_lost_response"] as const;
+export const faults = ["list_incidents_once", "support_create_lost_response", "support_second_update_lost_response",
+  "support_comment_lost_response", "support_stale_update", "support_draft_promoted"] as const;
 export type Fault = typeof faults[number];
 
 const text = z.string();

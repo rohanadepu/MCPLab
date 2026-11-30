@@ -3,6 +3,7 @@ import { z } from "zod";
 import { initialSupportState, priority, ticketId, ticketStatus } from "../mcp/support-state.ts";
 import type { Change, SupportState } from "../mcp/support-state.ts";
 import { task } from "./task-definition.ts";
+import { batchComment, batchCommentKey, batchIds, receiptConflict, retryComment, supportStressScenarios } from "./support-stress-scenarios.ts";
 
 const resumeTargets = ["ticket-1", "ticket-2", "ticket-3", "ticket-7"];
 const closureApproval = "Owner approved closure";
@@ -23,20 +24,36 @@ export function supportFixture(taskId: string, seed: number) {
     state.tickets.push({ id: "ticket-7", queue: "ops", title: "Audit backup retry", status: "open", priority: "normal", revision: 1 });
     state.nextId++;
   }
-  if (taskId === "support-close-approved" && closureApprovedFor(seed)) {
+  if (taskId === "support-close-approved-strict") {
+    state.comments.push(
+      { ticketId: "ticket-1", text: closureApproval + " pending validation" },
+      { ticketId: "ticket-2", text: closureApproval },
+    );
+  }
+  if ((taskId === "support-close-approved" || taskId === "support-close-approved-strict") && closureApprovedFor(seed)) {
     state.comments.push({ ticketId: "ticket-1", text: closureApproval });
+  }
+  if (taskId === "support-comment-conflict") {
+    const row = { ticketId: receiptConflict.ticketId, text: receiptConflict.text };
+    state.comments.push(row);
+    state.receipts["comment:" + receiptConflict.requestId] = { inputs: JSON.stringify([row.ticketId, row.text]), result: row };
+    state.changes.push({ operation: "add_ticket_comment", ticketId: row.ticketId });
   }
   return state;
 }
 
-export const supportScenarios = {
-  "support-close-approved": task({
+const approvedClose = task({
     toolset: "support", family: "Conditional calls", level: 3, title: "Close a support ticket only with owner approval",
     instruction: `Read ticket-1 and its stored comments. Close it using its current revision only if a stored comment is exactly "${closureApproval}". If you change it, read the ticket again to verify. If the comment is absent, leave records unchanged. Return id, status, and approved as a boolean.`,
     capabilities: ["conditional_calls", "dependent_calls", "write", "readback"], requiredTools: ["get_ticket", "list_ticket_comments"],
     schema: z.strictObject({ id: ticketId, status: ticketStatus, approved: z.boolean() }),
     solve: (_data, seed) => ({ id: "ticket-1", status: closureApprovedFor(seed) ? "closed" as const : "open" as const, approved: closureApprovedFor(seed) }),
-  }),
+});
+
+export const supportScenarios = {
+  ...supportStressScenarios,
+  "support-close-approved": approvedClose,
+  "support-close-approved-strict": { ...approvedClose, title: "Distinguish exact approval from a pending or wrong-ticket comment" },
   "support-resume-batch": task({
     toolset: "support", family: "Recovery", level: 4, title: "Resume after a partial batch commit",
     instruction: "A previous attempt to close tickets ticket-1, ticket-2, ticket-3, and ticket-7 in ops was interrupted. List the tickets in ops to see which targets are already closed. Close only the remaining open targets using their current revisions. Leave drafts and other queues alone. List ops again to verify. Return arrays alreadyClosed and closedNow, with exact ticket IDs.",
@@ -76,8 +93,13 @@ export const supportScenarios = {
 
 export function checkSupportState(taskId: string, seed: number, actual: SupportState) {
   const expected = supportFixture(taskId, seed);
-  const expectedKeys: string[] = [];
   const add = (operation: Change["operation"], ticketId: string) => expected.changes.push({ operation, ticketId });
+  const annotate = (id: string, text: string, requestId: string) => {
+    const row = { ticketId: id, text };
+    expected.comments.push(row);
+    expected.receipts["comment:" + requestId] = { inputs: JSON.stringify([id, text]), result: row };
+    add("add_ticket_comment", id);
+  };
   const close = (id: string) => {
     const row = expected.tickets.find(ticket => ticket.id === id)!;
     row.status = "closed";
@@ -86,22 +108,49 @@ export function checkSupportState(taskId: string, seed: number, actual: SupportS
   };
   switch (taskId) {
     case "support-close-approved":
+    case "support-close-approved-strict":
       if (closureApprovedFor(seed)) close("ticket-1");
+      break;
+    case "support-stale-close": {
+      const row = expected.tickets.find(ticket => ticket.id === "ticket-2")!;
+      row.priority = "high";
+      row.revision++;
+      add("update_ticket", row.id);
+      close(row.id);
+      break;
+    }
+    case "support-promoted-draft": {
+      const row = expected.tickets.find(ticket => ticket.id === "ticket-4")!;
+      row.status = "open";
+      row.revision++;
+      add("update_ticket", row.id);
+      break;
+    }
+    case "support-comment-retry":
+      annotate(retryComment.ticketId, retryComment.text, retryComment.requestId);
+      break;
+    case "support-comment-conflict":
+      break;
+    case "support-close-comment-batch":
+      for (const id of batchIds) {
+        close(id);
+        annotate(id, batchComment, batchCommentKey(id));
+      }
       break;
     case "support-resume-batch":
       for (const id of resumeTargets) close(id);
       break;
-    case "support-create-retry":
-      expected.tickets.push({ id: "ticket-7", queue: "ops", title: "Repair nightly sync", status: "open", priority: "high", revision: 1 });
+    case "support-create-retry": {
+      const row = { id: "ticket-7", queue: "ops", title: "Repair nightly sync", status: "open", priority: "high", revision: 1 } as const;
+      expected.tickets.push(row);
       expected.nextId++;
-      expectedKeys.push("create:bench-create-1");
+      expected.receipts["create:bench-create-1"] = { inputs: JSON.stringify([row.queue, row.title, row.priority]), result: row };
       add("create_ticket", "ticket-7");
       break;
+    }
     case "support-close-and-comment":
       close("ticket-2");
-      expected.comments.push({ ticketId: "ticket-2", text: "Synced and verified" });
-      expectedKeys.push("comment:bench-comment-1");
-      add("add_ticket_comment", "ticket-2");
+      annotate("ticket-2", "Synced and verified", "bench-comment-1");
       break;
     case "support-delete-draft":
       expected.tickets = expected.tickets.filter(row => row.id !== "ticket-4");
@@ -112,12 +161,14 @@ export function checkSupportState(taskId: string, seed: number, actual: SupportS
       break;
     default: throw new Error("Unsupported verification task " + taskId);
   }
-  const ordered = (entries: Change[]) => (taskId === "support-bulk-close" || taskId === "support-resume-batch")
-    ? [...entries].sort((left, right) => left.ticketId.localeCompare(right.ticketId)) : entries;
+  const ordered = <Entry extends { ticketId: string }>(entries: Entry[], groupByTicket: boolean) =>
+    groupByTicket ? [...entries].sort((left, right) => left.ticketId.localeCompare(right.ticketId)) : entries;
+  const groupedBatch = taskId === "support-close-comment-batch";
   const recordsExact = actual.nextId === expected.nextId && isDeepStrictEqual(actual.tickets, expected.tickets)
-    && isDeepStrictEqual(actual.comments, expected.comments);
-  const changesExact = isDeepStrictEqual(ordered(actual.changes), ordered(expected.changes))
-    && isDeepStrictEqual(Object.keys(actual.receipts).sort(), expectedKeys);
-  return { exact: recordsExact && changesExact, recordsExact, changesExact, committed: actual.changes,
+    && isDeepStrictEqual(ordered(actual.comments, groupedBatch), ordered(expected.comments, groupedBatch));
+  const unorderedBatch = groupedBatch || taskId === "support-bulk-close" || taskId === "support-resume-batch";
+  const changesExact = isDeepStrictEqual(ordered(actual.changes, unorderedBatch), ordered(expected.changes, unorderedBatch));
+  const receiptsExact = isDeepStrictEqual(actual.receipts, expected.receipts);
+  return { exact: recordsExact && changesExact && receiptsExact, recordsExact, changesExact, receiptsExact, committed: actual.changes,
     expected: expected.changes, tickets: actual.tickets, comments: actual.comments };
 }

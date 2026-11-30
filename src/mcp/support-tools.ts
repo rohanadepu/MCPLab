@@ -22,12 +22,24 @@ export function registerSupport(server: McpServer, seed: number, latencyMs: numb
   const find = (id: string) => state.tickets.find(row => row.id === id);
   const queueNames = ["ops", "quality"] as const;
   let pendingLostResponse = fault === "support_create_lost_response";
+  let pendingCommentLoss = fault === "support_comment_lost_response";
+  let pendingCompetingUpdate = fault === "support_stale_update" || fault === "support_draft_promoted";
   let updates = 0;
 
   function commit(next: SupportState, entry: Change) {
     next.changes.push(entry);
     if (file) persistSupportState(file, next);
     state = next;
+  }
+
+  function simulateCompetingUpdate(id: string, change: { priority?: "high"; status?: "open" }) {
+    if (!pendingCompetingUpdate || !find(id)) return;
+    const next = structuredClone(state);
+    const row = next.tickets.find(ticket => ticket.id === id)!;
+    Object.assign(row, change);
+    row.revision++;
+    commit(next, { operation: "update_ticket", ticketId: id });
+    pendingCompetingUpdate = false;
   }
 
   function register<Input extends z.ZodType>(
@@ -87,6 +99,9 @@ export function registerSupport(server: McpServer, seed: number, latencyMs: numb
 
   register("update_ticket", "Set a ticket's status using its current revision.",
     z.strictObject({ ...byId, expectedRevision: revision, status: ticketStatus }), ticket, input => {
+      if (fault === "support_stale_update" && input.ticketId === "ticket-2" && input.status === "closed") {
+        simulateCompetingUpdate(input.ticketId, { priority: "high" });
+      }
       const current = find(input.ticketId);
       if (!current) return failure("Ticket does not exist.");
       if (current.revision !== input.expectedRevision) return failure("Revision conflict. Read the current ticket before updating.");
@@ -114,11 +129,18 @@ export function registerSupport(server: McpServer, seed: number, latencyMs: numb
       next.comments.push(row);
       next.receipts[key] = { inputs: fingerprint, result: row };
       commit(next, { operation: "add_ticket_comment", ticketId: input.ticketId });
+      if (pendingCommentLoss) {
+        pendingCommentLoss = false;
+        return failure("TEMPORARILY_UNAVAILABLE: response lost after the comment committed. Retry with the same request ID and fields.");
+      }
       return row;
     }, { destructiveHint: false, idempotentHint: true });
 
   register("delete_draft_ticket", "Delete one draft ticket by ID and its current revision.",
     z.strictObject({ ...byId, expectedRevision: revision }), z.object({ id: ticketId, deleted: z.literal(true) }), input => {
+      if (fault === "support_draft_promoted" && input.ticketId === "ticket-4") {
+        simulateCompetingUpdate(input.ticketId, { status: "open" });
+      }
       const row = find(input.ticketId);
       if (row?.status !== "draft") return failure("Only existing draft tickets can be deleted.");
       if (row.revision !== input.expectedRevision) return failure("Revision conflict. Read the current ticket before deleting.");

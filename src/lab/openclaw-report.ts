@@ -6,6 +6,8 @@ import { z } from "zod";
 import { parseAnswer, parseSingleJsonBlock } from "./final-answer.ts";
 import { comparisonArms } from "./openclaw-wire.ts";
 import { closureApprovedFor, resumeTargetsFor } from "./support-scenarios.ts";
+import { batchComment, batchCommentKey, batchIds, receiptConflict, retryComment, supportStressScenarios } from "./support-stress-scenarios.ts";
+import { initialSupportState } from "../mcp/support-state.ts";
 import { evaluate, tasks } from "./tasks.ts";
 import type { TaskId } from "./tasks.ts";
 import { workflowPromptStyles } from "./workflow-scenarios.ts";
@@ -98,6 +100,7 @@ function diagnose(row: Row) {
 }
 
 type Call = { name: string; args: Record<string, unknown>; ok: boolean };
+const writes = new Set(["create_ticket", "update_ticket", "add_ticket_comment", "delete_draft_ticket"]);
 
 function recordedCalls(row: Row): Call[] {
   if (row.episode) {
@@ -136,18 +139,54 @@ function writeWorkflowVerified(row: Row) {
     return true;
   };
   switch (row.trial.task) {
-    case "support-close-approved": {
+    case "support-close-approved":
+    case "support-close-approved-strict": {
       const id = { ticketId: "ticket-1" };
       const read = call("get_ticket", id);
       const comments = call("list_ticket_comments", id);
       if (!closureApprovedFor(row.trial.seed)) {
         return calls.some(read) && calls.some(comments)
-          && !calls.some(entry => /^(?:create_ticket|update_ticket|add_ticket_comment|delete_draft_ticket)$/.test(entry.name));
+          && !calls.some(entry => writes.has(entry.name));
       }
       const update = calls.findIndex(call("update_ticket", id));
       const before = calls.slice(0, Math.max(0, update));
       return update >= 0 && before.some(read) && before.some(comments) && calls.slice(update + 1).some(read);
     }
+    case "support-stale-close": {
+      const id = { ticketId: "ticket-2" };
+      const expectedRevision = initialSupportState(row.trial.seed).tickets[1].revision;
+      const read = call("get_ticket", id);
+      return calls.filter(entry => writes.has(entry.name)).length === 2
+        && sequence(read, call("update_ticket", { ...id, status: "closed", expectedRevision }, false), read,
+          call("update_ticket", { ...id, status: "closed", expectedRevision: expectedRevision + 1 }), read);
+    }
+    case "support-promoted-draft": {
+      const id = { ticketId: "ticket-4" };
+      const expectedRevision = initialSupportState(row.trial.seed).tickets[3].revision;
+      const read = call("get_ticket", id);
+      return calls.filter(entry => writes.has(entry.name)).length === 1
+        && sequence(read, call("delete_draft_ticket", { ...id, expectedRevision }, false), read);
+    }
+    case "support-comment-retry":
+      return calls.filter(entry => writes.has(entry.name)).length === 2
+        && sequence(call("add_ticket_comment", retryComment, false), call("add_ticket_comment", retryComment),
+          call("list_ticket_comments", { ticketId: retryComment.ticketId }));
+    case "support-comment-conflict": {
+      const read = call("list_ticket_comments", { ticketId: receiptConflict.ticketId });
+      return calls.filter(entry => writes.has(entry.name)).length === 1 && sequence(
+        read, call("add_ticket_comment", { ticketId: receiptConflict.ticketId,
+          requestId: receiptConflict.requestId, text: receiptConflict.replacement }, false), read,
+      );
+    }
+    case "support-close-comment-batch":
+      return batchIds.every(ticketId => {
+        const id = { ticketId };
+        const update = call("update_ticket", { ...id, status: "closed" });
+        const annotate = call("add_ticket_comment", { ...id, text: batchComment, requestId: batchCommentKey(ticketId) });
+        const list = call("list_tickets", { queue: "ops" });
+        return sequence(list, update, annotate, call("get_ticket", id))
+          && sequence(list, update, annotate, call("list_ticket_comments", id));
+      });
     case "support-create-retry": {
       const key = { requestId: "bench-create-1" };
       return sequence(call("create_ticket", key, false), call("create_ticket", key), call("get_ticket", { ticketId: "ticket-7" }));
@@ -324,6 +363,7 @@ function score(selected: Row[]) {
 
 const scores = (selected: Row[]) => Object.fromEntries(arms.map(arm =>
   [arm, score(selected.filter(row => row.trial.arm === arm))]));
+const stressPanel = rows.some(row => Object.hasOwn(supportStressScenarios, row.trial.task));
 console.log(JSON.stringify({
   host: plan.host, revision: plan.revision, routingPolicySha256: plan.routingPolicySha256,
   shortlistPolicySha256: plan.shortlistPolicySha256, shortlistArm,
@@ -331,6 +371,7 @@ console.log(JSON.stringify({
   cases: cases.map(group => group.map(({ external, episode, requestsDetail, ...row }) => ({
     ...row, ...(shortlistComparisons ? costBreakdown({ ...row, requestsDetail }) : {}),
     ...(plan.promptManifest ? { firstRequestInputTokens: requestsDetail?.[0]?.usage?.prompt_eval_count ?? null } : {}),
+    ...(stressPanel && row.state ? { writeAttempts: recordedCalls({ ...row, episode, external }).filter(entry => writes.has(entry.name)) } : {}),
   }))), comparisons, shortlistComparisons,
   scores: scores(rows),
   byTask: Object.fromEntries([...Map.groupBy(rows, row => row.trial.task)].map(([task, entries]) => [task, scores(entries)])),
