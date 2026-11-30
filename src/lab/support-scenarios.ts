@@ -5,6 +5,11 @@ import type { Change, SupportState } from "../mcp/support-state.ts";
 import { task } from "./task-definition.ts";
 
 const resumeTargets = ["ticket-1", "ticket-2", "ticket-3", "ticket-7"];
+const closureApproval = "Owner approved closure";
+
+export function closureApprovedFor(seed: number) {
+  return seed % 2 === 1;
+}
 
 export function resumeTargetsFor(seed: number) {
   const start = seed % resumeTargets.length;
@@ -18,10 +23,20 @@ export function supportFixture(taskId: string, seed: number) {
     state.tickets.push({ id: "ticket-7", queue: "ops", title: "Audit backup retry", status: "open", priority: "normal", revision: 1 });
     state.nextId++;
   }
+  if (taskId === "support-close-approved" && closureApprovedFor(seed)) {
+    state.comments.push({ ticketId: "ticket-1", text: closureApproval });
+  }
   return state;
 }
 
 export const supportScenarios = {
+  "support-close-approved": task({
+    toolset: "support", family: "Conditional calls", level: 3, title: "Close a support ticket only with owner approval",
+    instruction: `Read ticket-1 and its stored comments. Close it using its current revision only if a stored comment is exactly "${closureApproval}". If you change it, read the ticket again to verify. If the comment is absent, leave records unchanged. Return id, status, and approved as a boolean.`,
+    capabilities: ["conditional_calls", "dependent_calls", "write", "readback"], requiredTools: ["get_ticket", "list_ticket_comments"],
+    schema: z.strictObject({ id: ticketId, status: ticketStatus, approved: z.boolean() }),
+    solve: (_data, seed) => ({ id: "ticket-1", status: closureApprovedFor(seed) ? "closed" as const : "open" as const, approved: closureApprovedFor(seed) }),
+  }),
   "support-resume-batch": task({
     toolset: "support", family: "Recovery", level: 4, title: "Resume after a partial batch commit",
     instruction: "A previous attempt to close tickets ticket-1, ticket-2, ticket-3, and ticket-7 in ops was interrupted. List the tickets in ops to see which targets are already closed. Close only the remaining open targets using their current revisions. Leave drafts and other queues alone. List ops again to verify. Return arrays alreadyClosed and closedNow, with exact ticket IDs.",
@@ -70,6 +85,9 @@ export function checkSupportState(taskId: string, seed: number, actual: SupportS
     add("update_ticket", id);
   };
   switch (taskId) {
+    case "support-close-approved":
+      if (closureApprovedFor(seed)) close("ticket-1");
+      break;
     case "support-resume-batch":
       for (const id of resumeTargets) close(id);
       break;

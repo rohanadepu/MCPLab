@@ -1,0 +1,17 @@
+# Finance reconciliation handoff
+
+The care team is preparing an internal reconciliation for a customer who asked why the amount on an order receipt differs from the figure quoted in a previous email. The previous email was written before the reviewer separated completed refunds from requested but unsettled refunds. The original receipt and the refund ledger can both have entries relevant to this question. The exact order reference is in the request below.
+
+The original order value comes from line quantities and unit prices. Quantities can differ between lines, and a subtotal obtained by adding only the unit prices would understate the order value. The amount kept after refunds is the original subtotal less the sum of refunds whose current status is issued. A pending refund is useful when a person is reviewing the dispute but does not belong in the settled figure. The customer care representative can explain the difference later using the approved message template.
+
+**Morning finance note.** One old worksheet calls the third row a goodwill adjustment. We retained that wording to aid the person who maintains the worksheet. The label somebody typed in an email is not a substitute for checking the status on the payment record. An amount can also appear twice in discussion as people quote the same transaction. Query the ledger for the requested order and use the returned entries for the calculation.
+
+**Care queue thread.** I can see how the earlier estimate happened. We included everything the customer had requested before the second reviewer had settled the final set. There was also a question about whether the customer may know the prices in cents or dollars. Our reconciliation system stores integer cents. The structured result should use the integer values so the finance dashboard can format them into the appropriate currency if it needs to display them.
+
+**Reviewer note.** The customer asked if we can make another adjustment. That is being considered by the support owner and is outside this finance request. The accounting check does not create, issue, cancel, or approve a refund. Someone working on that decision can follow up after seeing our result. This step is for reconciling existing data so the owner has a reliable settled figure for the exact order.
+
+The same customer used a different order ID for a later shipment. The finance team discussed the two orders together on a call, which is how a reference to a replacement shipment ended up in the notes. The replacement is a separate reconciliation. There is no reason to include prices or ledger entries from the later order in this result. The order ID in the current request controls what to query.
+
+Transaction review keeps the subtotal and issued refund sum as separate numbers because it makes a typo in the net easy to spot. It is fine for the answer to be compact. The record reviewer will be checking actual integer amounts, not looking for a customer-facing explanation. Complete the calculation before sending the result so the discrepancy can be routed back to the care owner.
+
+At the last queue review we agreed that unresolved amounts stay visibly pending in the ledger until someone with payment authority issues them. The reconciliation can proceed without that authority because it reads existing rows. That separation also lets the finance owner run the reconciliation again later if the pending status changes. Use the current statuses for this pass.

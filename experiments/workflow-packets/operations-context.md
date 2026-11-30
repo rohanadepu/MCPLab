@@ -1,0 +1,13 @@
+# Forwarded on-call notes
+
+The overnight engineer handed the pager to the fulfillment rotation at the start of the business day. This paste combines the rotating handoff, the release coordinator's note, and a couple of messages from the issue channel. The fulfillment product team and delivery team use the same channel, so some of the notes concern a rehearsal or an unrelated service. Retain those excerpts as context for the next person who needs to reconstruct the conversation.
+
+The delivery coordinator ordinarily records the deployment ID when a candidate is handed over. The issue owner works from the repository ID. A service nickname can appear both in a rehearsal channel and in the production handoff. The stable IDs in the current request identify the intended records. An older release label or candidate announcement can be useful when reading the timeline, but the deployment and issue records are the authoritative sources for the decision.
+
+Last week the team distributed a short launch template with a deployment line, an issue line, and a recommendation. Reviewers liked it because they could compare the line against the source record without interpreting a paragraph about confidence. Keep the decision based on the two conditions in the current request. A warning in another repository, a draft security review, or a follow-up on a different service should stay with its own owner. The coordinator will reopen that discussion later if needed.
+
+The early shift sometimes leaves a copied status in the channel while venue and staffing questions are still being settled. That status does not automatically reflect a deployment that landed later. The delivery register is maintained separately from the calendar. If a note says a change was expected, treat it as the person's expectation at the time they wrote the note. The later handoff can change the deployment selection without editing the old message.
+
+The response goes into a structured handoff export that the release coordinator reads before the next change window. The export can display a list with zero issue IDs. There is no need to find a substitute item for an empty list. An issue title is useful for a human conversation, but the export keys off the exact issue ID. The next person can follow up with the issue owner once the handoff has been reviewed.
+
+The shift lead asked us to separate today’s decision from operational housekeeping. The spreadsheet has a column where people still paste previous recommendations for reference. Those are notes, not approvals. Escalation order, coverage during lunch, and whether the recording should move to another folder are being handled in the coordinator's own thread. The current handoff is a read task and leaves the systems as they are.

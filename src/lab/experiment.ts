@@ -32,6 +32,7 @@ type EpisodeOptions = {
   seed: number; latencyMs: number; catalogSize?: CatalogSize;
   catalogSeed?: number; schemaMode?: SchemaMode; progressGuard?: boolean; signal?: AbortSignal; supportFile?: string;
   adaptivePolicy?: "shortlist" | "refined-shortlist" | "refined-read-only";
+  userInstruction?: string;
 };
 const budget = { turns: 8, tools: 24, wallMs: 90_000, sandboxMs: 10_000, concurrency: 4 } as const;
 export type Event = {
@@ -82,9 +83,10 @@ function errorText(error: unknown) {
 export async function runEpisode(
   model: ModelAdapter, taskId: TaskId, requestedStrategy: Strategy,
   { seed, latencyMs, catalogSize = 10, catalogSeed = seed, schemaMode = "input-output",
-    progressGuard = false, signal: cancellation, supportFile, adaptivePolicy }: EpisodeOptions,
+    progressGuard = false, signal: cancellation, supportFile, adaptivePolicy, userInstruction }: EpisodeOptions,
 ) {
   const task = tasks[taskId];
+  const requestInstruction = userInstruction ?? task.instruction;
   let ownedSupport: string | undefined;
   let strategy: FixedStrategy | undefined = requestedStrategy === "adaptive" ? undefined : requestedStrategy;
   let routing: (ReturnType<typeof chooseStrategy> & { initiallyRevealed?: string[] }) | undefined;
@@ -190,7 +192,7 @@ export async function runEpisode(
     if (doneReason === "length" || turn + 1 >= budget.turns
       || (typeof candidate === "string" && !candidate.trim())) return;
 
-    const requestMessages = formattingMessages(task.instruction, candidate, answerSchema);
+    const requestMessages = formattingMessages(requestInstruction, candidate, answerSchema);
     const repaired = await observe("model", "ollama.chat", {
       messages: requestMessages, tools: [], turn: turn + 2, stage: "answer_format",
       schemaBytes: Buffer.byteLength(JSON.stringify(answerSchema)),
@@ -267,10 +269,10 @@ export async function runEpisode(
           const schemaBytes = new Map(schemas.map(tool => [
             tool.function.name, Buffer.byteLength(JSON.stringify(tool)),
           ]));
-          return chooseShortlistStrategy(task.instruction, catalog, schemaBytes, catalogSchemaBytes, context, maxOutput,
+          return chooseShortlistStrategy(requestInstruction, catalog, schemaBytes, catalogSchemaBytes, context, maxOutput,
             adaptivePolicy !== "shortlist");
         }
-        return chooseStrategy(task.instruction, catalogSchemaBytes, context, maxOutput);
+        return chooseStrategy(requestInstruction, catalogSchemaBytes, context, maxOutput);
       });
       strategy = routing.strategy;
     }
@@ -281,7 +283,7 @@ export async function runEpisode(
         : strategy === "traditional" ? "" : "Use search_tools to reveal a capability before calling it.",
       strategy === "code" ? "Call execute_js with an async function body. Await tools.METHOD(args) and use return to expose the result. Search again when a required method is missing." : "",
     ].filter(Boolean).join(" ");
-    const messages: Message[] = [{ role: "system", content: instruction }, { role: "user", content: task.instruction }];
+    const messages: Message[] = [{ role: "system", content: instruction }, { role: "user", content: requestInstruction }];
     if (strategy === "traditional") for (const tool of catalog) revealed.add(tool.name);
     for (let turn = 0; turn < budget.turns; turn++) {
       signal.throwIfAborted();
@@ -392,7 +394,7 @@ export async function runEpisode(
     ? checkSupportState(taskId, seed, readSupportState(supportFile)) : undefined;
   if (ownedSupport) await rm(ownedSupport, { recursive: true, force: true });
   return {
-    taskId, title: task.title, family: task.family, instruction: task.instruction, level: task.level, fixture: task.fixture,
+    taskId, title: task.title, family: task.family, instruction: requestInstruction, level: task.level, fixture: task.fixture,
     capabilities: task.capabilities, requiredTools: task.requiredTools, fault: task.fault,
     strategy: requestedStrategy, routing, seed, latencyMs, datasetVersion, evaluationDate, toolset: task.toolset ?? "operations",
     catalogSize, loadedCatalogSize: catalog.length, catalogSeed, catalogOrderSha256, schemaMode, progressGuard,

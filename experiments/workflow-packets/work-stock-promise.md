@@ -1,0 +1,15 @@
+# Customer dispatch handoff
+
+The customer care representative has a caller waiting for an indication of whether the east warehouse can fill one order. The caller asked the same question yesterday when a pickup time was discussed. Yesterday's note is useful background, but we cannot use that note to promise the whole cart today. One warehouse held reserved units around the dispatch cutoff while the account manager was still deciding whether to split the shipment.
+
+There was a draft comparison between east and west in the team's channel. The customer selected east because their receiving schedule is already set, and the coordinator has scoped this check to east. The earlier west comparison has stayed in the conversation because it explains why two employees were looking at the same SKU. It does not ask the next shift to move units, reserve them, or offer a different warehouse. The order that matters is identified below.
+
+The warehouse screen has a field for units physically on hand and another for units already reserved for other orders. Availability means the difference between the two. The dispatch person wants to see available units for every SKU in the current order, even for a line that is easy to fill. They also need a shortfall list so they can decide later whether a partial shipment is appropriate. A shortfall exists only if the quantity on the order is higher than the available count. A line with exactly enough stock can be filled.
+
+**Customer care.** The caller said they thought there were three items in the cart. That may be from an earlier quote and we should not infer the order contents from memory. I left the order reference in the current request so the owner can check what was placed. One person mentioned a lamp in the channel while discussing an adjacent order. Check the actual order lines to see whether that product belongs here.
+
+**Warehouse coordinator.** The bin counts from our earlier check were provisional because the morning carts were still reserving items. The current inventory service is the right record for this question. It matters that the warehouse argument is east. Stock level queries with the wrong warehouse can still return valid and plausible quantities and would be easy to paste into the handoff accidentally.
+
+**Queue owner.** We are leaving the decision about a split shipment with dispatch. The check we need now is the numerical availability and whether any line cannot be filled. The order status and a customer's membership region do not tell us the inventory availability. Please attach the current line quantities to your reasoning by querying the order and the east inventory for the returned product IDs. The customer care representative will communicate once dispatch has reviewed the result.
+
+This request followed a review of two unrelated accounts that happened to order a similar assortment. The care team will close those review rows separately. In this row use only the order given below and the live east numbers. The export is a small object, which keeps the result easy to compare with the order screen.

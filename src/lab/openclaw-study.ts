@@ -19,6 +19,7 @@ import { comparisonArms, startWire, wireTotals } from "./openclaw-wire.ts";
 import type { WireTrial } from "./openclaw-wire.ts";
 import { evaluate, tasks } from "./tasks.ts";
 import type { TaskId } from "./tasks.ts";
+import { workflowPromptStyles } from "./workflow-scenarios.ts";
 
 const runProgram = promisify(execFile);
 const planSchema = z.strictObject({
@@ -31,6 +32,7 @@ const planSchema = z.strictObject({
     task: z.custom<TaskId>(id => typeof id === "string" && Object.hasOwn(tasks, id)),
     catalogSize: z.custom<CatalogSize>(n => typeof n === "number" && isCatalogSize(n)),
     seed: z.number().int().min(0).max(0xffffffff), schemaMode: z.enum(schemaModes),
+    promptStyle: z.enum(workflowPromptStyles).optional(),
   })).min(1),
 });
 type Case = z.infer<typeof planSchema>["cases"][number];
@@ -59,9 +61,19 @@ async function save(path: string, value: unknown) {
   await rename(path + ".tmp", path);
 }
 
+async function studyInstruction(scenario: Case) {
+  const task = tasks[scenario.task];
+  if (scenario.promptStyle !== "packet") return task.instruction;
+  const directory = new URL("../../experiments/workflow-packets/", import.meta.url);
+  const sources = [new URL((task.toolset ?? "operations") + "-context.md", directory),
+    new URL(scenario.task + ".md", directory)];
+  const packet = await Promise.all(sources.map(path => readFile(path, "utf8")));
+  return packet.map(text => text.trim()).join("\n\n") + "\n\n## Current request\n\n" + task.instruction;
+}
+
 async function openClaw(
   runner: string, scratch: string, id: string, arm: OpenClawArm, scenario: Case,
-  config: z.infer<typeof planSchema>, url: string, signal: AbortSignal, supportFile?: string,
+  config: z.infer<typeof planSchema>, url: string, signal: AbortSignal, instruction: string, supportFile?: string,
 ) {
   const task = tasks[scenario.task];
   const state = join(scratch, id);
@@ -90,7 +102,7 @@ async function openClaw(
       codeMode: { executor: "quickjs" } },
     mcp: { servers },
   });
-  const prompt = task.instruction + "\nUse the MCP records. Return only a JSON object conforming to this schema:\n"
+  const prompt = instruction + "\nUse the MCP records. Return only a JSON object conforming to this schema:\n"
     + JSON.stringify(z.toJSONSchema(task.schema));
   const promptPath = join(state, "prompt.txt");
   await writeFile(promptPath, prompt + "\n");
@@ -125,6 +137,11 @@ if (!planFile || !runnerPath || !outputPath || !scratchPath) {
   throw new Error("Usage: node src/lab/openclaw-study.ts <plan.json> <openclaw-bin> <new-results-dir> <new-scratch-dir>");
 }
 const config = planSchema.parse(JSON.parse(await readFile(planFile, "utf8")));
+const instructions = await Promise.all(config.cases.map(studyInstruction));
+const promptManifest = config.cases.some(scenario => scenario.promptStyle) ? instructions.map(instruction => ({
+  bytes: Buffer.byteLength(instruction), words: instruction.trim().split(/\s+/).length,
+  sha256: createHash("sha256").update(instruction).digest("hex"),
+})) : undefined;
 const runner = resolve(runnerPath);
 const output = resolve(outputPath);
 const scratch = resolve(scratchPath);
@@ -148,7 +165,7 @@ const trials = config.cases.flatMap((scenario, index) => {
 const routingPolicySha256 = createHash("sha256").update(await readFile(new URL("./routing.ts", import.meta.url))).digest("hex");
 const shortlistPolicySha256 = config.arms?.some(arm => arm === "adaptive-v2" || arm === "adaptive-v3")
   ? createHash("sha256").update(await readFile(new URL("./routing-shortlist.ts", import.meta.url))).digest("hex") : undefined;
-await save(join(output, "plan.json"), { host, revision, routingPolicySha256, shortlistPolicySha256, model, openClawVersion, config, trials,
+await save(join(output, "plan.json"), { host, revision, routingPolicySha256, shortlistPolicySha256, model, openClawVersion, config, trials, promptManifest,
   wallMs: 90_000, maxModelRequests: 8 });
 const rows = [];
 async function warmCheckpoint() {
@@ -161,6 +178,7 @@ async function warmCheckpoint() {
 try {
   if (!config.resetModelCache) await warmCheckpoint();
   for (const trial of trials) {
+    const instruction = instructions[trial.group - 1];
     if (config.resetModelCache) {
       await native.setResidency(0, AbortSignal.timeout(30_000));
       if (await native.loaded(AbortSignal.timeout(10_000))) throw new Error("The previous model state is still loaded");
@@ -180,11 +198,11 @@ try {
         const adapter = new Ollama({ ...native.config, samplingSeed: trial.seed }, wire.url);
         episode = await runEpisode(adapter, trial.task, labStrategies[trial.arm], {
           seed: trial.seed, catalogSeed: trial.seed + 737, catalogSize: trial.catalogSize, latencyMs: 0,
-          schemaMode: trial.schemaMode, signal, supportFile,
+          schemaMode: trial.schemaMode, signal, supportFile, userInstruction: instruction,
           adaptivePolicy: trial.arm === "adaptive-v3" ? "refined-shortlist" : trial.arm === "adaptive-v2" ? "shortlist" : undefined,
         });
       } else {
-        external = await openClaw(runner, scratch, trial.id, trial.arm, trial, config, wire.url, signal, supportFile);
+        external = await openClaw(runner, scratch, trial.id, trial.arm, trial, config, wire.url, signal, instruction, supportFile);
         if (capture.block?.startsWith("OpenClaw tried")) throw new Error(capture.block);
         if (external.envelope?.codeModeEngaged !== undefined &&
           external.envelope.codeModeEngaged !== (trial.arm === "openclaw-code")) {
@@ -210,6 +228,7 @@ try {
         : external?.calls.filter(call => call.ok).map(call => call.name) ?? [];
       const grounded = tasks[trial.task].requiredTools.every(name => successfulTools.includes(name));
       const result = { trial, exact, answerExact, formatValid: judged.formatValid, state, grounded, outcome, expected: judged.expected,
+        prompt: promptManifest?.[trial.group - 1],
         submitted: episode?.submitted ?? external?.submitted, route: episode?.routing,
         elapsedMs: performance.now() - started, ...wireTotals(capture.requests),
         toolCalls: episode?.toolAttempts ?? external?.calls.filter(call => call.ok === undefined).length,

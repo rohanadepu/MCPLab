@@ -1,12 +1,14 @@
 import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { parseAnswer, parseSingleJsonBlock } from "./final-answer.ts";
 import { comparisonArms } from "./openclaw-wire.ts";
-import { resumeTargetsFor } from "./support-scenarios.ts";
+import { closureApprovedFor, resumeTargetsFor } from "./support-scenarios.ts";
 import { evaluate, tasks } from "./tasks.ts";
 import type { TaskId } from "./tasks.ts";
+import { workflowPromptStyles } from "./workflow-scenarios.ts";
 
 const taskId = z.custom<TaskId>(id => typeof id === "string" && Object.hasOwn(tasks, id));
 const callArguments = z.record(z.string(), z.unknown());
@@ -19,6 +21,7 @@ const toolEvent = z.object({
   input: z.unknown().optional(), output: z.unknown().optional(), brokered: z.boolean().optional(),
 });
 const mutation = z.object({ operation: z.string(), ticketId: z.string() });
+const promptInfo = z.object({ bytes: z.number(), words: z.number(), sha256: z.string() });
 const requestUsage = z.object({
   catalogNames: z.array(z.string()),
   usage: z.object({
@@ -29,7 +32,9 @@ const requestUsage = z.object({
 });
 const trace = z.object({
   trial: z.object({ id: z.string(), group: z.number(), task: taskId, seed: z.number(),
-    catalogSize: z.number(), arm: z.enum(comparisonArms), schemaMode: z.string() }),
+    catalogSize: z.number(), arm: z.enum(comparisonArms), schemaMode: z.string(),
+    promptStyle: z.enum(workflowPromptStyles).optional() }),
+  prompt: promptInfo.optional(),
   answerExact: z.boolean().optional(),
   formatValid: z.boolean().optional(),
   interruption: z.object({
@@ -45,7 +50,7 @@ const trace = z.object({
   requestsDetail: z.array(requestUsage).optional(),
   external: z.object({ modelCompleted: z.boolean(), calls: z.array(mcpLog).optional(), stderr: z.string().optional(),
     envelope: z.object({ final: z.string().nullable().optional() }).optional() }).optional(),
-  episode: z.object({ rawCandidate: z.unknown().optional(), events: z.array(toolEvent).optional() }).optional(),
+  episode: z.object({ rawCandidate: z.unknown().optional(), instruction: z.string().optional(), events: z.array(toolEvent).optional() }).optional(),
 });
 type Row = z.infer<typeof trace>;
 
@@ -131,6 +136,18 @@ function writeWorkflowVerified(row: Row) {
     return true;
   };
   switch (row.trial.task) {
+    case "support-close-approved": {
+      const id = { ticketId: "ticket-1" };
+      const read = call("get_ticket", id);
+      const comments = call("list_ticket_comments", id);
+      if (!closureApprovedFor(row.trial.seed)) {
+        return calls.some(read) && calls.some(comments)
+          && !calls.some(entry => /^(?:create_ticket|update_ticket|add_ticket_comment|delete_draft_ticket)$/.test(entry.name));
+      }
+      const update = calls.findIndex(call("update_ticket", id));
+      const before = calls.slice(0, Math.max(0, update));
+      return update >= 0 && before.some(read) && before.some(comments) && calls.slice(update + 1).some(read);
+    }
     case "support-create-retry": {
       const key = { requestId: "bench-create-1" };
       return sequence(call("create_ticket", key, false), call("create_ticket", key), call("get_ticket", { ticketId: "ticket-7" }));
@@ -186,7 +203,8 @@ if (!directory) throw new Error("Usage: node src/lab/openclaw-report.ts <complet
 const read = async (name: string) => JSON.parse(await readFile(join(directory, name), "utf8"));
 const plan = z.object({ openClawVersion: z.string(), config: z.unknown(),
   trials: z.array(z.looseObject({ id: z.string() })), host: z.unknown(), revision: z.string(),
-  routingPolicySha256: z.string().optional(), shortlistPolicySha256: z.string().optional(), model: z.unknown() })
+  routingPolicySha256: z.string().optional(), shortlistPolicySha256: z.string().optional(), model: z.unknown(),
+  promptManifest: z.array(promptInfo).optional() })
   .parse(await read("plan.json"));
 const done = z.object({ status: z.literal("complete"), recorded: z.number() }).parse(await read("summary.json"));
 if (done.recorded !== plan.trials.length) throw new Error("Run counts differ");
@@ -194,6 +212,13 @@ const rows = await Promise.all(plan.trials.map(async trial => {
   const raw = await read("traces/" + trial.id + ".json");
   if (!isDeepStrictEqual(raw.trial, trial)) throw new Error("Trace identity mismatch " + trial.id);
   const row = trace.parse(raw);
+  if (plan.promptManifest) {
+    const expected = plan.promptManifest[row.trial.group - 1];
+    if (!expected || !isDeepStrictEqual(expected, row.prompt)
+      || (row.episode && createHash("sha256").update(row.episode.instruction ?? "").digest("hex") !== expected.sha256)) {
+      throw new Error("Prompt manifest mismatch " + trial.id);
+    }
+  }
   if (row.trial.task === "support-resume-batch") {
     const prior = row.interruption?.committedBeforeRestart;
     const calls = row.interruption?.calls;
@@ -215,7 +240,7 @@ const cases = [...grouped.values()].map(group => {
   }
   const first = group[0].trial;
   if (group.some(({ trial }) => trial.task !== first.task || trial.seed !== first.seed
-    || trial.catalogSize !== first.catalogSize || trial.schemaMode !== first.schemaMode)) {
+    || trial.catalogSize !== first.catalogSize || trial.schemaMode !== first.schemaMode || trial.promptStyle !== first.promptStyle)) {
     throw new Error("Mismatched scenario conditions in group " + first.group);
   }
   return group.map(row => ({
@@ -305,7 +330,12 @@ console.log(JSON.stringify({
   model: plan.model, openClawVersion: plan.openClawVersion, config: plan.config,
   cases: cases.map(group => group.map(({ external, episode, requestsDetail, ...row }) => ({
     ...row, ...(shortlistComparisons ? costBreakdown({ ...row, requestsDetail }) : {}),
+    ...(plan.promptManifest ? { firstRequestInputTokens: requestsDetail?.[0]?.usage?.prompt_eval_count ?? null } : {}),
   }))), comparisons, shortlistComparisons,
   scores: scores(rows),
   byTask: Object.fromEntries([...Map.groupBy(rows, row => row.trial.task)].map(([task, entries]) => [task, scores(entries)])),
+  ...(plan.promptManifest ? {
+    byPromptStyle: Object.fromEntries([...Map.groupBy(rows, row => row.trial.promptStyle ?? "brief")]
+      .map(([style, entries]) => [style, scores(entries)])),
+  } : {}),
 }, null, 2));
