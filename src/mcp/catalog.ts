@@ -147,7 +147,7 @@ export function distractorsFor(domain: Domain, size: CatalogSize) {
       name: `${pattern.name}_${division}_${region}`,
       description: `${pattern.description} Scope: ${division.replaceAll("_", " ")} in ${region.replaceAll("_", " ")}.`,
     };
-  }).filter(tool => tool.domain === domain);
+  }).filter(tool => domain === "support" || tool.domain === domain);
 }
 
 export function registerDistractors(server: McpServer, domain: Domain, size: CatalogSize, latencyMs: number) {

@@ -7,11 +7,13 @@ import { promisify } from "node:util";
 import { z } from "zod";
 import { isCatalogSize } from "../mcp/catalog.ts";
 import type { CatalogSize } from "../mcp/catalog.ts";
+import { initialSupportState, persistSupportState, readSupportState } from "../mcp/support-state.ts";
+import { checkSupportState } from "./support-scenarios.ts";
 import { toolsets } from "../mcp/domain-tools.ts";
 import { Ollama } from "../model/ollama.ts";
 import { runEpisode, schemaModes } from "./experiment.ts";
 import { parseAnswer } from "./final-answer.ts";
-import { startWire, wireTotals } from "./openclaw-wire.ts";
+import { comparisonArms, startWire, wireTotals } from "./openclaw-wire.ts";
 import type { WireTrial } from "./openclaw-wire.ts";
 import { evaluate, tasks } from "./tasks.ts";
 import type { TaskId } from "./tasks.ts";
@@ -20,6 +22,8 @@ const runProgram = promisify(execFile);
 const planSchema = z.strictObject({
   checkpoint: z.string().min(1), context: z.number().int().min(4096).max(65536),
   maxOutput: z.number().int().min(128).max(2048),
+  arms: z.array(z.enum(comparisonArms)).min(2).refine(values => values.includes("adaptive")
+    && new Set(values).size === values.length).optional(),
   cases: z.array(z.strictObject({
     task: z.custom<TaskId>(id => typeof id === "string" && Object.hasOwn(tasks, id)),
     catalogSize: z.custom<CatalogSize>(n => typeof n === "number" && isCatalogSize(n)),
@@ -28,7 +32,7 @@ const planSchema = z.strictObject({
 });
 type Case = z.infer<typeof planSchema>["cases"][number];
 type Arm = WireTrial["arm"];
-type OpenClawArm = Exclude<Arm, "adaptive">;
+type OpenClawArm = Extract<Arm, `openclaw-${string}`>;
 const orders: Arm[][] = [
   ["adaptive", "openclaw-search", "openclaw-code"],
   ["openclaw-search", "openclaw-code", "adaptive"],
@@ -46,7 +50,7 @@ async function save(path: string, value: unknown) {
 
 async function openClaw(
   runner: string, scratch: string, id: string, arm: OpenClawArm, scenario: Case,
-  config: z.infer<typeof planSchema>, url: string, signal: AbortSignal,
+  config: z.infer<typeof planSchema>, url: string, signal: AbortSignal, supportFile?: string,
 ) {
   const task = tasks[scenario.task];
   const state = join(scratch, id);
@@ -58,8 +62,8 @@ async function openClaw(
   const domains = toolsets[task.toolset ?? "operations"];
   const servers = Object.fromEntries(domains.map(domain => ["lab-" + domain, {
     command: process.execPath,
-    args: [tap, log, domain, String(scenario.seed), "0", String(scenario.catalogSize), task.fault ?? "", JSON.stringify(task.fixture ?? {})],
-    approval: "auto",
+    args: [tap, log, domain, String(scenario.seed), "0", String(scenario.catalogSize), task.fault ?? "", JSON.stringify(task.fixture ?? {}), supportFile ?? ""],
+    approval: domain === "support" ? "approve" : "auto",
   }]));
   const model = config.checkpoint;
   const configPath = join(state, "config.json");
@@ -71,7 +75,7 @@ async function openClaw(
         maxTokens: config.maxOutput, params: { num_ctx: config.context, keep_alive: "15m", seed: scenario.seed, temperature: 0 } }],
     } } },
     plugins: { allow: ["ollama"], slots: { memory: "none" } },
-    tools: { allow: domains.map(domain => "lab-" + domain + "__*"), toolSearch: { mode: "tools" },
+    tools: { allow: domains.map(domain => "lab-" + domain + "__*"), toolSearch: arm === "openclaw-direct" ? false : { mode: "tools" },
       codeMode: { executor: "quickjs" } },
     mcp: { servers },
   });
@@ -124,8 +128,12 @@ const openClawVersion = execFileSync(runner, ["--version"], { env: stateEnv(scra
 const { template: _template, ...model } = await native.describe(AbortSignal.timeout(10_000));
 const host = { cpu: cpus()[0]?.model, totalMemoryBytes: totalmem(), arch: arch(), node: process.version };
 const revision = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-const trials = config.cases.flatMap((scenario, index) => orders[index % orders.length].map((arm, position) =>
-  ({ ...scenario, arm, position: position + 1, group: index + 1, id: "trial-" + String(index * 3 + position + 1).padStart(2, "0") })));
+const trials = config.cases.flatMap((scenario, index) => {
+  const offset = config.arms ? index % config.arms.length : 0;
+  const order = config.arms ? [...config.arms.slice(offset), ...config.arms.slice(0, offset)] : orders[index % orders.length];
+  return order.map((arm, position) => ({ ...scenario, arm, position: position + 1, group: index + 1,
+    id: "trial-" + String(index * order.length + position + 1).padStart(2, "0") }));
+});
 await save(join(output, "plan.json"), { host, revision, model, openClawVersion, config, trials,
   wallMs: 90_000, maxModelRequests: 8 });
 const rows = [];
@@ -136,6 +144,8 @@ try {
   }
 
   for (const trial of trials) {
+    const supportFile = tasks[trial.task].toolset === "support" ? join(scratch, trial.id + "-tickets.json") : undefined;
+    if (supportFile) persistSupportState(supportFile, initialSupportState(trial.seed));
     const started = performance.now();
     const signal = AbortSignal.timeout(90_000);
     const capture: WireTrial = { seed: trial.seed, arm: trial.arm, requests: [], signal };
@@ -143,23 +153,30 @@ try {
     try {
       let episode: Awaited<ReturnType<typeof runEpisode>> | undefined;
       let external: Awaited<ReturnType<typeof openClaw>> | undefined;
-      if (trial.arm === "adaptive") {
+      if (trial.arm === "adaptive" || trial.arm === "lab-code") {
         const adapter = new Ollama({ ...native.config, samplingSeed: trial.seed }, wire.url);
-        episode = await runEpisode(adapter, trial.task, "adaptive", {
+        episode = await runEpisode(adapter, trial.task, trial.arm === "lab-code" ? "code" : "adaptive", {
           seed: trial.seed, catalogSeed: trial.seed + 737, catalogSize: trial.catalogSize, latencyMs: 0,
-          schemaMode: trial.schemaMode, signal,
+          schemaMode: trial.schemaMode, signal, supportFile,
         });
       } else {
-        external = await openClaw(runner, scratch, trial.id, trial.arm, trial, config, wire.url, signal);
+        external = await openClaw(runner, scratch, trial.id, trial.arm, trial, config, wire.url, signal, supportFile);
         if (capture.block?.startsWith("OpenClaw tried")) throw new Error(capture.block);
         if (external.envelope?.codeModeEngaged !== undefined &&
           external.envelope.codeModeEngaged !== (trial.arm === "openclaw-code")) {
           throw new Error("OpenClaw did not engage the requested execution mode");
         }
+        const names = capture.requests[0]?.catalogNames;
+        if (trial.arm === "openclaw-direct" && names && (names.includes("tool_search")
+          || names.filter(name => name.startsWith("lab-")).length !== trial.catalogSize)) {
+          throw new Error("OpenClaw did not expose the complete direct catalog");
+        }
       }
       const judged = episode ?? evaluate(trial.task, trial.seed, external?.submitted);
-      const exact = judged.exact && (episode !== undefined || external?.modelCompleted === true);
-      const outcome = exact ? "exact" : signal.aborted ? "timeout" : episode
+      const state = episode?.state ?? (supportFile ? checkSupportState(trial.task, trial.seed, readSupportState(supportFile)) : undefined);
+      const answerExact = (episode?.answerExact ?? judged.exact) && (episode !== undefined || external?.modelCompleted === true);
+      const exact = answerExact && state?.exact !== false;
+      const outcome = exact ? "exact" : signal.aborted ? "timeout" : answerExact && state && !state.exact ? "incorrect_state" : episode
         ? episode.outcome === "submitted" ? "incorrect_answer" : episode.outcome
         : capture.block ? "turn_budget"
           : capture.requests.some(request => /context length|available context|context window|too many tokens/i.test(request.error ?? "")) ? "context_overflow"
@@ -168,7 +185,7 @@ try {
         (event.output as { ok?: boolean } | undefined)?.ok).map(event => event.name)
         : external?.calls.filter(call => call.ok).map(call => call.name) ?? [];
       const grounded = tasks[trial.task].requiredTools.every(name => successfulTools.includes(name));
-      const result = { trial, exact, grounded, outcome, expected: judged.expected,
+      const result = { trial, exact, answerExact, state, grounded, outcome, expected: judged.expected,
         submitted: episode?.submitted ?? external?.submitted, route: episode?.routing,
         elapsedMs: performance.now() - started, ...wireTotals(capture.requests),
         toolCalls: episode?.toolAttempts ?? external?.calls.filter(call => call.ok === undefined).length,

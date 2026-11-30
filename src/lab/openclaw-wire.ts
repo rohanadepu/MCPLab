@@ -4,7 +4,7 @@ import type { AddressInfo } from "node:net";
 
 const controls = new Set(["submit_answer", "search_tools", "execute_js", "tool_search", "tool_describe", "dispatch_action"]);
 const metadataPaths = new Set(["/api/tags", "/api/show", "/api/version", "/api/ps"]);
-const workspaceTool = /^lab-(?:delivery|observability|commerce|analytics)__[A-Za-z0-9_-]+$/;
+const workspaceTool = /^lab-(?:delivery|observability|commerce|analytics|support)__[A-Za-z0-9_-]+$/;
 
 type Usage = { prompt_eval_count?: number; eval_count?: number; prompt_eval_cached_count?: number;
   total_duration?: number; load_duration?: number; done_reason?: string };
@@ -12,8 +12,9 @@ type Request = {
   bytes: number; catalogNames: string[]; requestOptions: unknown; status?: number;
   ms?: number; usage?: Usage; error?: string;
 };
+export const comparisonArms = ["adaptive", "lab-code", "openclaw-direct", "openclaw-search", "openclaw-code"] as const;
 export type WireTrial = {
-  seed: number; arm: "adaptive" | "openclaw-search" | "openclaw-code";
+  seed: number; arm: typeof comparisonArms[number];
   signal: AbortSignal; requests: Request[]; block?: string;
 };
 

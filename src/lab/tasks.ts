@@ -2,6 +2,7 @@ import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { evaluationDate, makeFixtures } from "../mcp/fixtures.ts";
 import { task } from "./task-definition.ts";
+import { supportScenarios } from "./support-scenarios.ts";
 import { businessScenarios } from "./business-scenarios.ts";
 import { scenarios } from "./scenarios.ts";
 
@@ -114,6 +115,7 @@ export const tasks = {
   }),
   ...scenarios,
   ...businessScenarios,
+  ...supportScenarios,
 } as const;
 
 export type TaskId = keyof typeof tasks;

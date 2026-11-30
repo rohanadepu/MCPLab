@@ -1,0 +1,12 @@
+{
+  "checkpoint": "qwen3.5:9b-q4_K_M",
+  "context": 16384,
+  "maxOutput": 768,
+  "arms": ["adaptive", "lab-code", "openclaw-direct", "openclaw-search", "openclaw-code"],
+  "cases": [
+    { "task": "support-create-retry", "catalogSize": 10, "seed": 7, "schemaMode": "input-only" },
+    { "task": "support-close-and-comment", "catalogSize": 10, "seed": 42, "schemaMode": "input-output" },
+    { "task": "support-delete-draft", "catalogSize": 10, "seed": 17, "schemaMode": "input-only" },
+    { "task": "support-bulk-close", "catalogSize": 25, "seed": 103, "schemaMode": "input-output" }
+  ]
+}

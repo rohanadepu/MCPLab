@@ -1,9 +1,14 @@
 import { createHash } from "node:crypto";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import type { Client, Tool } from "@modelcontextprotocol/client";
 import { z } from "zod";
 import { connectDomain } from "../mcp/client.ts";
 import type { CatalogSize } from "../mcp/catalog.ts";
 import { toolsets } from "../mcp/domain-tools.ts";
+import { initialSupportState, persistSupportState, readSupportState } from "../mcp/support-state.ts";
+import { checkSupportState } from "./support-scenarios.ts";
 import { datasetVersion, evaluationDate } from "../mcp/fixtures.ts";
 import { OllamaRequestError } from "../model/ollama.ts";
 import type { Message, ModelAdapter, ModelTool } from "../model/ollama.ts";
@@ -23,7 +28,7 @@ export const schemaModes = ["input-output", "input-only"] as const;
 export type SchemaMode = typeof schemaModes[number];
 type EpisodeOptions = {
   seed: number; latencyMs: number; catalogSize?: CatalogSize;
-  catalogSeed?: number; schemaMode?: SchemaMode; progressGuard?: boolean; signal?: AbortSignal;
+  catalogSeed?: number; schemaMode?: SchemaMode; progressGuard?: boolean; signal?: AbortSignal; supportFile?: string;
 };
 const budget = { turns: 8, tools: 24, wallMs: 90_000, sandboxMs: 10_000, concurrency: 4 } as const;
 export type Event = {
@@ -74,9 +79,10 @@ function errorText(error: unknown) {
 export async function runEpisode(
   model: ModelAdapter, taskId: TaskId, requestedStrategy: Strategy,
   { seed, latencyMs, catalogSize = 10, catalogSeed = seed, schemaMode = "input-output",
-    progressGuard = false, signal: cancellation }: EpisodeOptions,
+    progressGuard = false, signal: cancellation, supportFile }: EpisodeOptions,
 ) {
   const task = tasks[taskId];
+  let ownedSupport: string | undefined;
   let strategy: FixedStrategy | undefined = requestedStrategy === "adaptive" ? undefined : requestedStrategy;
   let routing: ReturnType<typeof chooseStrategy> | undefined;
   const origin = performance.now();
@@ -226,9 +232,14 @@ export async function runEpisode(
   }
 
   try {
+    if (task.toolset === "support" && !supportFile) {
+      ownedSupport = await mkdtemp(join(tmpdir(), "codemodelab-support-"));
+      supportFile = join(ownedSupport, "tickets.json");
+      persistSupportState(supportFile, initialSupportState(seed));
+    }
     for (const domain of toolsets[task.toolset ?? "operations"]) {
       await observe("mcp", "tools/list", { domain }, async () => {
-        const client = await connectDomain(domain, seed, latencyMs, catalogSize, task.fault, signal, task.fixture);
+        const client = await connectDomain(domain, seed, latencyMs, catalogSize, task.fault, signal, task.fixture, supportFile);
         clients.push(client);
         const { tools } = await client.listTools(undefined, { signal });
         for (const tool of tools) {
@@ -363,12 +374,17 @@ export async function runEpisode(
     await Promise.allSettled(clients.map(client => client.close()));
   }
 
+  const answer = evaluate(taskId, seed, submitted);
+  const state = task.toolset === "support" && supportFile
+    ? checkSupportState(taskId, seed, readSupportState(supportFile)) : undefined;
+  if (ownedSupport) await rm(ownedSupport, { recursive: true, force: true });
   return {
     taskId, title: task.title, family: task.family, instruction: task.instruction, level: task.level, fixture: task.fixture,
     capabilities: task.capabilities, requiredTools: task.requiredTools, fault: task.fault,
     strategy: requestedStrategy, routing, seed, latencyMs, datasetVersion, evaluationDate, toolset: task.toolset ?? "operations",
     catalogSize, loadedCatalogSize: catalog.length, catalogSeed, catalogOrderSha256, schemaMode, progressGuard,
-    outcome, failure, timeoutStage, submitted, rawCandidate, answerFormat, ...evaluate(taskId, seed, submitted),
+    outcome, failure, timeoutStage, submitted, rawCandidate, answerFormat, ...answer,
+    ...(state ? { answerExact: answer.exact, state, exact: answer.exact && state.exact } : {}),
     budget, toolAttempts, durationMs: performance.now() - origin, events,
   };
 }

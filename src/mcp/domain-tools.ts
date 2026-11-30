@@ -7,11 +7,13 @@ import type { FixtureProfile } from "./fixtures.ts";
 export const toolsets = {
   operations: ["delivery", "observability"],
   business: ["commerce", "analytics"],
+  support: ["support"],
 } as const;
 export type Toolset = keyof typeof toolsets;
-export const domains = [...toolsets.operations, ...toolsets.business] as const;
+export const domains = [...toolsets.operations, ...toolsets.business, ...toolsets.support] as const;
 export type Domain = typeof domains[number];
-export type Fault = "list_incidents_once";
+export const faults = ["list_incidents_once", "support_create_lost_response"] as const;
+export type Fault = typeof faults[number];
 
 const text = z.string();
 const date = z.iso.date();

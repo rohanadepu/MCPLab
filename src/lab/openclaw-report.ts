@@ -3,14 +3,17 @@ import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { parseAnswer } from "./final-answer.ts";
+import { comparisonArms } from "./openclaw-wire.ts";
 import { evaluate, tasks } from "./tasks.ts";
 import type { TaskId } from "./tasks.ts";
 
-const arms = ["adaptive", "openclaw-search", "openclaw-code"] as const;
 const taskId = z.custom<TaskId>(id => typeof id === "string" && Object.hasOwn(tasks, id));
 const trace = z.object({
   trial: z.object({ id: z.string(), group: z.number(), task: taskId, seed: z.number(),
-    catalogSize: z.number(), arm: z.enum(arms), schemaMode: z.string() }),
+    catalogSize: z.number(), arm: z.enum(comparisonArms), schemaMode: z.string() }),
+  answerExact: z.boolean().optional(),
+  state: z.object({ exact: z.boolean(), recordsExact: z.boolean(), changesExact: z.boolean(),
+    committed: z.array(z.unknown()), expected: z.array(z.unknown()) }).optional(),
   exact: z.boolean(), grounded: z.boolean(), outcome: z.string(), tokens: z.number().nullable(),
   observedTokens: z.number().nullable(), elapsedMs: z.number(), modelRequestMs: z.number(), requests: z.number(),
   toolCalls: z.number().optional(), route: z.object({ strategy: z.string() }).optional(),
@@ -22,7 +25,7 @@ type Row = z.infer<typeof trace>;
 
 function fencedExact(row: Row) {
   if (row.exact) return true;
-  if (row.external && !row.external.modelCompleted) return false;
+  if (row.state?.exact === false || (row.external && !row.external.modelCompleted)) return false;
   const raw = row.external?.envelope?.final ?? row.episode?.rawCandidate;
   if (typeof raw !== "string") return false;
   const blocks = [...raw.matchAll(/\x60\x60\x60json\s*\n([\s\S]*?)\n\x60\x60\x60/gi)];
@@ -49,6 +52,7 @@ const rows = await Promise.all(plan.trials.map(async trial => {
   if (!isDeepStrictEqual(raw.trial, trial)) throw new Error("Trace identity mismatch " + trial.id);
   return trace.parse(raw);
 }));
+const arms = [...new Set(rows.map(row => row.trial.arm))];
 const grouped = Map.groupBy(rows, row => row.trial.group);
 const cases = [...grouped.values()].map(group => {
   if (group.length !== arms.length || arms.some(arm => group.filter(row => row.trial.arm === arm).length !== 1)) {
@@ -61,7 +65,7 @@ const cases = [...grouped.values()].map(group => {
   }
   return group.map(row => ({ ...row, fencedExact: fencedExact(row) }));
 });
-const comparisons = Object.fromEntries(arms.slice(1).map(arm => {
+const comparisons = Object.fromEntries(arms.filter(arm => arm !== "adaptive").map(arm => {
   const pairs: [Row, Row][] = cases.map(group => [group.find(row => row.trial.arm === "adaptive")!,
     group.find(row => row.trial.arm === arm)!]);
   const exact = pairs.filter(([lab, claw]) => lab.exact && claw.exact);
@@ -81,6 +85,8 @@ console.log(JSON.stringify({
   scores: Object.fromEntries(arms.map(arm => {
     const selected = rows.filter(row => row.trial.arm === arm);
     return [arm, { attempts: selected.length, exact: selected.filter(row => row.exact).length,
+      exactAnswer: selected.filter(row => row.answerExact ?? row.exact).length,
+      exactState: selected.some(row => row.state) ? selected.filter(row => row.state?.exact).length : undefined,
       exactWithRequiredTools: selected.filter(row => row.exact && row.grounded).length,
       exactAllowingSingleEmbeddedJsonBlock: selected.filter(fencedExact).length }];
   })),
