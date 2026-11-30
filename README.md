@@ -47,7 +47,7 @@ The output includes the frozen plan, incremental progress, a summary, and one fu
 
 The five task levels cover lookup, dependent calls, pagination, joins with retry, and conditional time correlation. Catalogs of 10 through 2,000 tools preserve the ten business operations and add nested, typed read-only distractors across five profiles.
 
-See [the experiment design](docs/experiment-design.md).
+See [the experiment design](docs/experiment-design.md) and [the initial M5 observations](docs/m5-qualification.md).
 
 ## Replay the recordings
 
