@@ -1,0 +1,130 @@
+{
+  "checkpoint": "qwen3.5:4b-q4_K_M",
+  "context": 16384,
+  "maxOutput": 768,
+  "arms": [
+    "adaptive-v3"
+  ],
+  "cases": [
+    {
+      "task": "router-rollout-notice",
+      "catalogSize": 10,
+      "seed": 271,
+      "schemaMode": "input-only"
+    },
+    {
+      "task": "router-tracker-title",
+      "catalogSize": 10,
+      "seed": 271,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "router-release-inventory",
+      "catalogSize": 10,
+      "seed": 271,
+      "schemaMode": "input-only"
+    },
+    {
+      "task": "router-incident-retry-summary",
+      "catalogSize": 25,
+      "seed": 271,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "router-critical-by-repository",
+      "catalogSize": 25,
+      "seed": 271,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "router-rollout-and-issue",
+      "catalogSize": 25,
+      "seed": 271,
+      "schemaMode": "input-only"
+    },
+    {
+      "task": "router-sampled-reset-count",
+      "catalogSize": 25,
+      "seed": 271,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "router-sellable-units",
+      "catalogSize": 10,
+      "seed": 271,
+      "schemaMode": "input-only"
+    },
+    {
+      "task": "router-pending-refunds",
+      "catalogSize": 10,
+      "seed": 271,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "router-second-shipment",
+      "catalogSize": 25,
+      "seed": 271,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "router-order-price-range",
+      "catalogSize": 10,
+      "seed": 271,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "router-signup-formula",
+      "catalogSize": 25,
+      "seed": 271,
+      "schemaMode": "input-only"
+    },
+    {
+      "task": "router-variant-state",
+      "catalogSize": 25,
+      "seed": 271,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "router-peak-visits",
+      "catalogSize": 10,
+      "seed": 271,
+      "schemaMode": "input-only"
+    },
+    {
+      "task": "router-cohort-dismissals",
+      "catalogSize": 25,
+      "seed": 271,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "router-rollout-notice",
+      "catalogSize": 100,
+      "seed": 306,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "router-tracker-title",
+      "catalogSize": 25,
+      "seed": 306,
+      "schemaMode": "input-only"
+    },
+    {
+      "task": "router-sellable-units",
+      "catalogSize": 100,
+      "seed": 306,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "router-rollout-and-issue",
+      "catalogSize": 10,
+      "seed": 306,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "router-variant-state",
+      "catalogSize": 10,
+      "seed": 306,
+      "schemaMode": "input-only"
+    }
+  ]
+}

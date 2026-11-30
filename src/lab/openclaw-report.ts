@@ -19,6 +19,14 @@ const toolEvent = z.object({
   input: z.unknown().optional(), output: z.unknown().optional(), brokered: z.boolean().optional(),
 });
 const mutation = z.object({ operation: z.string(), ticketId: z.string() });
+const requestUsage = z.object({
+  catalogNames: z.array(z.string()),
+  usage: z.object({
+    prompt_eval_count: z.number().optional(),
+    prompt_eval_cached_count: z.number().optional(),
+    eval_count: z.number().optional(),
+  }).optional(),
+});
 const trace = z.object({
   trial: z.object({ id: z.string(), group: z.number(), task: taskId, seed: z.number(),
     catalogSize: z.number(), arm: z.enum(comparisonArms), schemaMode: z.string() }),
@@ -32,12 +40,31 @@ const trace = z.object({
     committed: z.array(mutation), expected: z.array(mutation) }).optional(),
   exact: z.boolean(), grounded: z.boolean(), outcome: z.string(), tokens: z.number().nullable(),
   observedTokens: z.number().nullable(), elapsedMs: z.number(), modelRequestMs: z.number(), requests: z.number(),
-  toolCalls: z.number().optional(), route: z.object({ strategy: z.string() }).optional(),
+  toolCalls: z.number().optional(),
+  route: z.object({ strategy: z.string(), initiallyRevealed: z.array(z.string()).optional() }).optional(),
+  requestsDetail: z.array(requestUsage).optional(),
   external: z.object({ modelCompleted: z.boolean(), calls: z.array(mcpLog).optional(), stderr: z.string().optional(),
     envelope: z.object({ final: z.string().nullable().optional() }).optional() }).optional(),
   episode: z.object({ rawCandidate: z.unknown().optional(), events: z.array(toolEvent).optional() }).optional(),
 });
 type Row = z.infer<typeof trace>;
+
+function sumUsage(row: Row, key: keyof NonNullable<z.infer<typeof requestUsage>["usage"]>) {
+  const values = row.requestsDetail?.map(request => request.usage?.[key]);
+  return values?.length && values.every(value => value !== undefined)
+    ? values.reduce((sum, value) => sum + value, 0) : null;
+}
+
+function costBreakdown(row: Row) {
+  const inputTokens = sumUsage(row, "prompt_eval_count");
+  const cachedInputTokens = sumUsage(row, "prompt_eval_cached_count");
+  const outputTokens = sumUsage(row, "eval_count");
+  return {
+    inputTokens, outputTokens, cachedInputTokens,
+    uncachedInputPlusOutput: row.tokens != null && cachedInputTokens != null ? row.tokens - cachedInputTokens : null,
+    firstRequestToolCount: row.requestsDetail?.[0]?.catalogNames.length ?? null,
+  };
+}
 
 function normalizedAnswerExact(row: Row) {
   if (row.answerExact ?? row.exact) return true;
@@ -139,11 +166,19 @@ function extraWrites(row: Row) {
   }).length;
 }
 
-function pairedDelta(pairs: [Row, Row][], key: "tokens" | "elapsedMs" | "modelRequestMs") {
-  const diffs = pairs.flatMap(([lab, claw]) => lab[key] == null || claw[key] == null ? [] : [lab[key] - claw[key]])
-    .sort((a, b) => a - b);
+function pairedMetric(pairs: [Row, Row][], valueOf: (row: Row) => number | null, relative = false) {
+  const diffs = pairs.flatMap(([first, second]) => {
+    const left = valueOf(first);
+    const right = valueOf(second);
+    if (left == null || right == null || (relative && right === 0)) return [];
+    return [relative ? 100 * (left - right) / right : left - right];
+  }).sort((a, b) => a - b);
   const n = diffs.length;
   return { n, median: n ? (diffs[Math.floor((n - 1) / 2)] + diffs[Math.floor(n / 2)]) / 2 : null };
+}
+
+function pairedDelta(pairs: [Row, Row][], key: "tokens" | "elapsedMs" | "modelRequestMs") {
+  return pairedMetric(pairs, row => row[key]);
 }
 
 const [directory] = process.argv.slice(2);
@@ -151,7 +186,7 @@ if (!directory) throw new Error("Usage: node src/lab/openclaw-report.ts <complet
 const read = async (name: string) => JSON.parse(await readFile(join(directory, name), "utf8"));
 const plan = z.object({ openClawVersion: z.string(), config: z.unknown(),
   trials: z.array(z.looseObject({ id: z.string() })), host: z.unknown(), revision: z.string(),
-  routingPolicySha256: z.string().optional(), model: z.unknown() })
+  routingPolicySha256: z.string().optional(), shortlistPolicySha256: z.string().optional(), model: z.unknown() })
   .parse(await read("plan.json"));
 const done = z.object({ status: z.literal("complete"), recorded: z.number() }).parse(await read("summary.json"));
 if (done.recorded !== plan.trials.length) throw new Error("Run counts differ");
@@ -221,6 +256,28 @@ const comparisons = Object.fromEntries(comparators.map(arm => {
     adaptiveMinusOtherTokensAllowingSingleEmbeddedJsonBlock: pairedDelta(withFence, "tokens"),
   }];
 }));
+const shortlistArm = arms.includes("adaptive-v3") ? "adaptive-v3" : arms.includes("adaptive-v2") ? "adaptive-v2" : undefined;
+const shortlistComparisons = shortlistArm ? Object.fromEntries(
+  arms.filter(arm => arm !== shortlistArm).map(arm => {
+    const pairs = cases.map(group => [group.find(row => row.trial.arm === shortlistArm)!,
+      group.find(row => row.trial.arm === arm)!] as const);
+    const complete: [Row, Row][] = pairs.flatMap(([newer, baseline]) =>
+      newer.completeWorkflow && baseline.completeWorkflow ? [[newer, baseline]] : []);
+    return [arm, {
+      bothComplete: complete.length,
+      shortlistOnlyComplete: pairs.filter(([newer, baseline]) => newer.completeWorkflow && !baseline.completeWorkflow).length,
+      comparatorOnlyComplete: pairs.filter(([newer, baseline]) => !newer.completeWorkflow && baseline.completeWorkflow).length,
+      bothExactState: pairs.filter(([newer, baseline]) => newer.state?.exact && baseline.state?.exact).length,
+      shortlistMinusComparatorTokens: pairedDelta(complete, "tokens"),
+      shortlistMinusComparatorPercentTokens: pairedMetric(complete, row => row.tokens, true),
+      shortlistMinusComparatorUncachedInputPlusOutput: pairedMetric(complete, row => costBreakdown(row).uncachedInputPlusOutput),
+      shortlistMinusComparatorPercentUncachedInputPlusOutput: pairedMetric(complete, row => costBreakdown(row).uncachedInputPlusOutput, true),
+      shortlistMinusComparatorElapsedMs: pairedDelta(complete, "elapsedMs"),
+      shortlistMinusComparatorRequests: pairedMetric(complete, row => row.requests),
+    }];
+  }),
+) : undefined;
+
 function score(selected: Row[]) {
   return {
     attempts: selected.length, exact: selected.filter(row => row.exact).length,
@@ -244,8 +301,11 @@ const scores = (selected: Row[]) => Object.fromEntries(arms.map(arm =>
   [arm, score(selected.filter(row => row.trial.arm === arm))]));
 console.log(JSON.stringify({
   host: plan.host, revision: plan.revision, routingPolicySha256: plan.routingPolicySha256,
+  shortlistPolicySha256: plan.shortlistPolicySha256, shortlistArm,
   model: plan.model, openClawVersion: plan.openClawVersion, config: plan.config,
-  cases: cases.map(group => group.map(({ external, episode, ...row }) => row)), comparisons,
+  cases: cases.map(group => group.map(({ external, episode, requestsDetail, ...row }) => ({
+    ...row, ...(shortlistComparisons ? costBreakdown({ ...row, requestsDetail }) : {}),
+  }))), comparisons, shortlistComparisons,
   scores: scores(rows),
   byTask: Object.fromEntries([...Map.groupBy(rows, row => row.trial.task)].map(([task, entries]) => [task, scores(entries)])),
 }, null, 2));

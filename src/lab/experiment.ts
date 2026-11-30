@@ -31,7 +31,7 @@ export type SchemaMode = typeof schemaModes[number];
 type EpisodeOptions = {
   seed: number; latencyMs: number; catalogSize?: CatalogSize;
   catalogSeed?: number; schemaMode?: SchemaMode; progressGuard?: boolean; signal?: AbortSignal; supportFile?: string;
-  adaptivePolicy?: "shortlist";
+  adaptivePolicy?: "shortlist" | "refined-shortlist";
 };
 const budget = { turns: 8, tools: 24, wallMs: 90_000, sandboxMs: 10_000, concurrency: 4 } as const;
 export type Event = {
@@ -262,11 +262,12 @@ export async function runEpisode(
       routing = await observe("routing", "select_strategy", { context, maxOutput }, async () => {
         const schemas = catalog.map(tool => definition(tool.name, describeTool(tool, schemaMode), tool.inputSchema));
         const catalogSchemaBytes = Buffer.byteLength(JSON.stringify(schemas));
-        if (adaptivePolicy === "shortlist") {
+        if (adaptivePolicy) {
           const schemaBytes = new Map(schemas.map(tool => [
             tool.function.name, Buffer.byteLength(JSON.stringify(tool)),
           ]));
-          return chooseShortlistStrategy(task.instruction, catalog, schemaBytes, catalogSchemaBytes, context, maxOutput);
+          return chooseShortlistStrategy(task.instruction, catalog, schemaBytes, catalogSchemaBytes, context, maxOutput,
+            adaptivePolicy === "refined-shortlist");
         }
         return chooseStrategy(task.instruction, catalogSchemaBytes, context, maxOutput);
       });

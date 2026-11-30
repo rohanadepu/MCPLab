@@ -100,3 +100,24 @@ test("the shortlist exposes selective native tools and retains search on the fir
   assert.ok(!exposures[0].includes("get_deployment"));
   assert.equal(episode.events.filter(event => event.kind === "discovery").length, 0);
 });
+
+test("the refined shortlist favors the exact lookup over its broad listing", async () => {
+  const calls = [
+    { name: "get_issue", arguments: { id: "issue-3-2" } },
+    { name: "submit_answer", arguments: evaluate("router-tracker-title", 306, {}).expected },
+  ];
+  const model: ModelAdapter = {
+    config: { model: "test", context: 16_384, maxOutput: 768, samplingSeed: 306, keepAlive: 0 },
+    async chat(_messages, tools) {
+      const call = calls.shift()!;
+      assert.ok(tools.some(tool => tool.function.name === call.name));
+      assert.ok(!tools.some(tool => tool.function.name === "list_issues"));
+      return { message: { content: "", tool_calls: [{ function: call }] } };
+    },
+  };
+  const episode = await runEpisode(model, "router-tracker-title", "adaptive", {
+    seed: 306, latencyMs: 0, catalogSize: 25, schemaMode: "input-only", adaptivePolicy: "refined-shortlist",
+  });
+  assert.equal(episode.exact, true, episode.failure);
+  assert.deepEqual(episode.routing?.initiallyRevealed, ["get_issue"]);
+});

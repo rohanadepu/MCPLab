@@ -24,6 +24,7 @@ const runProgram = promisify(execFile);
 const planSchema = z.strictObject({
   checkpoint: z.string().min(1), context: z.number().int().min(4096).max(65536),
   maxOutput: z.number().int().min(128).max(2048),
+  resetModelCache: z.boolean().optional(),
   arms: z.array(z.enum(comparisonArms)).min(1)
     .refine(values => new Set(values).size === values.length).optional(),
   cases: z.array(z.strictObject({
@@ -38,6 +39,7 @@ type OpenClawArm = Extract<Arm, `openclaw-${string}`>;
 const labStrategies = {
   adaptive: "adaptive",
   "adaptive-v2": "adaptive",
+  "adaptive-v3": "adaptive",
   "lab-direct": "traditional",
   "lab-search": "search",
   "lab-code": "code",
@@ -144,18 +146,26 @@ const trials = config.cases.flatMap((scenario, index) => {
     id: "trial-" + String(index * order.length + position + 1).padStart(2, "0") }));
 });
 const routingPolicySha256 = createHash("sha256").update(await readFile(new URL("./routing.ts", import.meta.url))).digest("hex");
-const shortlistPolicySha256 = config.arms?.includes("adaptive-v2")
+const shortlistPolicySha256 = config.arms?.some(arm => arm === "adaptive-v2" || arm === "adaptive-v3")
   ? createHash("sha256").update(await readFile(new URL("./routing-shortlist.ts", import.meta.url))).digest("hex") : undefined;
 await save(join(output, "plan.json"), { host, revision, routingPolicySha256, shortlistPolicySha256, model, openClawVersion, config, trials,
   wallMs: 90_000, maxModelRequests: 8 });
 const rows = [];
-try {
+async function warmCheckpoint() {
   await native.setResidency("15m", AbortSignal.timeout(90_000));
   if ((await native.loaded(AbortSignal.timeout(10_000)))?.context_length !== config.context) {
     throw new Error("The checkpoint did not load the requested context");
   }
+}
 
+try {
+  if (!config.resetModelCache) await warmCheckpoint();
   for (const trial of trials) {
+    if (config.resetModelCache) {
+      await native.setResidency(0, AbortSignal.timeout(30_000));
+      if (await native.loaded(AbortSignal.timeout(10_000))) throw new Error("The previous model state is still loaded");
+      await warmCheckpoint();
+    }
     const supportFile = tasks[trial.task].toolset === "support" ? join(scratch, trial.id + "-tickets.json") : undefined;
     const interruption = supportFile ? await prepareSupportTrial(supportFile, trial.task, trial.seed) : undefined;
     const started = performance.now();
@@ -165,12 +175,13 @@ try {
     try {
       let episode: Awaited<ReturnType<typeof runEpisode>> | undefined;
       let external: Awaited<ReturnType<typeof openClaw>> | undefined;
-      if (trial.arm === "adaptive" || trial.arm === "adaptive-v2" || trial.arm === "lab-direct" || trial.arm === "lab-search" || trial.arm === "lab-code") {
+      if (trial.arm === "adaptive" || trial.arm === "adaptive-v2" || trial.arm === "adaptive-v3"
+        || trial.arm === "lab-direct" || trial.arm === "lab-search" || trial.arm === "lab-code") {
         const adapter = new Ollama({ ...native.config, samplingSeed: trial.seed }, wire.url);
         episode = await runEpisode(adapter, trial.task, labStrategies[trial.arm], {
           seed: trial.seed, catalogSeed: trial.seed + 737, catalogSize: trial.catalogSize, latencyMs: 0,
           schemaMode: trial.schemaMode, signal, supportFile,
-          adaptivePolicy: trial.arm === "adaptive-v2" ? "shortlist" : undefined,
+          adaptivePolicy: trial.arm === "adaptive-v3" ? "refined-shortlist" : trial.arm === "adaptive-v2" ? "shortlist" : undefined,
         });
       } else {
         external = await openClaw(runner, scratch, trial.id, trial.arm, trial, config, wire.url, signal, supportFile);

@@ -20,27 +20,31 @@ function keywords(text: string) {
 
 export function chooseShortlistStrategy(
   instruction: string, catalog: readonly Tool[], schemaBytes: ReadonlyMap<string, number>,
-  catalogSchemaBytes: number, context: number, maxOutput: number,
+  catalogSchemaBytes: number, context: number, maxOutput: number, refined = false,
 ) {
   const baseline = chooseStrategy(instruction, catalogSchemaBytes, context, maxOutput);
   if (baseline.strategy === "code" || catalog.length > maxCatalogSize) return baseline;
 
   const request = keywords(instruction);
+  const exactLookup = /\b(?:look up|lookup|fetch|by (?:exact )?id)\b/i.test(instruction);
   const ranked = catalog.flatMap(tool => {
     const action = tool.name.split("_")[0];
     const mutation = mutationIntent[action];
     if (tool.annotations?.readOnlyHint !== true && !mutation?.test(instruction)) return [];
-    const nameOverlap = [...keywords(tool.name)].filter(word => request.has(word)).length;
+    const name = [...keywords(tool.name)];
+    const nameOverlap = name.filter(word => request.has(word)).length;
     if (!nameOverlap) return [];
     const descriptionOverlap = [...keywords(tool.description ?? "")].filter(word => request.has(word)).length;
     const actionMatch = /^[a-z]+$/i.test(action) && new RegExp(`\\b${action}\\b`, "i").test(instruction);
     const score = 5 * nameOverlap + Math.min(descriptionOverlap, 4)
-      + (tool.annotations?.readOnlyHint !== true || actionMatch ? 3 : 0);
+      + (tool.annotations?.readOnlyHint !== true || actionMatch ? 3 : 0)
+      + (refined && exactLookup && action === "get" ? 4 : 0)
+      - (refined ? 3 * (name.length - nameOverlap) : 0);
     return [{ tool, score }];
   }).sort((left, right) => right.score - left.score || left.tool.name.localeCompare(right.tool.name));
 
   const top = ranked[0]?.score ?? 0;
-  const candidates = ranked.filter(item => item.score >= Math.max(7, top - 4));
+  const candidates = ranked.filter(item => item.score >= Math.max(7, top - (refined ? 2 : 4)));
   const schemaTokenBudget = Math.floor((context - maxOutput) / 4);
   const room = Math.max(0, Math.min(maxShortlistBytes, schemaTokenBudget * 4));
   const names = candidates.map(({ tool }) => tool.name);

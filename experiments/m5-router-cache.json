@@ -1,0 +1,31 @@
+{
+  "checkpoint": "qwen3.5:4b-q4_K_M",
+  "context": 16384,
+  "maxOutput": 768,
+  "arms": [
+    "adaptive",
+    "adaptive-v3",
+    "lab-search"
+  ],
+  "cases": [
+    {
+      "task": "holdout-release-identification",
+      "catalogSize": 10,
+      "seed": 19,
+      "schemaMode": "input-only"
+    },
+    {
+      "task": "holdout-release-identification",
+      "catalogSize": 10,
+      "seed": 62,
+      "schemaMode": "input-only"
+    },
+    {
+      "task": "holdout-release-identification",
+      "catalogSize": 10,
+      "seed": 105,
+      "schemaMode": "input-only"
+    }
+  ],
+  "resetModelCache": true
+}
