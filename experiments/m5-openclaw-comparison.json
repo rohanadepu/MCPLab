@@ -1,0 +1,11 @@
+{
+  "checkpoint": "qwen3.5:4b-q4_K_M",
+  "context": 16384,
+  "maxOutput": 768,
+  "cases": [
+    { "task": "issue-status-by-id", "catalogSize": 10, "seed": 42, "schemaMode": "input-only" },
+    { "task": "release-commit-diff", "catalogSize": 25, "seed": 103, "schemaMode": "input-output" },
+    { "task": "event-rollup-verbose", "catalogSize": 25, "seed": 103, "schemaMode": "input-output" },
+    { "task": "commerce-stock-fanout", "catalogSize": 100, "seed": 7, "schemaMode": "input-output" }
+  ]
+}
