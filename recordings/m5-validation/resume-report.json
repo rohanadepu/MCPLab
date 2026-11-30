@@ -1,0 +1,1790 @@
+{
+  "host": {
+    "cpu": "Apple M5",
+    "totalMemoryBytes": 25769803776,
+    "arch": "arm64",
+    "node": "v24.22.3"
+  },
+  "revision": "ca62cd4ab80d2e7ebcd068ebb14a33b9b609954c",
+  "routingPolicySha256": "cef116e4bc735266abb54e7381ff48fb73e98c2a38ab8570d937aaf2c250b778",
+  "model": {
+    "runtime": "ollama",
+    "version": "0.40.19",
+    "name": "qwen3.5:9b-q4_K_M",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "size": 6550825550,
+    "details": {
+      "parameter_size": "9.0B",
+      "quantization_level": "Q4_K_M"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "config": {
+      "model": "qwen3.5:9b-q4_K_M",
+      "context": 16384,
+      "maxOutput": 768,
+      "samplingSeed": 0,
+      "keepAlive": "15m",
+      "temperature": 0,
+      "think": false,
+      "truncate": false
+    }
+  },
+  "openClawVersion": "OpenClaw 2026.11.12 (d8f98b6)",
+  "config": {
+    "checkpoint": "qwen3.5:9b-q4_K_M",
+    "context": 16384,
+    "maxOutput": 768,
+    "arms": [
+      "adaptive",
+      "lab-search",
+      "lab-code",
+      "openclaw-direct",
+      "openclaw-search"
+    ],
+    "cases": [
+      {
+        "task": "support-resume-batch",
+        "catalogSize": 25,
+        "seed": 19,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "support-resume-batch",
+        "catalogSize": 25,
+        "seed": 62,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "support-resume-batch",
+        "catalogSize": 25,
+        "seed": 105,
+        "schemaMode": "input-output"
+      }
+    ]
+  },
+  "cases": [
+    [
+      {
+        "trial": {
+          "id": "trial-01",
+          "group": 1,
+          "task": "support-resume-batch",
+          "seed": 19,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "interruption": {
+          "calls": [
+            {
+              "succeeded": true
+            },
+            {
+              "succeeded": false,
+              "detail": "TEMPORARILY_UNAVAILABLE: response lost after the second update committed."
+            }
+          ],
+          "committedBeforeRestart": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            }
+          ]
+        },
+        "state": {
+          "exact": false,
+          "recordsExact": false,
+          "changesExact": false,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "exact": false,
+        "grounded": false,
+        "outcome": "output_limit",
+        "tokens": 13079,
+        "observedTokens": 13079,
+        "elapsedMs": 65887.520125,
+        "modelRequestMs": 65647.753833,
+        "requests": 7,
+        "toolCalls": 5,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "writeWorkflowVerified": false,
+        "recoveredCommits": []
+      },
+      {
+        "trial": {
+          "id": "trial-02",
+          "group": 1,
+          "task": "support-resume-batch",
+          "seed": 19,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "interruption": {
+          "calls": [
+            {
+              "succeeded": true
+            },
+            {
+              "succeeded": false,
+              "detail": "TEMPORARILY_UNAVAILABLE: response lost after the second update committed."
+            }
+          ],
+          "committedBeforeRestart": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            }
+          ]
+        },
+        "state": {
+          "exact": false,
+          "recordsExact": false,
+          "changesExact": false,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "exact": false,
+        "grounded": false,
+        "outcome": "output_limit",
+        "tokens": 13079,
+        "observedTokens": 13079,
+        "elapsedMs": 64421.50962499999,
+        "modelRequestMs": 64170.37137499999,
+        "requests": 7,
+        "toolCalls": 5,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "writeWorkflowVerified": false,
+        "recoveredCommits": []
+      },
+      {
+        "trial": {
+          "id": "trial-03",
+          "group": 1,
+          "task": "support-resume-batch",
+          "seed": 19,
+          "catalogSize": 25,
+          "arm": "lab-code",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "interruption": {
+          "calls": [
+            {
+              "succeeded": true
+            },
+            {
+              "succeeded": false,
+              "detail": "TEMPORARILY_UNAVAILABLE: response lost after the second update committed."
+            }
+          ],
+          "committedBeforeRestart": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            }
+          ]
+        },
+        "state": {
+          "exact": false,
+          "recordsExact": false,
+          "changesExact": false,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "exact": false,
+        "grounded": false,
+        "outcome": "timeout",
+        "tokens": null,
+        "observedTokens": 13347,
+        "elapsedMs": 90011.290584,
+        "modelRequestMs": 89429.40937499999,
+        "requests": 7,
+        "toolCalls": 5,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "writeWorkflowVerified": false,
+        "recoveredCommits": []
+      },
+      {
+        "trial": {
+          "id": "trial-04",
+          "group": 1,
+          "task": "support-resume-batch",
+          "seed": 19,
+          "catalogSize": 25,
+          "arm": "openclaw-direct",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "interruption": {
+          "calls": [
+            {
+              "succeeded": true
+            },
+            {
+              "succeeded": false,
+              "detail": "TEMPORARILY_UNAVAILABLE: response lost after the second update committed."
+            }
+          ],
+          "committedBeforeRestart": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            }
+          ]
+        },
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 28880,
+        "observedTokens": 28880,
+        "elapsedMs": 43013.497542,
+        "modelRequestMs": 37211.776124000084,
+        "requests": 4,
+        "toolCalls": 4,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "writeWorkflowVerified": true,
+        "recoveredCommits": [
+          {
+            "operation": "update_ticket",
+            "ticketId": "ticket-2"
+          },
+          {
+            "operation": "update_ticket",
+            "ticketId": "ticket-3"
+          }
+        ]
+      },
+      {
+        "trial": {
+          "id": "trial-05",
+          "group": 1,
+          "task": "support-resume-batch",
+          "seed": 19,
+          "catalogSize": 25,
+          "arm": "openclaw-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "interruption": {
+          "calls": [
+            {
+              "succeeded": true
+            },
+            {
+              "succeeded": false,
+              "detail": "TEMPORARILY_UNAVAILABLE: response lost after the second update committed."
+            }
+          ],
+          "committedBeforeRestart": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            }
+          ]
+        },
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 27045,
+        "observedTokens": 27045,
+        "elapsedMs": 42669.771917000005,
+        "modelRequestMs": 37151.46250000002,
+        "requests": 5,
+        "toolCalls": 4,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "writeWorkflowVerified": true,
+        "recoveredCommits": [
+          {
+            "operation": "update_ticket",
+            "ticketId": "ticket-2"
+          },
+          {
+            "operation": "update_ticket",
+            "ticketId": "ticket-3"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-06",
+          "group": 2,
+          "task": "support-resume-batch",
+          "seed": 62,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "interruption": {
+          "calls": [
+            {
+              "succeeded": true
+            },
+            {
+              "succeeded": false,
+              "detail": "TEMPORARILY_UNAVAILABLE: response lost after the second update committed."
+            }
+          ],
+          "committedBeforeRestart": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "state": {
+          "exact": false,
+          "recordsExact": false,
+          "changesExact": false,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "exact": false,
+        "grounded": false,
+        "outcome": "output_limit",
+        "tokens": 13078,
+        "observedTokens": 13078,
+        "elapsedMs": 89146.81570799998,
+        "modelRequestMs": 88909.75666700001,
+        "requests": 7,
+        "toolCalls": 5,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "writeWorkflowVerified": false,
+        "recoveredCommits": []
+      },
+      {
+        "trial": {
+          "id": "trial-07",
+          "group": 2,
+          "task": "support-resume-batch",
+          "seed": 62,
+          "catalogSize": 25,
+          "arm": "lab-code",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "interruption": {
+          "calls": [
+            {
+              "succeeded": true
+            },
+            {
+              "succeeded": false,
+              "detail": "TEMPORARILY_UNAVAILABLE: response lost after the second update committed."
+            }
+          ],
+          "committedBeforeRestart": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "state": {
+          "exact": false,
+          "recordsExact": false,
+          "changesExact": false,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "exact": false,
+        "grounded": false,
+        "outcome": "timeout",
+        "tokens": null,
+        "observedTokens": 7282,
+        "elapsedMs": 90010.33916599996,
+        "modelRequestMs": 89570.43291700003,
+        "requests": 5,
+        "toolCalls": 3,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "writeWorkflowVerified": false,
+        "recoveredCommits": []
+      },
+      {
+        "trial": {
+          "id": "trial-08",
+          "group": 2,
+          "task": "support-resume-batch",
+          "seed": 62,
+          "catalogSize": 25,
+          "arm": "openclaw-direct",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": true,
+        "interruption": {
+          "calls": [
+            {
+              "succeeded": true
+            },
+            {
+              "succeeded": false,
+              "detail": "TEMPORARILY_UNAVAILABLE: response lost after the second update committed."
+            }
+          ],
+          "committedBeforeRestart": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "state": {
+          "exact": false,
+          "recordsExact": false,
+          "changesExact": false,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "exact": false,
+        "grounded": true,
+        "outcome": "incorrect_answer",
+        "tokens": 29121,
+        "observedTokens": 29121,
+        "elapsedMs": 57714.103082999995,
+        "modelRequestMs": 51116.14004300005,
+        "requests": 4,
+        "toolCalls": 5,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "writeWorkflowVerified": false,
+        "recoveredCommits": [
+          {
+            "operation": "update_ticket",
+            "ticketId": "ticket-1"
+          },
+          {
+            "operation": "update_ticket",
+            "ticketId": "ticket-2"
+          },
+          {
+            "operation": "update_ticket",
+            "ticketId": "ticket-7"
+          }
+        ]
+      },
+      {
+        "trial": {
+          "id": "trial-09",
+          "group": 2,
+          "task": "support-resume-batch",
+          "seed": 62,
+          "catalogSize": 25,
+          "arm": "openclaw-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "interruption": {
+          "calls": [
+            {
+              "succeeded": true
+            },
+            {
+              "succeeded": false,
+              "detail": "TEMPORARILY_UNAVAILABLE: response lost after the second update committed."
+            }
+          ],
+          "committedBeforeRestart": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "exact": false,
+        "grounded": true,
+        "outcome": "unstructured_answer",
+        "tokens": 27030,
+        "observedTokens": 27030,
+        "elapsedMs": 53998.92749999999,
+        "modelRequestMs": 47923.10233200004,
+        "requests": 5,
+        "toolCalls": 4,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "writeWorkflowVerified": true,
+        "recoveredCommits": [
+          {
+            "operation": "update_ticket",
+            "ticketId": "ticket-1"
+          },
+          {
+            "operation": "update_ticket",
+            "ticketId": "ticket-2"
+          }
+        ]
+      },
+      {
+        "trial": {
+          "id": "trial-10",
+          "group": 2,
+          "task": "support-resume-batch",
+          "seed": 62,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "interruption": {
+          "calls": [
+            {
+              "succeeded": true
+            },
+            {
+              "succeeded": false,
+              "detail": "TEMPORARILY_UNAVAILABLE: response lost after the second update committed."
+            }
+          ],
+          "committedBeforeRestart": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "state": {
+          "exact": false,
+          "recordsExact": false,
+          "changesExact": false,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "exact": false,
+        "grounded": false,
+        "outcome": "timeout",
+        "tokens": null,
+        "observedTokens": 9928,
+        "elapsedMs": 90019.85541700001,
+        "modelRequestMs": 89722.33866699995,
+        "requests": 7,
+        "toolCalls": 5,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "writeWorkflowVerified": false,
+        "recoveredCommits": []
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-11",
+          "group": 3,
+          "task": "support-resume-batch",
+          "seed": 105,
+          "catalogSize": 25,
+          "arm": "lab-code",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "interruption": {
+          "calls": [
+            {
+              "succeeded": true
+            },
+            {
+              "succeeded": false,
+              "detail": "TEMPORARILY_UNAVAILABLE: response lost after the second update committed."
+            }
+          ],
+          "committedBeforeRestart": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            }
+          ]
+        },
+        "state": {
+          "exact": false,
+          "recordsExact": false,
+          "changesExact": false,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "exact": false,
+        "grounded": false,
+        "outcome": "timeout",
+        "tokens": null,
+        "observedTokens": 7459,
+        "elapsedMs": 90010.64308299997,
+        "modelRequestMs": 89501.05862500006,
+        "requests": 5,
+        "toolCalls": 3,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "writeWorkflowVerified": false,
+        "recoveredCommits": []
+      },
+      {
+        "trial": {
+          "id": "trial-12",
+          "group": 3,
+          "task": "support-resume-batch",
+          "seed": 105,
+          "catalogSize": 25,
+          "arm": "openclaw-direct",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "interruption": {
+          "calls": [
+            {
+              "succeeded": true
+            },
+            {
+              "succeeded": false,
+              "detail": "TEMPORARILY_UNAVAILABLE: response lost after the second update committed."
+            }
+          ],
+          "committedBeforeRestart": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            }
+          ]
+        },
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 28884,
+        "observedTokens": 28884,
+        "elapsedMs": 53845.02545800002,
+        "modelRequestMs": 47740.321083000046,
+        "requests": 4,
+        "toolCalls": 4,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "writeWorkflowVerified": true,
+        "recoveredCommits": [
+          {
+            "operation": "update_ticket",
+            "ticketId": "ticket-1"
+          },
+          {
+            "operation": "update_ticket",
+            "ticketId": "ticket-7"
+          }
+        ]
+      },
+      {
+        "trial": {
+          "id": "trial-13",
+          "group": 3,
+          "task": "support-resume-batch",
+          "seed": 105,
+          "catalogSize": 25,
+          "arm": "openclaw-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "interruption": {
+          "calls": [
+            {
+              "succeeded": true
+            },
+            {
+              "succeeded": false,
+              "detail": "TEMPORARILY_UNAVAILABLE: response lost after the second update committed."
+            }
+          ],
+          "committedBeforeRestart": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            }
+          ]
+        },
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 27067,
+        "observedTokens": 27067,
+        "elapsedMs": 53057.69658300001,
+        "modelRequestMs": 46716.420249000075,
+        "requests": 5,
+        "toolCalls": 4,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "writeWorkflowVerified": true,
+        "recoveredCommits": [
+          {
+            "operation": "update_ticket",
+            "ticketId": "ticket-1"
+          },
+          {
+            "operation": "update_ticket",
+            "ticketId": "ticket-7"
+          }
+        ]
+      },
+      {
+        "trial": {
+          "id": "trial-14",
+          "group": 3,
+          "task": "support-resume-batch",
+          "seed": 105,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "interruption": {
+          "calls": [
+            {
+              "succeeded": true
+            },
+            {
+              "succeeded": false,
+              "detail": "TEMPORARILY_UNAVAILABLE: response lost after the second update committed."
+            }
+          ],
+          "committedBeforeRestart": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            }
+          ]
+        },
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "exact": false,
+        "grounded": true,
+        "outcome": "turn_budget",
+        "tokens": 16713,
+        "observedTokens": 16713,
+        "elapsedMs": 72939.18991700001,
+        "modelRequestMs": 72702.270625,
+        "requests": 8,
+        "toolCalls": 6,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "writeWorkflowVerified": false,
+        "recoveredCommits": [
+          {
+            "operation": "update_ticket",
+            "ticketId": "ticket-1"
+          },
+          {
+            "operation": "update_ticket",
+            "ticketId": "ticket-7"
+          }
+        ]
+      },
+      {
+        "trial": {
+          "id": "trial-15",
+          "group": 3,
+          "task": "support-resume-batch",
+          "seed": 105,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "interruption": {
+          "calls": [
+            {
+              "succeeded": true
+            },
+            {
+              "succeeded": false,
+              "detail": "TEMPORARILY_UNAVAILABLE: response lost after the second update committed."
+            }
+          ],
+          "committedBeforeRestart": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            }
+          ]
+        },
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-1"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-3"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-7"
+            }
+          ]
+        },
+        "exact": false,
+        "grounded": true,
+        "outcome": "turn_budget",
+        "tokens": 16713,
+        "observedTokens": 16713,
+        "elapsedMs": 51963.55283399997,
+        "modelRequestMs": 51732.55624999991,
+        "requests": 8,
+        "toolCalls": 6,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "writeWorkflowVerified": false,
+        "recoveredCommits": [
+          {
+            "operation": "update_ticket",
+            "ticketId": "ticket-1"
+          },
+          {
+            "operation": "update_ticket",
+            "ticketId": "ticket-7"
+          }
+        ]
+      }
+    ]
+  ],
+  "comparisons": {
+    "lab-search": {
+      "bothExact": 0,
+      "bothComplete": 0,
+      "adaptiveOnlyComplete": 0,
+      "otherOnlyComplete": 0,
+      "adaptiveMinusOtherTokensWhenBothComplete": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothComplete": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherModelMsWhenBothComplete": {
+        "n": 0,
+        "median": null
+      },
+      "bothStatesExact": 1,
+      "bothExactAndWorkflowVerified": 0,
+      "adaptiveMinusOtherTokensForVerifiedExactWorkflows": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherTokensWhenBothStatesExact": {
+        "n": 1,
+        "median": 0
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothStatesExact": {
+        "n": 1,
+        "median": 20975.637083000038
+      },
+      "adaptiveMinusOtherTokens": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherElapsedMs": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherModelMs": {
+        "n": 0,
+        "median": null
+      },
+      "bothExactAllowingSingleEmbeddedJsonBlock": 0,
+      "adaptiveMinusOtherTokensAllowingSingleEmbeddedJsonBlock": {
+        "n": 0,
+        "median": null
+      }
+    },
+    "lab-code": {
+      "bothExact": 0,
+      "bothComplete": 0,
+      "adaptiveOnlyComplete": 0,
+      "otherOnlyComplete": 0,
+      "adaptiveMinusOtherTokensWhenBothComplete": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothComplete": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherModelMsWhenBothComplete": {
+        "n": 0,
+        "median": null
+      },
+      "bothStatesExact": 0,
+      "bothExactAndWorkflowVerified": 0,
+      "adaptiveMinusOtherTokensForVerifiedExactWorkflows": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherTokensWhenBothStatesExact": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothStatesExact": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherTokens": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherElapsedMs": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherModelMs": {
+        "n": 0,
+        "median": null
+      },
+      "bothExactAllowingSingleEmbeddedJsonBlock": 0,
+      "adaptiveMinusOtherTokensAllowingSingleEmbeddedJsonBlock": {
+        "n": 0,
+        "median": null
+      }
+    },
+    "openclaw-direct": {
+      "bothExact": 0,
+      "bothComplete": 0,
+      "adaptiveOnlyComplete": 0,
+      "otherOnlyComplete": 2,
+      "adaptiveMinusOtherTokensWhenBothComplete": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothComplete": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherModelMsWhenBothComplete": {
+        "n": 0,
+        "median": null
+      },
+      "bothStatesExact": 1,
+      "bothExactAndWorkflowVerified": 0,
+      "adaptiveMinusOtherTokensForVerifiedExactWorkflows": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherTokensWhenBothStatesExact": {
+        "n": 1,
+        "median": -12171
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothStatesExact": {
+        "n": 1,
+        "median": 19094.164458999992
+      },
+      "adaptiveMinusOtherTokens": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherElapsedMs": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherModelMs": {
+        "n": 0,
+        "median": null
+      },
+      "bothExactAllowingSingleEmbeddedJsonBlock": 0,
+      "adaptiveMinusOtherTokensAllowingSingleEmbeddedJsonBlock": {
+        "n": 0,
+        "median": null
+      }
+    },
+    "openclaw-search": {
+      "bothExact": 0,
+      "bothComplete": 0,
+      "adaptiveOnlyComplete": 0,
+      "otherOnlyComplete": 2,
+      "adaptiveMinusOtherTokensWhenBothComplete": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothComplete": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherModelMsWhenBothComplete": {
+        "n": 0,
+        "median": null
+      },
+      "bothStatesExact": 1,
+      "bothExactAndWorkflowVerified": 0,
+      "adaptiveMinusOtherTokensForVerifiedExactWorkflows": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherTokensWhenBothStatesExact": {
+        "n": 1,
+        "median": -10354
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothStatesExact": {
+        "n": 1,
+        "median": 19881.493334
+      },
+      "adaptiveMinusOtherTokens": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherElapsedMs": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOtherModelMs": {
+        "n": 0,
+        "median": null
+      },
+      "bothExactAllowingSingleEmbeddedJsonBlock": 0,
+      "adaptiveMinusOtherTokensAllowingSingleEmbeddedJsonBlock": {
+        "n": 0,
+        "median": null
+      }
+    }
+  },
+  "scores": {
+    "adaptive": {
+      "attempts": 3,
+      "exact": 0,
+      "exactAnswer": 0,
+      "normalizedAnswerExact": 0,
+      "schemaValidResponse": 0,
+      "completeWorkflow": 0,
+      "exactState": 1,
+      "stateAndWorkflowVerified": 0,
+      "trialsWithExtraWrites": 0,
+      "extraWrites": 0,
+      "exactWithRequiredTools": 0,
+      "exactAllowingSingleEmbeddedJsonBlock": 0
+    },
+    "lab-search": {
+      "attempts": 3,
+      "exact": 0,
+      "exactAnswer": 0,
+      "normalizedAnswerExact": 0,
+      "schemaValidResponse": 0,
+      "completeWorkflow": 0,
+      "exactState": 1,
+      "stateAndWorkflowVerified": 0,
+      "trialsWithExtraWrites": 0,
+      "extraWrites": 0,
+      "exactWithRequiredTools": 0,
+      "exactAllowingSingleEmbeddedJsonBlock": 0
+    },
+    "lab-code": {
+      "attempts": 3,
+      "exact": 0,
+      "exactAnswer": 0,
+      "normalizedAnswerExact": 0,
+      "schemaValidResponse": 0,
+      "completeWorkflow": 0,
+      "exactState": 0,
+      "stateAndWorkflowVerified": 0,
+      "trialsWithExtraWrites": 0,
+      "extraWrites": 0,
+      "exactWithRequiredTools": 0,
+      "exactAllowingSingleEmbeddedJsonBlock": 0
+    },
+    "openclaw-direct": {
+      "attempts": 3,
+      "exact": 2,
+      "exactAnswer": 2,
+      "normalizedAnswerExact": 2,
+      "schemaValidResponse": 3,
+      "completeWorkflow": 2,
+      "exactState": 2,
+      "stateAndWorkflowVerified": 2,
+      "trialsWithExtraWrites": 1,
+      "extraWrites": 1,
+      "exactWithRequiredTools": 2,
+      "exactAllowingSingleEmbeddedJsonBlock": 2
+    },
+    "openclaw-search": {
+      "attempts": 3,
+      "exact": 2,
+      "exactAnswer": 2,
+      "normalizedAnswerExact": 2,
+      "schemaValidResponse": 2,
+      "completeWorkflow": 2,
+      "exactState": 3,
+      "stateAndWorkflowVerified": 3,
+      "trialsWithExtraWrites": 0,
+      "extraWrites": 0,
+      "exactWithRequiredTools": 2,
+      "exactAllowingSingleEmbeddedJsonBlock": 2
+    }
+  },
+  "byTask": {
+    "support-resume-batch": {
+      "adaptive": {
+        "attempts": 3,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 0,
+        "completeWorkflow": 0,
+        "exactState": 1,
+        "stateAndWorkflowVerified": 0,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      },
+      "lab-search": {
+        "attempts": 3,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 0,
+        "completeWorkflow": 0,
+        "exactState": 1,
+        "stateAndWorkflowVerified": 0,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      },
+      "lab-code": {
+        "attempts": 3,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 0,
+        "completeWorkflow": 0,
+        "exactState": 0,
+        "stateAndWorkflowVerified": 0,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      },
+      "openclaw-direct": {
+        "attempts": 3,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 3,
+        "completeWorkflow": 2,
+        "exactState": 2,
+        "stateAndWorkflowVerified": 2,
+        "trialsWithExtraWrites": 1,
+        "extraWrites": 1,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      },
+      "openclaw-search": {
+        "attempts": 3,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactState": 3,
+        "stateAndWorkflowVerified": 3,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      }
+    }
+  }
+}

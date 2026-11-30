@@ -178,7 +178,8 @@ const cases = [...grouped.values()].map(group => {
     recoveredCommits: row.interruption ? row.state?.committed.slice(row.interruption.committedBeforeRestart.length) : undefined,
   }));
 });
-const comparisons = Object.fromEntries(arms.filter(arm => arm !== "adaptive").map(arm => {
+const comparators = arms.includes("adaptive") ? arms.filter(arm => arm !== "adaptive") : [];
+const comparisons = Object.fromEntries(comparators.map(arm => {
   const pairs: [Row, Row][] = cases.map(group => [group.find(row => row.trial.arm === "adaptive")!,
     group.find(row => row.trial.arm === arm)!]);
   const exact = pairs.filter(([lab, claw]) => lab.exact && claw.exact);

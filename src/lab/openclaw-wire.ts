@@ -12,7 +12,7 @@ type Request = {
   bytes: number; catalogNames: string[]; requestOptions: unknown; status?: number;
   ms?: number; usage?: Usage; error?: string;
 };
-export const comparisonArms = ["adaptive", "lab-search", "lab-code", "openclaw-direct", "openclaw-search", "openclaw-code"] as const;
+export const comparisonArms = ["adaptive", "lab-direct", "lab-search", "lab-code", "openclaw-direct", "openclaw-search", "openclaw-code"] as const;
 export type WireTrial = {
   seed: number; arm: typeof comparisonArms[number];
   signal: AbortSignal; requests: Request[]; block?: string;

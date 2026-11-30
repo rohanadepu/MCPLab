@@ -87,3 +87,5 @@ Run `pnpm lab route deployment-service-by-id` to choose an execution strategy lo
 The cross-host comparison ran the same local checkpoint and MCP tasks in CodeModeLab and OpenClaw. [OpenClaw comparison](recordings/m5-openclaw-comparison/README.md)
 
 The write comparison gives both hosts the complete synthetic support MCP catalog and verifies every committed mutation. [Full MCP catalog and write results](recordings/m5-openclaw-writes/README.md)
+
+The frozen-router validation checks held-out reads and recovery after a partially committed write batch. Both hosts use the same answer and workflow scoring. [Validation protocol](docs/validation-panels.md) · [Results and replay archives](recordings/m5-validation/README.md)

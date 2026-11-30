@@ -1,0 +1,28 @@
+{
+  "checkpoint": "qwen3.5:9b-q4_K_M",
+  "context": 16384,
+  "maxOutput": 768,
+  "arms": [
+    "lab-direct"
+  ],
+  "cases": [
+    {
+      "task": "support-resume-batch",
+      "catalogSize": 25,
+      "seed": 19,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "support-resume-batch",
+      "catalogSize": 25,
+      "seed": 62,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "support-resume-batch",
+      "catalogSize": 25,
+      "seed": 105,
+      "schemaMode": "input-output"
+    }
+  ]
+}

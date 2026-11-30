@@ -24,8 +24,8 @@ const runProgram = promisify(execFile);
 const planSchema = z.strictObject({
   checkpoint: z.string().min(1), context: z.number().int().min(4096).max(65536),
   maxOutput: z.number().int().min(128).max(2048),
-  arms: z.array(z.enum(comparisonArms)).min(2).refine(values => values.includes("adaptive")
-    && new Set(values).size === values.length).optional(),
+  arms: z.array(z.enum(comparisonArms)).min(1)
+    .refine(values => new Set(values).size === values.length).optional(),
   cases: z.array(z.strictObject({
     task: z.custom<TaskId>(id => typeof id === "string" && Object.hasOwn(tasks, id)),
     catalogSize: z.custom<CatalogSize>(n => typeof n === "number" && isCatalogSize(n)),
@@ -35,6 +35,12 @@ const planSchema = z.strictObject({
 type Case = z.infer<typeof planSchema>["cases"][number];
 type Arm = WireTrial["arm"];
 type OpenClawArm = Extract<Arm, `openclaw-${string}`>;
+const labStrategies = {
+  adaptive: "adaptive",
+  "lab-direct": "traditional",
+  "lab-search": "search",
+  "lab-code": "code",
+} as const;
 const orders: Arm[][] = [
   ["adaptive", "openclaw-search", "openclaw-code"],
   ["openclaw-search", "openclaw-code", "adaptive"],
@@ -156,9 +162,9 @@ try {
     try {
       let episode: Awaited<ReturnType<typeof runEpisode>> | undefined;
       let external: Awaited<ReturnType<typeof openClaw>> | undefined;
-      if (trial.arm === "adaptive" || trial.arm === "lab-search" || trial.arm === "lab-code") {
+      if (trial.arm === "adaptive" || trial.arm === "lab-direct" || trial.arm === "lab-search" || trial.arm === "lab-code") {
         const adapter = new Ollama({ ...native.config, samplingSeed: trial.seed }, wire.url);
-        episode = await runEpisode(adapter, trial.task, trial.arm === "lab-code" ? "code" : trial.arm === "lab-search" ? "search" : "adaptive", {
+        episode = await runEpisode(adapter, trial.task, labStrategies[trial.arm], {
           seed: trial.seed, catalogSeed: trial.seed + 737, catalogSize: trial.catalogSize, latencyMs: 0,
           schemaMode: trial.schemaMode, signal, supportFile,
         });
