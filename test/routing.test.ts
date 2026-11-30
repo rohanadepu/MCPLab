@@ -1,0 +1,78 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { test } from "node:test";
+import { runEpisode } from "../src/lab/experiment.ts";
+import { createTrialPlan } from "../src/lab/pilot.ts";
+import { chooseStrategy } from "../src/lab/routing.ts";
+import { evaluate } from "../src/lab/tasks.ts";
+import type { TaskId } from "../src/lab/tasks.ts";
+import type { ModelAdapter, ToolCall } from "../src/model/ollama.ts";
+
+test("routing uses catalog cost, context, and the instruction", () => {
+  assert.equal(chooseStrategy("Find a deployment by ID.", 12_000, 16_384, 768).strategy, "traditional");
+  assert.equal(chooseStrategy("Find a deployment by ID.", 30_000, 16_384, 768).strategy, "search");
+  assert.equal(chooseStrategy("Find a deployment by ID.", 12_000, 4_096, 768).strategy, "search");
+  assert.equal(chooseStrategy("Count diagnostic events for each incident.", 30_000, 16_384, 768).strategy, "code");
+  assert.equal(chooseStrategy("Read the first event.", 12_000, 16_384, 768).strategy, "traditional");
+});
+
+test("adaptive episodes use the selected tool interface on real MCP servers", async t => {
+  const lookup = { name: "get_deployment", arguments: { id: "dep-1-3" } };
+  const status = { name: "submit_answer", arguments: { status: "failed" } };
+  const cases = [
+    {
+      mode: "traditional", task: "deployment-status", catalog: 10,
+      calls: [lookup, status],
+    },
+    {
+      mode: "search", task: "deployment-status", catalog: 25,
+      calls: [{ name: "search_tools", arguments: { query: "get deployment exact identifier" } }, lookup, status],
+    },
+    {
+      mode: "code", task: "event-rollup-compact", catalog: 10,
+      calls: [
+        { name: "search_tools", arguments: { query: "list incident events" } },
+        { name: "execute_js", arguments: { source: 'return await tools.list_incident_events({ incidentId: "inc-1-2" });' } },
+        { name: "submit_answer", arguments: evaluate("event-rollup-compact", 7, {}).expected },
+      ],
+    },
+  ] satisfies { mode: string; task: TaskId; catalog: 10 | 25; calls: ToolCall["function"][] }[];
+
+  for (const item of cases) {
+    await t.test(item.mode, async () => {
+      const calls = [...item.calls];
+      const model: ModelAdapter = {
+        config: { model: "test", context: 16_384, maxOutput: 768, samplingSeed: 7, keepAlive: 0 },
+        async chat(_messages, tools) {
+          const call = calls.shift();
+          assert.ok(call);
+          assert.ok(tools.some(tool => tool.function.name === call.name), call.name);
+          if (item.mode === "code") assert.ok(!tools.some(tool => tool.function.name === "list_incident_events"));
+          return { message: { content: "", tool_calls: [{ function: call }] } };
+        },
+      };
+      const episode = await runEpisode(model, item.task, "adaptive", { seed: 7, latencyMs: 0, catalogSize: item.catalog });
+      assert.equal(episode.routing?.strategy, item.mode);
+      assert.equal(episode.strategy, "adaptive");
+      assert.equal(episode.exact, true, episode.failure);
+      assert.equal(episode.events.filter(event => event.kind === "routing").length, 1);
+      assert.equal(episode.events.filter(event => event.kind === "model").length, item.calls.length);
+      assert.equal(episode.toolAttempts, 1);
+    });
+  }
+});
+
+test("the adaptive pilot includes four arms and balances their positions", async () => {
+  const config = JSON.parse(await readFile(new URL("../experiments/m5-adaptive-smoke.json", import.meta.url), "utf8"));
+  const plan = createTrialPlan(config);
+  assert.equal(plan.length, 24);
+  for (let index = 0; index < plan.length; index += 4) {
+    const group = plan.slice(index, index + 4);
+    assert.deepEqual(new Set(group.map(row => row.strategy)), new Set(config.strategies));
+    assert.equal(new Set(group.map(row => row.catalogSeed)).size, 1);
+  }
+  for (const strategy of config.strategies) {
+    assert.deepEqual(new Set(plan.slice(0, 16).filter(row => row.strategy === strategy).map(row => row.order)),
+      new Set([1, 2, 3, 4]));
+  }
+});

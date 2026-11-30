@@ -12,10 +12,12 @@ import { sandboxLimits } from "../sandbox/protocol.ts";
 import type { Outcome } from "../sandbox/protocol.ts";
 import { evaluate, tasks } from "./tasks.ts";
 import { formattingMessages, parseAnswer } from "./final-answer.ts";
+import { chooseStrategy, fixedStrategies } from "./routing.ts";
+import type { FixedStrategy } from "./routing.ts";
 import { RepeatedEvidence } from "./repeated-evidence.ts";
 import type { TaskId } from "./tasks.ts";
 
-export const strategies = ["traditional", "search", "code"] as const;
+export const strategies = [...fixedStrategies, "adaptive"] as const;
 export type Strategy = typeof strategies[number];
 export const schemaModes = ["input-output", "input-only"] as const;
 export type SchemaMode = typeof schemaModes[number];
@@ -70,11 +72,13 @@ function errorText(error: unknown) {
 }
 
 export async function runEpisode(
-  model: ModelAdapter, taskId: TaskId, strategy: Strategy,
+  model: ModelAdapter, taskId: TaskId, requestedStrategy: Strategy,
   { seed, latencyMs, catalogSize = 10, catalogSeed = seed, schemaMode = "input-output",
     progressGuard = false, signal: cancellation }: EpisodeOptions,
 ) {
   const task = tasks[taskId];
+  let strategy: FixedStrategy | undefined = requestedStrategy === "adaptive" ? undefined : requestedStrategy;
+  let routing: ReturnType<typeof chooseStrategy> | undefined;
   const origin = performance.now();
   const events: Event[] = [];
   const deadline = AbortSignal.timeout(budget.wallMs);
@@ -94,12 +98,6 @@ export async function runEpisode(
   let roundsWithoutNewResults = 0;
   const stableFailures = new Map<string, { outcome: Extract<Outcome, { ok: false }>; repeats: number }>();
   let catalogOrderSha256: string | undefined;
-  const instruction = [
-    "Find the answer using tool results. Submit it by calling submit_answer with the requested fields. The submit_answer call is required for scoring.",
-    strategy === "traditional" ? "" : "Use search_tools to reveal a capability before calling it.",
-    strategy === "code" ? "Call execute_js with an async function body. Await tools.METHOD(args) and use return to expose the result. Search again when a required method is missing." : "",
-  ].filter(Boolean).join(" ");
-  const messages: Message[] = [{ role: "system", content: instruction }, { role: "user", content: task.instruction }];
   const answerSchema = z.toJSONSchema(task.schema);
   const submit = definition("submit_answer", "Submit the final answer after gathering the requested data.", answerSchema);
 
@@ -245,6 +243,21 @@ export async function runEpisode(
     const order = new Map(catalog.map(tool => [tool.name, createHash("sha256").update(`${catalogSeed}:${tool.name}`).digest("hex")]));
     catalog.sort((a, b) => order.get(a.name)!.localeCompare(order.get(b.name)!) || a.name.localeCompare(b.name));
     catalogOrderSha256 = createHash("sha256").update(JSON.stringify(catalog.map(tool => tool.name))).digest("hex");
+    if (strategy === undefined) {
+      const { context, maxOutput } = model.config;
+      routing = await observe("routing", "select_strategy", { context, maxOutput }, async () => {
+        const catalogSchemaBytes = Buffer.byteLength(JSON.stringify(catalog.map(tool =>
+          definition(tool.name, describeTool(tool, schemaMode), tool.inputSchema))));
+        return chooseStrategy(task.instruction, catalogSchemaBytes, context, maxOutput);
+      });
+      strategy = routing.strategy;
+    }
+    const instruction = [
+      "Find the answer using tool results. Submit it by calling submit_answer with the requested fields. The submit_answer call is required for scoring.",
+      strategy === "traditional" ? "" : "Use search_tools to reveal a capability before calling it.",
+      strategy === "code" ? "Call execute_js with an async function body. Await tools.METHOD(args) and use return to expose the result. Search again when a required method is missing." : "",
+    ].filter(Boolean).join(" ");
+    const messages: Message[] = [{ role: "system", content: instruction }, { role: "user", content: task.instruction }];
     if (strategy === "traditional") for (const tool of catalog) revealed.add(tool.name);
     for (let turn = 0; turn < budget.turns; turn++) {
       signal.throwIfAborted();
@@ -353,7 +366,7 @@ export async function runEpisode(
   return {
     taskId, title: task.title, family: task.family, instruction: task.instruction, level: task.level, fixture: task.fixture,
     capabilities: task.capabilities, requiredTools: task.requiredTools, fault: task.fault,
-    strategy, seed, latencyMs, datasetVersion, evaluationDate, toolset: task.toolset ?? "operations",
+    strategy: requestedStrategy, routing, seed, latencyMs, datasetVersion, evaluationDate, toolset: task.toolset ?? "operations",
     catalogSize, loadedCatalogSize: catalog.length, catalogSeed, catalogOrderSha256, schemaMode, progressGuard,
     outcome, failure, timeoutStage, submitted, rawCandidate, answerFormat, ...evaluate(taskId, seed, submitted),
     budget, toolAttempts, durationMs: performance.now() - origin, events,

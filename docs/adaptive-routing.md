@@ -1,0 +1,37 @@
+# Adaptive MCP strategy routing
+
+CodeModeLab can choose a strategy before the first model request. The host observes the user's instruction, the serialized native schemas from the permitted catalog, and the requested model context and output limits. It uses a rule with no model call. The episode records the selected strategy, reason, catalog estimate, and decision time.
+
+1. Route requests that mention log, event, telemetry, or diagnostic aggregation over a set to Code Mode.
+2. Use Traditional MCP if the catalog estimate fits one quarter of the context remaining after reserving the output allowance.
+3. Use Search-based MCP for other catalogs.
+
+The catalog estimate is UTF-8 schema bytes divided by four and rounded up. Runtime-reported tokens measure actual cost. The initial rule uses task words as hints for likely payload size. Identical prompts can produce different response sizes. The route runs once per episode, using the same discovery, tool broker, and sandbox as the fixed arms. It receives no fixture, expected answer, task ID, or list of scored tools.
+
+## Existing systems
+
+- OpenClaw can enable Code Mode automatically based on the model's declared compatibility. Its regular Tool Search defers tools and can be turned off for direct exposure. [Configuration](https://docs.openclaw.ai/tools/code-mode/configuration) · [Tool Search](https://docs.openclaw.ai/tools/tool-search)
+- Claude supports direct and programmatic callers and deferred discovery. Claude can select permitted callers during its tool use. [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use) · [Caller controls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling)
+- The open-source `code-mode-mcp` benchmark lets the model choose between simultaneously exposed direct tools and a JavaScript executor, with routing guidance. It measures the overhead of exposing both. [Guided hybrid benchmark](https://github.com/tmustier/code-mode-mcp/blob/main/docs/benchmarks/2026-07-direct-tools-and-code-mode.md)
+- Cloudflare exposes direct tool access and progressive Code Mode connectors. FastMCP supplies a configurable discovery and execution transform. [Cloudflare MCP connectors](https://developers.cloudflare.com/agents/tools/codemode/mcp/) · [FastMCP Code Mode](https://gofastmcp.com/docs/servers/transforms/code-mode)
+- The decision-layer MCP study evaluates host preselection and execution constraints as well as Code Mode. Its decision layers choose tool subsets and call shape. [Decision models and Code Mode](https://arxiv.org/abs/2611.19123)
+
+These systems overlap with parts of the experiment. The CodeModeLab question is whether a local host decision based on each task and its catalog size can save tokens with comparable accuracy on the same small-model workloads.
+
+## Try it
+
+```sh
+pnpm lab route deployment-service-by-id
+LAB_CATALOG_SIZE=25 pnpm lab route deployment-service-by-id
+pnpm lab pilot experiments/m5-adaptive-smoke.json results/adaptive-smoke
+pnpm lab routing-report results/adaptive-smoke
+```
+
+The smoke plan runs the adaptive arm and all three fixed arms over a lookup, a commit-set comparison, and a verbose event rollup with 10- and 25-tool catalogs. The plan rotates the arm order and uses one new seed. Compare exact answers over all recorded matched groups. Compare measured tokens and time on jointly exact pairs and report the number of pairs. A single run per case checks the integration and provides a first descriptive result.
+
+## Additional tests
+
+- Compare model-initiated search with host-side semantic preselection and progressive search with a separate exact schema read. Measure required-tool recall before inference and downstream exact accuracy on the live inventory and release ambiguities. [Semantic preselection](https://arxiv.org/abs/2505.03275) · [FastMCP Tool Search](https://gofastmcp.com/docs/servers/transforms/tool-search)
+- Give structured callers a read-only endpoint with field projection or native aggregation. Retain the current verbose endpoint and compare both with identical ground truth. This tests whether reducing the tool output can recover the Code Mode benefit through a conventional call.
+- Compare routing to all fixed arms across unseen prompts, two checkpoints, seeds, and larger catalogs. Separate uniformly sampled workload results from targeted diagnostics. Count timeouts and measure routing cost. Add a hindsight best exact arm as an upper bound on what this mode selection could achieve.
+- Evaluate a host-approved reusable workflow for repeated aggregations. Saved snippets amortize generation over recurring work. [Cloudflare Code Mode](https://developers.cloudflare.com/agents/tools/codemode/)

@@ -11,6 +11,7 @@ import { datasetVersion } from "../mcp/fixtures.ts";
 import { Ollama } from "../model/ollama.ts";
 import { runEpisode, schemaModes, strategies } from "./experiment.ts";
 import type { Strategy } from "./experiment.ts";
+import { fixedStrategies } from "./routing.ts";
 import { measure, summarize } from "./measurement.ts";
 import type { TrialSummary } from "./measurement.ts";
 import { tasks } from "./tasks.ts";
@@ -32,7 +33,7 @@ const pilotConfig = z.strictObject({
   schemaMode: z.enum(schemaModes),
   coldStartTask: taskId.optional(),
   progressGuard: z.boolean().optional(),
-  strategies: z.array(z.enum(strategies)).min(2).max(3).optional(),
+  strategies: z.array(z.enum(strategies)).min(2).max(strategies.length).optional(),
 });
 
 type PilotConfig = z.infer<typeof pilotConfig>;
@@ -45,11 +46,17 @@ const permutations: Strategy[][] = [
   ["traditional", "code", "search"], ["code", "search", "traditional"], ["search", "traditional", "code"],
 ];
 
+const adaptiveOrders: Strategy[][] = [
+  ["traditional", "search", "adaptive", "code"], ["search", "code", "traditional", "adaptive"],
+  ["code", "adaptive", "search", "traditional"], ["adaptive", "traditional", "code", "search"],
+];
+
 export function createTrialPlan(config: PilotConfig): Trial[] {
   const plan: Trial[] = [];
   let pairNumber = 0;
-  const selected = new Set(config.strategies ?? strategies);
-  const validOrders = permutations.map(order => order.filter(strategy => selected.has(strategy)));
+  const selected = new Set(config.strategies ?? fixedStrategies);
+  const orders = selected.has("adaptive") ? adaptiveOrders : permutations;
+  const validOrders = orders.map(order => order.filter(strategy => selected.has(strategy)));
   const distinctOrders = [...new Map(validOrders.map(order => [order.join(","), order])).values()];
   for (const model of config.models) {
     function append(
@@ -95,7 +102,7 @@ async function saveJson(path: string, value: unknown, pretty = false) {
 
 export async function runPilot(configPath: string, output: string, signal: AbortSignal) {
   const config = pilotConfig.parse(JSON.parse(await readFile(configPath, "utf8")));
-  for (const group of [config.models, config.tasks, config.catalogSizes, config.seeds, config.strategies ?? strategies]) {
+  for (const group of [config.models, config.tasks, config.catalogSizes, config.seeds, config.strategies ?? fixedStrategies]) {
     if (new Set<string | number>(group).size !== group.length) throw new Error("Pilot matrix dimensions must contain unique values");
   }
   const trials = createTrialPlan(config);
@@ -191,5 +198,5 @@ export async function runPilot(configPath: string, output: string, signal: Abort
       planned: trials.length, recorded: stored.length, models, trials: stored, groups: summarize(stored),
     }, true);
   }
-  return { planned: trials.length, recorded: stored.length, strategies: config.strategies ?? strategies };
+  return { planned: trials.length, recorded: stored.length, strategies: config.strategies ?? fixedStrategies };
 }

@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
+import { strategies } from "./experiment.ts";
+import { fixedStrategies } from "./routing.ts";
 import { tasks } from "./tasks.ts";
 import type { TaskId } from "./tasks.ts";
 
@@ -8,16 +10,19 @@ const id = z.string().regex(/^trial-\d{4,}$/);
 const trialShape = z.object({
   id, pairId: z.string(), model: z.string(), taskId: z.string(), taskTitle: z.string().optional(),
   taskFamily: z.string().optional(), seed: z.number(), catalogSize: z.number(),
-  phase: z.enum(["warm", "cold"]), repetition: z.number(), strategy: z.enum(["traditional", "search", "code"]),
+  phase: z.enum(["warm", "cold"]), repetition: z.number(), strategy: z.enum(strategies),
 });
 type Identity = z.infer<typeof trialShape>;
 
 const traceShape = z.object({
   trial: trialShape,
-  episode: z.object({ exact: z.boolean(), outcome: z.string() }).nullable(),
+  episode: z.object({
+    exact: z.boolean(), outcome: z.string(),
+    routing: z.object({ strategy: z.enum(fixedStrategies), reason: z.string() }).optional(),
+  }).nullable(),
   metrics: z.object({
     modelCalls: z.number(), sandboxErrors: z.number(), underlyingInvocations: z.number(),
-    measured: z.object({ totalTokens: z.number().nullable(), elapsedMs: z.number() }),
+    measured: z.object({ totalTokens: z.number().nullable(), elapsedMs: z.number(), routingMs: z.number().optional() }),
   }).nullable(),
 });
 type Trace = z.infer<typeof traceShape>;
@@ -27,11 +32,11 @@ async function readJson(directory: string, path: string): Promise<unknown> {
   return JSON.parse(await readFile(join(directory, path), "utf8"));
 }
 
-function delta(pairs: Pair[], get: (trace: Trace) => number | null | undefined) {
-  const values = pairs.flatMap(pair => {
-    const search = get(pair.search);
-    const code = get(pair.code);
-    return search == null || code == null ? [] : [search - code];
+function delta(pairs: [Trace, Trace][], get: (trace: Trace) => number | null | undefined) {
+  const values = pairs.flatMap(([first, second]) => {
+    const left = get(first);
+    const right = get(second);
+    return left == null || right == null ? [] : [left - right];
   }).sort((a, b) => a - b);
   const n = values.length;
   return { n, median: n ? (values[Math.floor((n - 1) / 2)] + values[Math.floor(n / 2)]) / 2 : null };
@@ -52,7 +57,7 @@ function outcomes(pairs: Pair[], arm: keyof Pair) {
   return counts;
 }
 
-function pairedCosts(pairs: Pair[]) {
+function pairedCosts(pairs: [Trace, Trace][]) {
   return {
     reportedTokens: delta(pairs, row => row.metrics?.measured.totalTokens),
     elapsedMs: delta(pairs, row => row.metrics?.measured.elapsedMs),
@@ -74,8 +79,10 @@ function statistics(pairs: Pair[]) {
     searchMinusCodePercentagePoints: pairs.length ? (counts.searchOnlyExact - counts.codeOnlyExact) / pairs.length * 100 : null,
     searchOutcomes: outcomes(pairs, "search"), codeOutcomes: outcomes(pairs, "code"),
     pairsWhereCodeEncounteredSandboxErrors: pairs.filter(pair => (pair.code.metrics?.sandboxErrors ?? 0) > 0).length,
-    pairedSearchMinusCode: pairedCosts(pairs),
-    pairedSearchMinusCodeWhenBothExact: pairedCosts(pairs.filter(pair => pair.search.episode?.exact && pair.code.episode?.exact)),
+    pairedSearchMinusCode: pairedCosts(pairs.map(({ search, code }) => [search, code])),
+    pairedSearchMinusCodeWhenBothExact: pairedCosts(
+      pairs.filter(pair => pair.search.episode?.exact && pair.code.episode?.exact).map(({ search, code }) => [search, code]),
+    ),
   };
 }
 
@@ -94,21 +101,28 @@ function identifier(trial: Identity) {
   return JSON.stringify([trial.model, trial.taskId, trial.catalogSize, trial.seed, trial.phase, trial.repetition]);
 }
 
-export async function headToHead(directory: string) {
+async function recordedTraces(directory: string, include: (trial: Identity) => boolean) {
   const plan = z.object({ trials: z.array(trialShape) }).parse(await readJson(directory, "plan.json"));
-  const progress = z.object({
-    recorded: z.number().int().nonnegative(),
-  }).parse(await readJson(directory, "progress.json"));
-  if (progress.recorded > plan.trials.length) throw new Error("Run progress exceeds the plan");
-
-  const entries = new Map<string, Partial<Pair>>();
-  const available = plan.trials.slice(0, progress.recorded).filter(trial => trial.strategy !== "traditional");
-  for (const trial of available) {
+  const { recorded } = z.object({ recorded: z.number().int().nonnegative() }).parse(await readJson(directory, "progress.json"));
+  if (recorded > plan.trials.length) throw new Error("Run progress exceeds the plan");
+  const traces: Trace[] = [];
+  for (const trial of plan.trials.slice(0, recorded).filter(include)) {
     const trace = traceShape.parse(await readJson(directory, "traces/" + trial.id + ".json"));
     if (trial.id !== trace.trial.id || trial.strategy !== trace.trial.strategy
       || trial.pairId !== trace.trial.pairId || identifier(trial) !== identifier(trace.trial)) {
       throw new Error("Trace identity differs from the trial plan for " + trial.id);
     }
+    traces.push(trace);
+  }
+  return { planned: plan.trials.length, recorded, traces };
+}
+
+export async function headToHead(directory: string) {
+  const { planned, recorded, traces } = await recordedTraces(directory,
+    trial => trial.strategy === "search" || trial.strategy === "code");
+  const entries = new Map<string, Partial<Pair>>();
+  for (const trace of traces) {
+    const { trial } = trace;
     const pair = entries.get(trial.pairId) ?? {};
     const strategy = trial.strategy as keyof Pair;
     if (pair[strategy]) throw new Error("Duplicate strategy in " + trial.pairId);
@@ -126,7 +140,7 @@ export async function headToHead(directory: string) {
   const cold = pairs.filter(pair => pair.search.trial.phase === "cold");
   return {
     formatVersion: 1,
-    plannedTrials: plan.trials.length, recordedTrials: progress.recorded,
+    plannedTrials: planned, recordedTrials: recorded,
     openPairs: entries.size - pairs.length,
     warm: statistics(warm), cold: statistics(cold),
     warmByModel: groups(warm, pair => pair.search.trial.model),
@@ -140,6 +154,52 @@ export async function headToHead(directory: string) {
       seed: pair.search.trial.seed, repetition: pair.search.trial.repetition, phase: pair.search.trial.phase,
       search: { trial: pair.search.trial.id, outcome: outcome(pair.search) },
       code: { trial: pair.code.trial.id, outcome: outcome(pair.code) },
+    })),
+  };
+}
+
+type Arms = Record<Identity["strategy"], Trace>;
+
+function allStrategies(arms: Partial<Arms>): arms is Arms {
+  return strategies.every(strategy => arms[strategy] !== undefined);
+}
+
+export async function routingReport(directory: string) {
+  const { traces, planned, recorded } = await recordedTraces(directory, () => true);
+  const groups = new Map<string, Partial<Arms>>();
+  for (const trace of traces) {
+    const { pairId, strategy } = trace.trial;
+    const group = groups.get(pairId) ?? {};
+    if (group[strategy]) throw new Error("Duplicate strategy in " + pairId);
+    const other = Object.values(group)[0];
+    if (other && identifier(trace.trial) !== identifier(other.trial)) throw new Error("Mismatched group " + pairId);
+    group[strategy] = trace;
+    groups.set(pairId, group);
+  }
+  const matched = [...groups.values()].filter(allStrategies);
+  const selected = Object.fromEntries(fixedStrategies.map(strategy =>
+    [strategy, matched.filter(group => group.adaptive.episode?.routing?.strategy === strategy).length]));
+  const routingTimes = matched.flatMap(group => group.adaptive.metrics?.measured.routingMs ?? []);
+  return {
+    formatVersion: 1, plannedTrials: planned, recordedTrials: recorded,
+    matchedGroups: matched.length, incompleteGroups: groups.size - matched.length, selected,
+    routingTimeMs: { n: routingTimes.length, max: routingTimes.length ? Math.max(...routingTimes) : null },
+    exact: Object.fromEntries(strategies.map(strategy =>
+      [strategy, matched.filter(group => group[strategy].episode?.exact).length])),
+    comparisons: Object.fromEntries(fixedStrategies.map(strategy => {
+      const pairs = matched.filter(group => group.adaptive.episode?.exact && group[strategy].episode?.exact);
+      return [strategy, { bothExact: pairs.length,
+        adaptiveMinusFixedWhenBothExact: pairedCosts(pairs.map(group => [group.adaptive, group[strategy]])),
+      }];
+    })),
+    matches: matched.map(group => ({
+      ...group.adaptive.trial,
+      route: group.adaptive.episode?.routing,
+      outcomes: Object.fromEntries(strategies.map(strategy => [strategy, {
+        trial: group[strategy].trial.id, outcome: outcome(group[strategy]),
+        tokens: group[strategy].metrics?.measured.totalTokens ?? null,
+        elapsedMs: group[strategy].metrics?.measured.elapsedMs ?? null,
+      }])),
     })),
   };
 }

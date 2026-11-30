@@ -3,10 +3,11 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { arch, cpus, platform, release, totalmem } from "node:os";
 import { dirname } from "node:path";
 import { Ollama } from "./model/ollama.ts";
-import { runEpisode, strategies } from "./lab/experiment.ts";
+import { runEpisode } from "./lab/experiment.ts";
+import { fixedStrategies } from "./lab/routing.ts";
 import { tasks } from "./lab/tasks.ts";
 import { runPilot } from "./lab/pilot.ts";
-import { headToHead } from "./lab/head-to-head.ts";
+import { headToHead, routingReport } from "./lab/head-to-head.ts";
 import { isCatalogSize } from "./mcp/catalog.ts";
 import type { TaskId } from "./lab/tasks.ts";
 
@@ -20,10 +21,11 @@ try {
       toolset: definition.toolset ?? "operations",
       capabilities: definition.capabilities, requiredTools: definition.requiredTools, fixture: definition.fixture,
     })), null, 2));
-  } else if (command === "head-to-head") {
+  } else if (command === "head-to-head" || command === "routing-report") {
     const [, source, destination] = process.argv.slice(2);
-    if (!source) throw new Error("Usage: pnpm lab head-to-head <recorded-run-dir> [report.json]");
-    const report = JSON.stringify(await headToHead(source), null, 2) + "\n";
+    if (!source) throw new Error(`Usage: pnpm lab ${command} <recorded-run-dir> [report.json]`);
+    const summarize = command === "routing-report" ? routingReport : headToHead;
+    const report = JSON.stringify(await summarize(source), null, 2) + "\n";
     if (destination) {
       await mkdir(dirname(destination), { recursive: true });
       await writeFile(destination, report, { flag: "wx" });
@@ -39,8 +41,8 @@ try {
     console.log(`Recorded ${result.recorded} / ${result.planned} trials`);
     if (cancellation.signal.aborted) process.exitCode = 130;
   } else {
-    if (!["smoke", "compare"].includes(command) || !Object.hasOwn(tasks, taskName)) {
-      throw new Error("Usage: pnpm lab <smoke|compare> [deployment-status|release-commits] [ollama-model] [result.json]");
+    if (!["smoke", "compare", "route"].includes(command) || !Object.hasOwn(tasks, taskName)) {
+      throw new Error("Usage: pnpm lab <smoke|compare|route> [deployment-status|release-commits] [ollama-model] [result.json]");
     }
     const seed = Number(process.env.LAB_SEED ?? 7);
     const catalogSize = Number(process.env.LAB_CATALOG_SIZE ?? 10);
@@ -54,7 +56,9 @@ try {
     const startedAt = new Date().toISOString();
     const { template, ...metadata } = await adapter.describe(AbortSignal.timeout(10_000));
     const episodes = [];
-    for (const strategy of command === "smoke" ? ["traditional"] as const : strategies) {
+    const selected = command === "route" ? ["adaptive"] as const
+      : command === "smoke" ? ["traditional"] as const : fixedStrategies;
+    for (const strategy of selected) {
       episodes.push(await runEpisode(adapter, taskName as TaskId, strategy, { seed, latencyMs, catalogSize }));
     }
     const loaded = await adapter.loaded(AbortSignal.timeout(10_000)).catch(() => undefined);
@@ -68,8 +72,8 @@ try {
       await mkdir(dirname(output), { recursive: true });
       await writeFile(output, JSON.stringify(record, null, 2) + "\n", { flag: "wx" });
     }
-    console.log(JSON.stringify(episodes.map(({ strategy, outcome, exact, toolAttempts, failure, events }) => ({
-      strategy, outcome, exact, toolAttempts, failure, modelCalls: events.filter(event => event.kind === "model").length,
+    console.log(JSON.stringify(episodes.map(({ strategy, outcome, exact, toolAttempts, failure, events, routing }) => ({
+      strategy, routing, outcome, exact, toolAttempts, failure, modelCalls: events.filter(event => event.kind === "model").length,
     })), null, 2));
     if (episodes.some(episode => !episode.exact)) process.exitCode = 1;
   }

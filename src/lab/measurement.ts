@@ -78,6 +78,7 @@ export function measure(episode: Episode) {
       mcpListingMs: duration(listing),
       toolRequestSpanTotalMs: duration(api),
       sandboxSpanTotalMs: duration(sandbox),
+      routingMs: duration(episode.events.filter(event => event.kind === "routing")),
       elapsedMs: episode.durationMs,
       schemaBytes, intermediateBytes,
     },

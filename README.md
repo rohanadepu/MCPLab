@@ -79,3 +79,7 @@ The matched MacBook retest includes 42 attempts with frozen plans, raw traces, a
 The commerce and product analytics suite adds fourteen scenarios and a two-seed replication panel. [Business benchmark design](docs/business-generalization.md) · [76-trial results and recordings](recordings/m5-business-study/README.md)
 
 The 9B checkpoint was tested against the 4B checkpoint on matched commerce and analytics cases. [Model-size retest](recordings/m5-9b-retest/README.md)
+
+## Adaptive strategy routing
+
+Run `pnpm lab route deployment-service-by-id` to choose an execution strategy locally. The decision is recorded before the first model call. [Router design and benchmarks](docs/adaptive-routing.md)
