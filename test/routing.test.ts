@@ -77,3 +77,26 @@ test("the adaptive pilot includes four arms and balances their positions", async
       new Set([1, 2, 3, 4]));
   }
 });
+
+test("the shortlist exposes selective native tools and retains search on the first request", async () => {
+  const call = { name: "get_latest_release", arguments: { repositoryId: "repo-4" } };
+  const calls = [call, {
+    name: "submit_answer", arguments: evaluate("holdout-release-identification", 19, {}).expected,
+  }];
+  const exposures: string[][] = [];
+  const model: ModelAdapter = {
+    config: { model: "test", context: 16_384, maxOutput: 768, samplingSeed: 19, keepAlive: 0 },
+    async chat(_messages, tools) {
+      exposures.push(tools.map(tool => tool.function.name));
+      return { message: { content: "", tool_calls: [{ function: calls.shift()! }] } };
+    },
+  };
+  const episode = await runEpisode(model, "holdout-release-identification", "adaptive", {
+    seed: 19, latencyMs: 0, catalogSize: 10, schemaMode: "input-only", adaptivePolicy: "shortlist",
+  });
+  assert.equal(episode.exact, true);
+  assert.ok(exposures[0].includes("get_latest_release"));
+  assert.ok(exposures[0].includes("search_tools"));
+  assert.ok(!exposures[0].includes("get_deployment"));
+  assert.equal(episode.events.filter(event => event.kind === "discovery").length, 0);
+});

@@ -37,6 +37,7 @@ type Arm = WireTrial["arm"];
 type OpenClawArm = Extract<Arm, `openclaw-${string}`>;
 const labStrategies = {
   adaptive: "adaptive",
+  "adaptive-v2": "adaptive",
   "lab-direct": "traditional",
   "lab-search": "search",
   "lab-code": "code",
@@ -143,7 +144,9 @@ const trials = config.cases.flatMap((scenario, index) => {
     id: "trial-" + String(index * order.length + position + 1).padStart(2, "0") }));
 });
 const routingPolicySha256 = createHash("sha256").update(await readFile(new URL("./routing.ts", import.meta.url))).digest("hex");
-await save(join(output, "plan.json"), { host, revision, routingPolicySha256, model, openClawVersion, config, trials,
+const shortlistPolicySha256 = config.arms?.includes("adaptive-v2")
+  ? createHash("sha256").update(await readFile(new URL("./routing-shortlist.ts", import.meta.url))).digest("hex") : undefined;
+await save(join(output, "plan.json"), { host, revision, routingPolicySha256, shortlistPolicySha256, model, openClawVersion, config, trials,
   wallMs: 90_000, maxModelRequests: 8 });
 const rows = [];
 try {
@@ -162,11 +165,12 @@ try {
     try {
       let episode: Awaited<ReturnType<typeof runEpisode>> | undefined;
       let external: Awaited<ReturnType<typeof openClaw>> | undefined;
-      if (trial.arm === "adaptive" || trial.arm === "lab-direct" || trial.arm === "lab-search" || trial.arm === "lab-code") {
+      if (trial.arm === "adaptive" || trial.arm === "adaptive-v2" || trial.arm === "lab-direct" || trial.arm === "lab-search" || trial.arm === "lab-code") {
         const adapter = new Ollama({ ...native.config, samplingSeed: trial.seed }, wire.url);
         episode = await runEpisode(adapter, trial.task, labStrategies[trial.arm], {
           seed: trial.seed, catalogSeed: trial.seed + 737, catalogSize: trial.catalogSize, latencyMs: 0,
           schemaMode: trial.schemaMode, signal, supportFile,
+          adaptivePolicy: trial.arm === "adaptive-v2" ? "shortlist" : undefined,
         });
       } else {
         external = await openClaw(runner, scratch, trial.id, trial.arm, trial, config, wire.url, signal, supportFile);

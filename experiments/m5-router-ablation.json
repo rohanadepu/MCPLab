@@ -1,0 +1,50 @@
+{
+  "checkpoint": "qwen3.5:4b-q4_K_M",
+  "context": 16384,
+  "maxOutput": 768,
+  "arms": [
+    "adaptive",
+    "adaptive-v2",
+    "lab-search",
+    "lab-direct",
+    "lab-code"
+  ],
+  "cases": [
+    {
+      "task": "holdout-release-identification",
+      "catalogSize": 10,
+      "seed": 19,
+      "schemaMode": "input-only"
+    },
+    {
+      "task": "holdout-live-rollout",
+      "catalogSize": 100,
+      "seed": 19,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "holdout-queue-delay-rollup",
+      "catalogSize": 25,
+      "seed": 19,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "holdout-release-identification",
+      "catalogSize": 10,
+      "seed": 62,
+      "schemaMode": "input-only"
+    },
+    {
+      "task": "holdout-live-rollout",
+      "catalogSize": 100,
+      "seed": 62,
+      "schemaMode": "input-output"
+    },
+    {
+      "task": "holdout-queue-delay-rollup",
+      "catalogSize": 25,
+      "seed": 62,
+      "schemaMode": "input-output"
+    }
+  ]
+}

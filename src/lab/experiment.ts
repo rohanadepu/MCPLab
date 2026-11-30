@@ -20,6 +20,7 @@ import { evaluate, tasks } from "./tasks.ts";
 import { formattingMessages, parseAnswer } from "./final-answer.ts";
 import { chooseStrategy, fixedStrategies } from "./routing.ts";
 import type { FixedStrategy } from "./routing.ts";
+import { chooseShortlistStrategy } from "./routing-shortlist.ts";
 import { RepeatedEvidence } from "./repeated-evidence.ts";
 import type { TaskId } from "./tasks.ts";
 
@@ -30,6 +31,7 @@ export type SchemaMode = typeof schemaModes[number];
 type EpisodeOptions = {
   seed: number; latencyMs: number; catalogSize?: CatalogSize;
   catalogSeed?: number; schemaMode?: SchemaMode; progressGuard?: boolean; signal?: AbortSignal; supportFile?: string;
+  adaptivePolicy?: "shortlist";
 };
 const budget = { turns: 8, tools: 24, wallMs: 90_000, sandboxMs: 10_000, concurrency: 4 } as const;
 export type Event = {
@@ -80,12 +82,12 @@ function errorText(error: unknown) {
 export async function runEpisode(
   model: ModelAdapter, taskId: TaskId, requestedStrategy: Strategy,
   { seed, latencyMs, catalogSize = 10, catalogSeed = seed, schemaMode = "input-output",
-    progressGuard = false, signal: cancellation, supportFile }: EpisodeOptions,
+    progressGuard = false, signal: cancellation, supportFile, adaptivePolicy }: EpisodeOptions,
 ) {
   const task = tasks[taskId];
   let ownedSupport: string | undefined;
   let strategy: FixedStrategy | undefined = requestedStrategy === "adaptive" ? undefined : requestedStrategy;
-  let routing: ReturnType<typeof chooseStrategy> | undefined;
+  let routing: (ReturnType<typeof chooseStrategy> & { initiallyRevealed?: string[] }) | undefined;
   const origin = performance.now();
   const events: Event[] = [];
   const deadline = AbortSignal.timeout(budget.wallMs);
@@ -258,15 +260,23 @@ export async function runEpisode(
     if (strategy === undefined) {
       const { context, maxOutput } = model.config;
       routing = await observe("routing", "select_strategy", { context, maxOutput }, async () => {
-        const catalogSchemaBytes = Buffer.byteLength(JSON.stringify(catalog.map(tool =>
-          definition(tool.name, describeTool(tool, schemaMode), tool.inputSchema))));
+        const schemas = catalog.map(tool => definition(tool.name, describeTool(tool, schemaMode), tool.inputSchema));
+        const catalogSchemaBytes = Buffer.byteLength(JSON.stringify(schemas));
+        if (adaptivePolicy === "shortlist") {
+          const schemaBytes = new Map(schemas.map(tool => [
+            tool.function.name, Buffer.byteLength(JSON.stringify(tool)),
+          ]));
+          return chooseShortlistStrategy(task.instruction, catalog, schemaBytes, catalogSchemaBytes, context, maxOutput);
+        }
         return chooseStrategy(task.instruction, catalogSchemaBytes, context, maxOutput);
       });
       strategy = routing.strategy;
     }
+    for (const name of routing?.initiallyRevealed ?? []) revealed.add(name);
     const instruction = [
       "Find the answer using tool results. Submit it by calling submit_answer with the requested fields. The submit_answer call is required for scoring.",
-      strategy === "traditional" ? "" : "Use search_tools to reveal a capability before calling it.",
+      routing?.initiallyRevealed?.length ? "Call a visible tool when it fits the request. Use search_tools if you need another capability."
+        : strategy === "traditional" ? "" : "Use search_tools to reveal a capability before calling it.",
       strategy === "code" ? "Call execute_js with an async function body. Await tools.METHOD(args) and use return to expose the result. Search again when a required method is missing." : "",
     ].filter(Boolean).join(" ");
     const messages: Message[] = [{ role: "system", content: instruction }, { role: "user", content: task.instruction }];
