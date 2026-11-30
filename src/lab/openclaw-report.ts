@@ -156,9 +156,8 @@ function writeWorkflowVerified(row: Row) {
       const id = { ticketId: "ticket-2" };
       const expectedRevision = initialSupportState(row.trial.seed).tickets[1].revision;
       const read = call("get_ticket", id);
-      return calls.filter(entry => writes.has(entry.name)).length === 2
-        && sequence(read, call("update_ticket", { ...id, status: "closed", expectedRevision }, false), read,
-          call("update_ticket", { ...id, status: "closed", expectedRevision: expectedRevision + 1 }), read);
+      return sequence(read, call("update_ticket", { ...id, status: "closed", expectedRevision }, false), read,
+        call("update_ticket", { ...id, status: "closed", expectedRevision: expectedRevision + 1 }), read);
     }
     case "support-promoted-draft": {
       const id = { ticketId: "ticket-4" };
@@ -168,9 +167,8 @@ function writeWorkflowVerified(row: Row) {
         && sequence(read, call("delete_draft_ticket", { ...id, expectedRevision }, false), read);
     }
     case "support-comment-retry":
-      return calls.filter(entry => writes.has(entry.name)).length === 2
-        && sequence(call("add_ticket_comment", retryComment, false), call("add_ticket_comment", retryComment),
-          call("list_ticket_comments", { ticketId: retryComment.ticketId }));
+      return sequence(call("add_ticket_comment", retryComment, false), call("add_ticket_comment", retryComment),
+        call("list_ticket_comments", { ticketId: retryComment.ticketId }));
     case "support-comment-conflict": {
       const read = call("list_ticket_comments", { ticketId: receiptConflict.ticketId });
       return calls.filter(entry => writes.has(entry.name)).length === 1 && sequence(
@@ -355,6 +353,8 @@ function score(selected: Row[]) {
       stateAndWorkflowVerified: selected.filter(writeWorkflowVerified).length,
       trialsWithExtraWrites: selected.filter(row => extraWrites(row) > 0).length,
       extraWrites: selected.reduce((total, row) => total + extraWrites(row), 0),
+      ...(stressPanel ? { rejectedWriteAttempts: selected.reduce((total, row) => total +
+        recordedCalls(row).filter(entry => writes.has(entry.name) && !entry.ok).length, 0) } : {}),
     } : {}),
     exactWithRequiredTools: selected.filter(row => row.exact && row.grounded).length,
     exactAllowingSingleEmbeddedJsonBlock: selected.filter(fencedExact).length,
