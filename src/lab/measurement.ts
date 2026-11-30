@@ -62,6 +62,7 @@ export function measure(episode: Episode) {
     answerFormat: episode.answerFormat,
     formatRepairCalls: model.filter(event => property(event.input, "stage") === "answer_format").length,
     duplicateScripts: sandbox.filter(event => property(event.output, "errorCode") === "duplicate_script").length,
+    repeatedResults: episode.events.filter(event => event.kind === "repeated_result").length,
     timeoutStage: episode.timeoutStage,
     faultEncountered: transient !== undefined,
     faultRecovered: recovered,

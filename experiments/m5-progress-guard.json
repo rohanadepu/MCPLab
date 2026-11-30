@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "label": "M5 repeated-result feedback retest",
+  "models": [
+    "qwen3.5:4b-q4_K_M"
+  ],
+  "strategies": [
+    "search",
+    "code"
+  ],
+  "tasks": [
+    "recurring-timeouts"
+  ],
+  "catalogSizes": [
+    10
+  ],
+  "seeds": [
+    42
+  ],
+  "repetitions": 1,
+  "context": 16384,
+  "maxOutput": 768,
+  "latencyMs": 0,
+  "schemaMode": "input-output",
+  "progressGuard": true
+}

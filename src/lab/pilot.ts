@@ -31,6 +31,7 @@ const pilotConfig = z.strictObject({
   latencyMs: z.number().int().min(0).max(10_000),
   schemaMode: z.enum(schemaModes),
   coldStartTask: taskId.optional(),
+  progressGuard: z.boolean().optional(),
   strategies: z.array(z.enum(strategies)).min(2).max(3).optional(),
 });
 
@@ -170,7 +171,7 @@ export async function runPilot(configPath: string, output: string, signal: Abort
 
       const episode = setupFailure ? null : await runEpisode(adapter, trial.taskId, trial.strategy, {
         seed: trial.seed, latencyMs: config.latencyMs, catalogSize: trial.catalogSize,
-        catalogSeed: trial.catalogSeed, schemaMode: config.schemaMode, signal,
+        catalogSeed: trial.catalogSeed, schemaMode: config.schemaMode, progressGuard: config.progressGuard, signal,
       });
 
       const metrics = episode ? measure(episode) : null;

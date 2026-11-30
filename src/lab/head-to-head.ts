@@ -52,6 +52,15 @@ function outcomes(pairs: Pair[], arm: keyof Pair) {
   return counts;
 }
 
+function pairedCosts(pairs: Pair[]) {
+  return {
+    reportedTokens: delta(pairs, row => row.metrics?.measured.totalTokens),
+    elapsedMs: delta(pairs, row => row.metrics?.measured.elapsedMs),
+    modelCalls: delta(pairs, row => row.metrics?.modelCalls),
+    underlyingInvocations: delta(pairs, row => row.metrics?.underlyingInvocations),
+  };
+}
+
 function statistics(pairs: Pair[]) {
   const counts = { bothExact: 0, searchOnlyExact: 0, codeOnlyExact: 0, neitherExact: 0 };
   for (const { search, code } of pairs) {
@@ -65,12 +74,8 @@ function statistics(pairs: Pair[]) {
     searchMinusCodePercentagePoints: pairs.length ? (counts.searchOnlyExact - counts.codeOnlyExact) / pairs.length * 100 : null,
     searchOutcomes: outcomes(pairs, "search"), codeOutcomes: outcomes(pairs, "code"),
     pairsWhereCodeEncounteredSandboxErrors: pairs.filter(pair => (pair.code.metrics?.sandboxErrors ?? 0) > 0).length,
-    pairedSearchMinusCode: {
-      reportedTokens: delta(pairs, row => row.metrics?.measured.totalTokens),
-      elapsedMs: delta(pairs, row => row.metrics?.measured.elapsedMs),
-      modelCalls: delta(pairs, row => row.metrics?.modelCalls),
-      underlyingInvocations: delta(pairs, row => row.metrics?.underlyingInvocations),
-    },
+    pairedSearchMinusCode: pairedCosts(pairs),
+    pairedSearchMinusCodeWhenBothExact: pairedCosts(pairs.filter(pair => pair.search.episode?.exact && pair.code.episode?.exact)),
   };
 }
 

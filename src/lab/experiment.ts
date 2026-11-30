@@ -12,6 +12,7 @@ import { sandboxLimits } from "../sandbox/protocol.ts";
 import type { Outcome } from "../sandbox/protocol.ts";
 import { evaluate, tasks } from "./tasks.ts";
 import { formattingMessages, parseAnswer } from "./final-answer.ts";
+import { RepeatedEvidence } from "./repeated-evidence.ts";
 import type { TaskId } from "./tasks.ts";
 
 export const strategies = ["traditional", "search", "code"] as const;
@@ -20,7 +21,7 @@ export const schemaModes = ["input-output", "input-only"] as const;
 export type SchemaMode = typeof schemaModes[number];
 type EpisodeOptions = {
   seed: number; latencyMs: number; catalogSize?: CatalogSize;
-  catalogSeed?: number; schemaMode?: SchemaMode; signal?: AbortSignal;
+  catalogSeed?: number; schemaMode?: SchemaMode; progressGuard?: boolean; signal?: AbortSignal;
 };
 const budget = { turns: 8, tools: 24, wallMs: 90_000, sandboxMs: 10_000, concurrency: 4 } as const;
 export type Event = {
@@ -70,7 +71,8 @@ function errorText(error: unknown) {
 
 export async function runEpisode(
   model: ModelAdapter, taskId: TaskId, strategy: Strategy,
-  { seed, latencyMs, catalogSize = 10, catalogSeed = seed, schemaMode = "input-output", signal: cancellation }: EpisodeOptions,
+  { seed, latencyMs, catalogSize = 10, catalogSeed = seed, schemaMode = "input-output",
+    progressGuard = false, signal: cancellation }: EpisodeOptions,
 ) {
   const task = tasks[taskId];
   const origin = performance.now();
@@ -88,6 +90,8 @@ export async function runEpisode(
   let rawCandidate: unknown;
   let answerFormat: "native" | "json_text" | "reformatted" | undefined;
   let timeoutStage: string | undefined;
+  const repeatedEvidence = progressGuard ? new RepeatedEvidence() : undefined;
+  let roundsWithoutNewResults = 0;
   const stableFailures = new Map<string, { outcome: Extract<Outcome, { ok: false }>; repeats: number }>();
   let catalogOrderSha256: string | undefined;
   const instruction = [
@@ -196,20 +200,23 @@ export async function runEpisode(
     } else if (repaired.done_reason === "length") outcome = "output_limit";
   }
 
-  async function runGuest(source: string, names: string[], visible: ReadonlySet<string>, id: number): Promise<Outcome> {
+  async function runGuest(source: string, names: string[], visible: ReadonlySet<string>, id: number):
+    Promise<{ outcome: Outcome; evidenceComparable: boolean }> {
     const key = JSON.stringify(names) + "\n" + source.trim();
     const previous = stableFailures.get(key);
     if (previous) {
       previous.repeats++;
-      return { ok: false, errorCode: "duplicate_script",
+      return { evidenceComparable: false, outcome: { ok: false, errorCode: "duplicate_script",
         error: "Identical failed script. Revise the source before retrying. Previous error: " + previous.outcome.error,
-        ...(previous.repeats >= 2 ? { retryExhausted: true } as const : {}) };
+        ...(previous.repeats >= 2 ? { retryExhausted: true } as const : {}) } };
     }
     let encounteredTemporaryError = false;
+    let hadToolFailure = false;
     let argumentFailure: Extract<Outcome, { ok: false }> | undefined;
     const result = await executeJavaScript(source, names, async (tool, input, abort) => {
       const response = await invoke(tool, input, abort, id, visible);
       if (!response.ok) {
+        hadToolFailure = true;
         if (response.errorCode === "invalid_arguments") argumentFailure ??= response;
         if (response.error.includes("TEMPORARILY_UNAVAILABLE")) encounteredTemporaryError = true;
       }
@@ -217,7 +224,7 @@ export async function runEpisode(
     }, { signal, timeoutMs: budget.sandboxMs, maxCalls: budget.tools });
     const outcome = !result.ok && result.errorCode === "missing_result" && argumentFailure ? argumentFailure : result;
     if (!outcome.ok && outcome.errorCode && !encounteredTemporaryError) stableFailures.set(key, { outcome, repeats: 0 });
-    return outcome;
+    return { outcome, evidenceComparable: !hadToolFailure };
   }
 
   try {
@@ -279,9 +286,12 @@ export async function runEpisode(
       const results = await Promise.all(calls.map(async call => {
         const { name, arguments: args } = call.function;
         let result: Outcome;
+        let evidenceComparable = false;
+        let evidenceKey: unknown = args;
         if (name === "submit_answer") {
           result = { ok: false, error: "Submit the final answer in a standalone call" };
         } else if (name === "search_tools" && strategy !== "traditional") {
+          evidenceComparable = true;
           result = await observe("discovery", name, args, async () => {
             const input = searchSchema.safeParse(args);
             if (!input.success) return { ok: false, error: "Provide a nonempty search query" };
@@ -293,21 +303,39 @@ export async function runEpisode(
           result = await observe("sandbox", name, args, async id => {
             const input = scriptSchema.safeParse(args);
             if (!input.success) return { ok: false, error: "Provide a JavaScript source string" };
-            return runGuest(input.data.source, available.map(tool => tool.name), visible, id);
+            const names = available.map(tool => tool.name);
+            const execution = await runGuest(input.data.source, names, visible, id);
+            evidenceComparable = execution.evidenceComparable && available.every(tool => tool.annotations?.readOnlyHint === true);
+            evidenceKey = { source: input.data.source.trim(), names };
+            return execution.outcome;
           }, modelEventId);
         } else if (strategy === "code") {
           result = { ok: false, error: "Business tools can only run inside execute_js in Code Mode" };
           await observe("tool_rejected", name, args, async () => result, modelEventId);
         } else {
           result = await invoke(name, args, signal, modelEventId, visible);
+          evidenceComparable = available.some(tool => tool.name === name && tool.annotations?.readOnlyHint === true);
         }
-        const message: Message = { role: "tool", tool_name: name, tool_call_id: call.id, content: JSON.stringify(result) };
-        return { message, repeatExhausted: !result.ok && result.retryExhausted === true };
+        const repeatedAt = result.ok && evidenceComparable
+          ? repeatedEvidence?.compare(name, evidenceKey, result.value, turn + 1) : undefined;
+        const repeated = repeatedAt !== undefined;
+        const content = repeated ? await observe("repeated_result", name, { earlierTurn: repeatedAt, turn: turn + 1 },
+          async () => ({
+            ok: true, repeated: true,
+            guidance: "This returned the same evidence already in the conversation. Use the earlier result to submit the answer, or choose a different operation for missing facts.",
+          }), modelEventId) : result;
+        const message: Message = { role: "tool", tool_name: name, tool_call_id: call.id, content: JSON.stringify(content) };
+        return { message, repeated, repeatExhausted: !result.ok && result.retryExhausted === true };
       }));
       signal.throwIfAborted();
       messages.push(...results.map(result => result.message));
       if (results.every(result => result.repeatExhausted)) {
         outcome = "stalled_retries";
+        break;
+      }
+      roundsWithoutNewResults = results.every(result => result.repeated) ? roundsWithoutNewResults + 1 : 0;
+      if (roundsWithoutNewResults >= 2) {
+        outcome = "stalled_progress";
         break;
       }
     }
@@ -326,7 +354,7 @@ export async function runEpisode(
     taskId, title: task.title, family: task.family, instruction: task.instruction, level: task.level, fixture: task.fixture,
     capabilities: task.capabilities, requiredTools: task.requiredTools, fault: task.fault,
     strategy, seed, latencyMs, datasetVersion, evaluationDate,
-    catalogSize, loadedCatalogSize: catalog.length, catalogSeed, catalogOrderSha256, schemaMode,
+    catalogSize, loadedCatalogSize: catalog.length, catalogSeed, catalogOrderSha256, schemaMode, progressGuard,
     outcome, failure, timeoutStage, submitted, rawCandidate, answerFormat, ...evaluate(taskId, seed, submitted),
     budget, toolAttempts, durationMs: performance.now() - origin, events,
   };

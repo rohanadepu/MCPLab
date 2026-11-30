@@ -24,7 +24,8 @@ function facetText(facet: Facet, value: string, trials: Trial[]) {
 const outcomeLabels: Record<string, string> = {
   turn_budget: "Turn budget reached", timeout: "Timed out", setup_error: "Setup failed",
   unstructured_answer: "Invalid answer format", invalid_answer: "Invalid answer format",
-  output_limit: "Model output limit reached", stalled_retries: "Repeated failed script", execution_error: "Execution failed",
+  output_limit: "Model output limit reached", stalled_retries: "Repeated failed script",
+  stalled_progress: "Repeated tool results", execution_error: "Execution failed",
   context_overflow: "Context overflow", provider_error: "Provider error", cancelled: "Cancelled",
 };
 
@@ -61,7 +62,7 @@ function useTrace(trial?: Trial) {
 
 const eventNames: Record<string, string> = {
   model: "Inference", mcp: "MCP listing", discovery: "Discovery",
-  sandbox: "JavaScript", tool: "Tool call", tool_rejected: "Rejected call",
+  sandbox: "JavaScript", tool: "Tool call", tool_rejected: "Rejected call", repeated_result: "Repeated evidence",
 };
 
 function eventLabel(event: TraceEvent) {
