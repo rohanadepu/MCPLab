@@ -1,0 +1,1645 @@
+{
+  "formatVersion": 1,
+  "host": {
+    "cpu": "Apple M5",
+    "cores": 10,
+    "totalMemoryBytes": 25769803776,
+    "platform": "darwin",
+    "arch": "arm64",
+    "kernel": "27.0.0",
+    "node": "v24.22.3"
+  },
+  "runs": {
+    "workflows": {
+      "config": {
+        "version": 1,
+        "label": "M5 Qwen3.5 9B workflow retest",
+        "models": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "tasks": [
+          "commerce-stock-fanout",
+          "commerce-fulfillment-shortfall",
+          "commerce-order-status-audit",
+          "analytics-signup-fanout",
+          "analytics-activations-compact",
+          "analytics-activations-verbose"
+        ],
+        "catalogSizes": [
+          25
+        ],
+        "seeds": [
+          7
+        ],
+        "repetitions": 1,
+        "context": 16384,
+        "maxOutput": 768,
+        "latencyMs": 0,
+        "schemaMode": "input-output",
+        "strategies": [
+          "search",
+          "code"
+        ]
+      },
+      "source": {
+        "commit": "cf37f7f60951e2f0764b3798a423eb83c1797c44",
+        "dirty": false
+      },
+      "baselineSource": {
+        "commit": "3b76a3780af33a5bbc7cbb60e97c7b4ab7dbbc02",
+        "dirty": false
+      },
+      "startedAt": "2026-11-30T04:50:50.153Z",
+      "endedAt": "2026-11-30T04:57:24.666Z",
+      "models": {
+        "qwen3.5:4b-q4_K_M": {
+          "runtime": "ollama",
+          "version": "0.40.19",
+          "name": "qwen3.5:4b-q4_K_M",
+          "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "size": 3324173934,
+          "details": {
+            "parameter_size": "4.2B",
+            "quantization_level": "Q4_K_M"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ],
+          "config": {
+            "model": "qwen3.5:4b-q4_K_M",
+            "context": 16384,
+            "maxOutput": 768,
+            "samplingSeed": 7,
+            "keepAlive": "15m",
+            "temperature": 0,
+            "think": false,
+            "truncate": false
+          },
+          "templateSha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+        },
+        "qwen3.5:9b-q4_K_M": {
+          "runtime": "ollama",
+          "version": "0.40.19",
+          "name": "qwen3.5:9b-q4_K_M",
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "size": 6550825550,
+          "details": {
+            "parameter_size": "9.0B",
+            "quantization_level": "Q4_K_M"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ],
+          "config": {
+            "model": "qwen3.5:9b-q4_K_M",
+            "context": 16384,
+            "maxOutput": 768,
+            "samplingSeed": 7,
+            "keepAlive": "15m",
+            "temperature": 0,
+            "think": false,
+            "truncate": false
+          },
+          "templateSha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+        }
+      },
+      "score": {
+        "attemptsPerCheckpoint": 12,
+        "exact4b": 5,
+        "exact9b": 8,
+        "newlyExact": 4,
+        "regressed": 1,
+        "bothExact": 4,
+        "9bMinus4bWhenBothExact": {
+          "elapsedMs": {
+            "n": 4,
+            "median": 7411.718
+          },
+          "tokens": {
+            "n": 4,
+            "median": 95.0
+          },
+          "modelCalls": {
+            "n": 4,
+            "median": 0.0
+          },
+          "toolCalls": {
+            "n": 4,
+            "median": 0.0
+          }
+        }
+      }
+    },
+    "discovery": {
+      "config": {
+        "version": 1,
+        "label": "M5 Qwen3.5 9B discovery at 100 tools",
+        "models": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "tasks": [
+          "commerce-stock-fanout"
+        ],
+        "catalogSizes": [
+          100
+        ],
+        "seeds": [
+          7
+        ],
+        "repetitions": 1,
+        "context": 16384,
+        "maxOutput": 768,
+        "latencyMs": 0,
+        "schemaMode": "input-output",
+        "strategies": [
+          "search",
+          "code"
+        ]
+      },
+      "source": {
+        "commit": "cf37f7f60951e2f0764b3798a423eb83c1797c44",
+        "dirty": false
+      },
+      "baselineSource": {
+        "commit": "3b76a3780af33a5bbc7cbb60e97c7b4ab7dbbc02",
+        "dirty": false
+      },
+      "startedAt": "2026-11-30T04:57:25.331Z",
+      "endedAt": "2026-11-30T04:59:34.514Z",
+      "models": {
+        "qwen3.5:4b-q4_K_M": {
+          "runtime": "ollama",
+          "version": "0.40.19",
+          "name": "qwen3.5:4b-q4_K_M",
+          "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "size": 3324173934,
+          "details": {
+            "parameter_size": "4.2B",
+            "quantization_level": "Q4_K_M"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ],
+          "config": {
+            "model": "qwen3.5:4b-q4_K_M",
+            "context": 16384,
+            "maxOutput": 768,
+            "samplingSeed": 7,
+            "keepAlive": "15m",
+            "temperature": 0,
+            "think": false,
+            "truncate": false
+          },
+          "templateSha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+        },
+        "qwen3.5:9b-q4_K_M": {
+          "runtime": "ollama",
+          "version": "0.40.19",
+          "name": "qwen3.5:9b-q4_K_M",
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "size": 6550825550,
+          "details": {
+            "parameter_size": "9.0B",
+            "quantization_level": "Q4_K_M"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ],
+          "config": {
+            "model": "qwen3.5:9b-q4_K_M",
+            "context": 16384,
+            "maxOutput": 768,
+            "samplingSeed": 7,
+            "keepAlive": "15m",
+            "temperature": 0,
+            "think": false,
+            "truncate": false
+          },
+          "templateSha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+        }
+      },
+      "score": {
+        "attemptsPerCheckpoint": 2,
+        "exact4b": 0,
+        "exact9b": 0,
+        "newlyExact": 0,
+        "regressed": 0,
+        "bothExact": 0,
+        "9bMinus4bWhenBothExact": {
+          "elapsedMs": {
+            "n": 0,
+            "median": null
+          },
+          "tokens": {
+            "n": 0,
+            "median": null
+          },
+          "modelCalls": {
+            "n": 0,
+            "median": null
+          },
+          "toolCalls": {
+            "n": 0,
+            "median": null
+          }
+        }
+      }
+    },
+    "context": {
+      "config": {
+        "version": 1,
+        "label": "M5 Qwen3.5 9B rollout with 32K context",
+        "models": [
+          "qwen3.5:9b-q4_K_M"
+        ],
+        "tasks": [
+          "analytics-activations-compact",
+          "analytics-activations-verbose"
+        ],
+        "catalogSizes": [
+          25
+        ],
+        "seeds": [
+          42
+        ],
+        "repetitions": 1,
+        "context": 32768,
+        "maxOutput": 768,
+        "latencyMs": 0,
+        "schemaMode": "input-output",
+        "strategies": [
+          "search",
+          "code"
+        ]
+      },
+      "source": {
+        "commit": "cf37f7f60951e2f0764b3798a423eb83c1797c44",
+        "dirty": false
+      },
+      "baselineSource": {
+        "commit": "3b76a3780af33a5bbc7cbb60e97c7b4ab7dbbc02",
+        "dirty": false
+      },
+      "startedAt": "2026-11-30T04:59:35.145Z",
+      "endedAt": "2026-11-30T05:02:54.372Z",
+      "models": {
+        "qwen3.5:4b-q4_K_M": {
+          "runtime": "ollama",
+          "version": "0.40.19",
+          "name": "qwen3.5:4b-q4_K_M",
+          "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "size": 3324173934,
+          "details": {
+            "parameter_size": "4.2B",
+            "quantization_level": "Q4_K_M"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ],
+          "config": {
+            "model": "qwen3.5:4b-q4_K_M",
+            "context": 32768,
+            "maxOutput": 768,
+            "samplingSeed": 7,
+            "keepAlive": "15m",
+            "temperature": 0,
+            "think": false,
+            "truncate": false
+          },
+          "templateSha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+        },
+        "qwen3.5:9b-q4_K_M": {
+          "runtime": "ollama",
+          "version": "0.40.19",
+          "name": "qwen3.5:9b-q4_K_M",
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "size": 6550825550,
+          "details": {
+            "parameter_size": "9.0B",
+            "quantization_level": "Q4_K_M"
+          },
+          "capabilities": [
+            "completion",
+            "vision",
+            "tools",
+            "thinking"
+          ],
+          "config": {
+            "model": "qwen3.5:9b-q4_K_M",
+            "context": 32768,
+            "maxOutput": 768,
+            "samplingSeed": 42,
+            "keepAlive": "15m",
+            "temperature": 0,
+            "think": false,
+            "truncate": false
+          },
+          "templateSha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+        }
+      },
+      "score": {
+        "attemptsPerCheckpoint": 4,
+        "exact4b": 4,
+        "exact9b": 3,
+        "newlyExact": 0,
+        "regressed": 1,
+        "bothExact": 3,
+        "9bMinus4bWhenBothExact": {
+          "elapsedMs": {
+            "n": 3,
+            "median": 10383.725
+          },
+          "tokens": {
+            "n": 3,
+            "median": 59
+          },
+          "modelCalls": {
+            "n": 3,
+            "median": 0
+          },
+          "toolCalls": {
+            "n": 3,
+            "median": 0
+          }
+        }
+      }
+    }
+  },
+  "overall": {
+    "attemptsPerCheckpoint": 18,
+    "exact4b": 9,
+    "exact9b": 11,
+    "newlyExact": 4,
+    "regressed": 2,
+    "bothExact": 7,
+    "9bMinus4bWhenBothExact": {
+      "elapsedMs": {
+        "n": 7,
+        "median": 8237.857
+      },
+      "tokens": {
+        "n": 7,
+        "median": 59
+      },
+      "modelCalls": {
+        "n": 7,
+        "median": 0
+      },
+      "toolCalls": {
+        "n": 7,
+        "median": 0
+      }
+    }
+  },
+  "byStrategy": {
+    "search": {
+      "attemptsPerCheckpoint": 9,
+      "exact4b": 4,
+      "exact9b": 4,
+      "newlyExact": 2,
+      "regressed": 2,
+      "bothExact": 2,
+      "9bMinus4bWhenBothExact": {
+        "elapsedMs": {
+          "n": 2,
+          "median": 18369.28
+        },
+        "tokens": {
+          "n": 2,
+          "median": 4999.5
+        },
+        "modelCalls": {
+          "n": 2,
+          "median": 1.5
+        },
+        "toolCalls": {
+          "n": 2,
+          "median": 0.0
+        }
+      }
+    },
+    "code": {
+      "attemptsPerCheckpoint": 9,
+      "exact4b": 5,
+      "exact9b": 7,
+      "newlyExact": 2,
+      "regressed": 0,
+      "bothExact": 5,
+      "9bMinus4bWhenBothExact": {
+        "elapsedMs": {
+          "n": 5,
+          "median": 8237.857
+        },
+        "tokens": {
+          "n": 5,
+          "median": 59
+        },
+        "modelCalls": {
+          "n": 5,
+          "median": 0
+        },
+        "toolCalls": {
+          "n": 5,
+          "median": 0
+        }
+      }
+    }
+  },
+  "matches": [
+    {
+      "stage": "workflows",
+      "taskId": "commerce-stock-fanout",
+      "strategy": "search",
+      "context": 16384,
+      "seed": 7,
+      "catalogSize": 25,
+      "order": 1,
+      "expected": {
+        "available": {
+          "mug-blue": 26,
+          "tote-olive": 13
+        }
+      },
+      "4b": {
+        "archive": "../m5-business-study/breadth.zip",
+        "trialId": "trial-0009",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "available": {
+            "mug-blue": 26,
+            "tote-olive": 13
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 39042.613,
+        "tokens": 18207,
+        "modelCalls": 7,
+        "toolCalls": 9,
+        "intermediateBytes": 4461,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 5,
+        "guestErrorCodes": {}
+      },
+      "9b": {
+        "archive": "workflows.zip",
+        "trialId": "trial-0001",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "available": {
+            "mug-blue": 26,
+            "tote-olive": 14
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 18242.24,
+        "tokens": 5045,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 695,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "stage": "workflows",
+      "taskId": "commerce-stock-fanout",
+      "strategy": "code",
+      "context": 16384,
+      "seed": 7,
+      "catalogSize": 25,
+      "order": 2,
+      "expected": {
+        "available": {
+          "mug-blue": 26,
+          "tote-olive": 13
+        }
+      },
+      "4b": {
+        "archive": "../m5-business-study/breadth.zip",
+        "trialId": "trial-0010",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "available": {
+            "mug-blue": 26,
+            "tote-olive": 13
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 15308.16,
+        "tokens": 5069,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 682,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      },
+      "9b": {
+        "archive": "workflows.zip",
+        "trialId": "trial-0002",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "available": {
+            "mug-blue": 26,
+            "tote-olive": 13
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 25580.789,
+        "tokens": 5200,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 429,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "stage": "workflows",
+      "taskId": "commerce-fulfillment-shortfall",
+      "strategy": "code",
+      "context": 16384,
+      "seed": 7,
+      "catalogSize": 25,
+      "order": 1,
+      "expected": {
+        "shortfallSkus": [
+          "tote-olive"
+        ]
+      },
+      "4b": {
+        "archive": "../m5-business-study/breadth.zip",
+        "trialId": "trial-0011",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "shortfallSkus": []
+        },
+        "answerFormat": "native",
+        "elapsedMs": 31845.67,
+        "tokens": 13182,
+        "modelCalls": 6,
+        "toolCalls": 6,
+        "intermediateBytes": 2936,
+        "requiredToolsNeverRevealed": [
+          "get_stock_level"
+        ],
+        "requiredToolsWithoutSuccess": [
+          "get_stock_level"
+        ],
+        "unexpectedToolSelections": 5,
+        "guestErrorCodes": {
+          "invalid_arguments": 1
+        }
+      },
+      "9b": {
+        "archive": "workflows.zip",
+        "trialId": "trial-0003",
+        "exact": false,
+        "outcome": "turn_budget",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": null,
+        "answerFormat": null,
+        "elapsedMs": 41271.592,
+        "tokens": 19118,
+        "modelCalls": 8,
+        "toolCalls": 14,
+        "intermediateBytes": 7511,
+        "requiredToolsNeverRevealed": [
+          "get_stock_level"
+        ],
+        "requiredToolsWithoutSuccess": [
+          "get_stock_level"
+        ],
+        "unexpectedToolSelections": 7,
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "stage": "workflows",
+      "taskId": "commerce-fulfillment-shortfall",
+      "strategy": "search",
+      "context": 16384,
+      "seed": 7,
+      "catalogSize": 25,
+      "order": 2,
+      "expected": {
+        "shortfallSkus": [
+          "tote-olive"
+        ]
+      },
+      "4b": {
+        "archive": "../m5-business-study/breadth.zip",
+        "trialId": "trial-0012",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "shortfallSkus": []
+        },
+        "answerFormat": "native",
+        "elapsedMs": 31548.787,
+        "tokens": 13038,
+        "modelCalls": 6,
+        "toolCalls": 4,
+        "intermediateBytes": 2785,
+        "requiredToolsNeverRevealed": [
+          "get_stock_level"
+        ],
+        "requiredToolsWithoutSuccess": [
+          "get_stock_level"
+        ],
+        "unexpectedToolSelections": 3,
+        "guestErrorCodes": {}
+      },
+      "9b": {
+        "archive": "workflows.zip",
+        "trialId": "trial-0004",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "shortfallSkus": [
+            "tote-olive"
+          ]
+        },
+        "answerFormat": "native",
+        "elapsedMs": 40051.588,
+        "tokens": 16092,
+        "modelCalls": 6,
+        "toolCalls": 3,
+        "intermediateBytes": 2303,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "stage": "workflows",
+      "taskId": "commerce-order-status-audit",
+      "strategy": "search",
+      "context": 16384,
+      "seed": 7,
+      "catalogSize": 25,
+      "order": 1,
+      "expected": {
+        "paid": 3,
+        "shipped": 2,
+        "canceled": 2
+      },
+      "4b": {
+        "archive": "../m5-business-study/breadth.zip",
+        "trialId": "trial-0013",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "paid": 2,
+          "shipped": 2,
+          "canceled": 2
+        },
+        "answerFormat": "native",
+        "elapsedMs": 16102.737,
+        "tokens": 9374,
+        "modelCalls": 5,
+        "toolCalls": 3,
+        "intermediateBytes": 1775,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      },
+      "9b": {
+        "archive": "workflows.zip",
+        "trialId": "trial-0005",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "paid": 3,
+          "shipped": 2,
+          "canceled": 2
+        },
+        "answerFormat": "native",
+        "elapsedMs": 41588.429,
+        "tokens": 12685,
+        "modelCalls": 6,
+        "toolCalls": 4,
+        "intermediateBytes": 2674,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "stage": "workflows",
+      "taskId": "commerce-order-status-audit",
+      "strategy": "code",
+      "context": 16384,
+      "seed": 7,
+      "catalogSize": 25,
+      "order": 2,
+      "expected": {
+        "paid": 3,
+        "shipped": 2,
+        "canceled": 2
+      },
+      "4b": {
+        "archive": "../m5-business-study/breadth.zip",
+        "trialId": "trial-0014",
+        "exact": false,
+        "outcome": "stalled_retries",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": null,
+        "answerFormat": null,
+        "elapsedMs": 49247.646,
+        "tokens": 14019,
+        "modelCalls": 6,
+        "toolCalls": 3,
+        "intermediateBytes": 2745,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [
+          "list_orders"
+        ],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {
+          "invalid_arguments": 3,
+          "duplicate_script": 2
+        }
+      },
+      "9b": {
+        "archive": "workflows.zip",
+        "trialId": "trial-0006",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "paid": 3,
+          "shipped": 2,
+          "canceled": 2
+        },
+        "answerFormat": "native",
+        "elapsedMs": 35622.904,
+        "tokens": 7609,
+        "modelCalls": 4,
+        "toolCalls": 5,
+        "intermediateBytes": 862,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {
+          "invalid_arguments": 1
+        }
+      }
+    },
+    {
+      "stage": "workflows",
+      "taskId": "analytics-signup-fanout",
+      "strategy": "code",
+      "context": 16384,
+      "seed": 7,
+      "catalogSize": 25,
+      "order": 1,
+      "expected": {
+        "totals": {
+          "cohort-1-1": 69,
+          "cohort-1-2": 70,
+          "cohort-2-1": 51,
+          "cohort-2-2": 72
+        }
+      },
+      "4b": {
+        "archive": "../m5-business-study/breadth.zip",
+        "trialId": "trial-0023",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "totals": {
+            "cohort-1-1": 72
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 18945.551,
+        "tokens": 5586,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 336,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      },
+      "9b": {
+        "archive": "workflows.zip",
+        "trialId": "trial-0007",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "totals": {
+            "cohort-1-1": 69,
+            "cohort-1-2": 70,
+            "cohort-2-1": 51,
+            "cohort-2-2": 72
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 31308.992,
+        "tokens": 9242,
+        "modelCalls": 4,
+        "toolCalls": 8,
+        "intermediateBytes": 654,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "stage": "workflows",
+      "taskId": "analytics-signup-fanout",
+      "strategy": "search",
+      "context": 16384,
+      "seed": 7,
+      "catalogSize": 25,
+      "order": 2,
+      "expected": {
+        "totals": {
+          "cohort-1-1": 69,
+          "cohort-1-2": 70,
+          "cohort-2-1": 51,
+          "cohort-2-2": 72
+        }
+      },
+      "4b": {
+        "archive": "../m5-business-study/breadth.zip",
+        "trialId": "trial-0024",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "totals": {
+            "cohort-1-1": 69,
+            "cohort-1-2": 70,
+            "cohort-2-1": 51,
+            "cohort-2-2": 72
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 34294.204,
+        "tokens": 6501,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 1276,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      },
+      "9b": {
+        "archive": "workflows.zip",
+        "trialId": "trial-0008",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "totals": {
+            "cohort-1-1": 69,
+            "cohort-1-2": 70,
+            "cohort-2-1": 51,
+            "cohort-2-2": 72
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 36843.546,
+        "tokens": 7034,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 1326,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "stage": "workflows",
+      "taskId": "analytics-activations-compact",
+      "strategy": "search",
+      "context": 16384,
+      "seed": 7,
+      "catalogSize": 25,
+      "order": 1,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 12,
+          "cohort-1-2": 6,
+          "cohort-2-1": 6,
+          "cohort-2-2": 12
+        }
+      },
+      "4b": {
+        "archive": "../m5-business-study/breadth.zip",
+        "trialId": "trial-0025",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "counts": {
+            "cohort-1-1": 11,
+            "cohort-1-2": 6,
+            "cohort-2-1": 6,
+            "cohort-2-2": 12
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 33399.987,
+        "tokens": 8357,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 8248,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      },
+      "9b": {
+        "archive": "workflows.zip",
+        "trialId": "trial-0009",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "counts": {
+            "cohort-1-1": 11,
+            "cohort-1-2": 6,
+            "cohort-2-1": 6,
+            "cohort-2-2": 12
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 64069.552,
+        "tokens": 8662,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 8248,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "stage": "workflows",
+      "taskId": "analytics-activations-compact",
+      "strategy": "code",
+      "context": 16384,
+      "seed": 7,
+      "catalogSize": 25,
+      "order": 2,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 12,
+          "cohort-1-2": 6,
+          "cohort-2-1": 6,
+          "cohort-2-2": 12
+        }
+      },
+      "4b": {
+        "archive": "../m5-business-study/breadth.zip",
+        "trialId": "trial-0026",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "counts": {
+            "cohort-1-1": 12,
+            "cohort-1-2": 6,
+            "cohort-2-1": 6,
+            "cohort-2-2": 12
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 13309.281,
+        "tokens": 5143,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 425,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      },
+      "9b": {
+        "archive": "workflows.zip",
+        "trialId": "trial-0010",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "counts": {
+            "cohort-1-1": 12,
+            "cohort-1-2": 6,
+            "cohort-2-1": 6,
+            "cohort-2-2": 12
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 21547.138,
+        "tokens": 5202,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 425,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "stage": "workflows",
+      "taskId": "analytics-activations-verbose",
+      "strategy": "code",
+      "context": 16384,
+      "seed": 7,
+      "catalogSize": 25,
+      "order": 1,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 12,
+          "cohort-1-2": 6,
+          "cohort-2-1": 6,
+          "cohort-2-2": 12
+        }
+      },
+      "4b": {
+        "archive": "../m5-business-study/breadth.zip",
+        "trialId": "trial-0027",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "counts": {
+            "cohort-1-1": 12,
+            "cohort-1-2": 6,
+            "cohort-2-1": 6,
+            "cohort-2-2": 12
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 8752.017,
+        "tokens": 5143,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 425,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      },
+      "9b": {
+        "archive": "workflows.zip",
+        "trialId": "trial-0011",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "counts": {
+            "cohort-1-1": 12,
+            "cohort-1-2": 6,
+            "cohort-2-1": 6,
+            "cohort-2-2": 12
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 15337.597,
+        "tokens": 5202,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 425,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "stage": "workflows",
+      "taskId": "analytics-activations-verbose",
+      "strategy": "search",
+      "context": 16384,
+      "seed": 7,
+      "catalogSize": 25,
+      "order": 2,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 12,
+          "cohort-1-2": 6,
+          "cohort-2-1": 6,
+          "cohort-2-2": 12
+        }
+      },
+      "4b": {
+        "archive": "../m5-business-study/breadth.zip",
+        "trialId": "trial-0028",
+        "exact": false,
+        "outcome": "context_overflow",
+        "failure": "Ollama /api/chat returned HTTP 400: {\"error\":\"request (26745 tokens) exceeds the available context size (16384 tokens), try increasing it\"}",
+        "timeoutStage": null,
+        "submitted": null,
+        "answerFormat": null,
+        "elapsedMs": 10354.351,
+        "tokens": null,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 142456,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      },
+      "9b": {
+        "archive": "workflows.zip",
+        "trialId": "trial-0012",
+        "exact": false,
+        "outcome": "context_overflow",
+        "failure": "Ollama /api/chat returned HTTP 400: {\"error\":\"request (26821 tokens) exceeds the available context size (16384 tokens), try increasing it\"}",
+        "timeoutStage": null,
+        "submitted": null,
+        "answerFormat": null,
+        "elapsedMs": 21400.515,
+        "tokens": null,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 142456,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "stage": "discovery",
+      "taskId": "commerce-stock-fanout",
+      "strategy": "search",
+      "context": 16384,
+      "seed": 7,
+      "catalogSize": 100,
+      "order": 1,
+      "expected": {
+        "available": {
+          "mug-blue": 26,
+          "tote-olive": 13
+        }
+      },
+      "4b": {
+        "archive": "../m5-business-study/catalog-control.zip",
+        "trialId": "trial-0001",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "available": {
+            "mug-blue": 0,
+            "tote-olive": 0
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 17558.686,
+        "tokens": 11001,
+        "modelCalls": 4,
+        "toolCalls": 2,
+        "intermediateBytes": 1296,
+        "requiredToolsNeverRevealed": [
+          "get_stock_level"
+        ],
+        "requiredToolsWithoutSuccess": [
+          "get_stock_level"
+        ],
+        "unexpectedToolSelections": 2,
+        "guestErrorCodes": {}
+      },
+      "9b": {
+        "archive": "discovery.zip",
+        "trialId": "trial-0001",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "available": {
+            "mug-blue": 22,
+            "tote-olive": 22
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 83937.233,
+        "tokens": 29894,
+        "modelCalls": 7,
+        "toolCalls": 4,
+        "intermediateBytes": 3498,
+        "requiredToolsNeverRevealed": [
+          "get_stock_level"
+        ],
+        "requiredToolsWithoutSuccess": [
+          "get_stock_level"
+        ],
+        "unexpectedToolSelections": 4,
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "stage": "discovery",
+      "taskId": "commerce-stock-fanout",
+      "strategy": "code",
+      "context": 16384,
+      "seed": 7,
+      "catalogSize": 100,
+      "order": 2,
+      "expected": {
+        "available": {
+          "mug-blue": 26,
+          "tote-olive": 13
+        }
+      },
+      "4b": {
+        "archive": "../m5-business-study/catalog-control.zip",
+        "trialId": "trial-0002",
+        "exact": false,
+        "outcome": "turn_budget",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": null,
+        "answerFormat": null,
+        "elapsedMs": 36355.753,
+        "tokens": 26783,
+        "modelCalls": 8,
+        "toolCalls": 4,
+        "intermediateBytes": 5148,
+        "requiredToolsNeverRevealed": [
+          "get_stock_level"
+        ],
+        "requiredToolsWithoutSuccess": [
+          "get_stock_level"
+        ],
+        "unexpectedToolSelections": 4,
+        "guestErrorCodes": {
+          "unspecified": 1
+        }
+      },
+      "9b": {
+        "archive": "discovery.zip",
+        "trialId": "trial-0002",
+        "exact": false,
+        "outcome": "incorrect_answer",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "available": {
+            "mug-blue-east": 10,
+            "tote-olive-west": 12
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 45203.051,
+        "tokens": 13003,
+        "modelCalls": 4,
+        "toolCalls": 2,
+        "intermediateBytes": 1228,
+        "requiredToolsNeverRevealed": [
+          "get_stock_level"
+        ],
+        "requiredToolsWithoutSuccess": [
+          "get_stock_level"
+        ],
+        "unexpectedToolSelections": 2,
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "stage": "context",
+      "taskId": "analytics-activations-compact",
+      "strategy": "search",
+      "context": 32768,
+      "seed": 42,
+      "catalogSize": 25,
+      "order": 1,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 6,
+          "cohort-1-2": 12,
+          "cohort-2-1": 6,
+          "cohort-2-2": 6
+        }
+      },
+      "4b": {
+        "archive": "../m5-business-study/context.zip",
+        "trialId": "trial-0005",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "counts": {
+            "cohort-1-1": 6,
+            "cohort-1-2": 12,
+            "cohort-2-1": 6,
+            "cohort-2-2": 6
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 33565.782,
+        "tokens": 7110,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 8234,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      },
+      "9b": {
+        "archive": "context.zip",
+        "trialId": "trial-0001",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "counts": {
+            "cohort-1-1": 6,
+            "cohort-1-2": 12,
+            "cohort-2-1": 6,
+            "cohort-2-2": 6
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 67755.0,
+        "tokens": 16576,
+        "modelCalls": 6,
+        "toolCalls": 4,
+        "intermediateBytes": 20588,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "stage": "context",
+      "taskId": "analytics-activations-compact",
+      "strategy": "code",
+      "context": 32768,
+      "seed": 42,
+      "catalogSize": 25,
+      "order": 2,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 6,
+          "cohort-1-2": 12,
+          "cohort-2-1": 6,
+          "cohort-2-2": 6
+        }
+      },
+      "4b": {
+        "archive": "../m5-business-study/context.zip",
+        "trialId": "trial-0006",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "counts": {
+            "cohort-1-1": 6,
+            "cohort-1-2": 12,
+            "cohort-2-1": 6,
+            "cohort-2-2": 6
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 12677.421,
+        "tokens": 3941,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 434,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      },
+      "9b": {
+        "archive": "context.zip",
+        "trialId": "trial-0002",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "counts": {
+            "cohort-1-1": 6,
+            "cohort-1-2": 12,
+            "cohort-2-1": 6,
+            "cohort-2-2": 6
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 23061.146,
+        "tokens": 4000,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 434,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "stage": "context",
+      "taskId": "analytics-activations-verbose",
+      "strategy": "code",
+      "context": 32768,
+      "seed": 42,
+      "catalogSize": 25,
+      "order": 1,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 6,
+          "cohort-1-2": 12,
+          "cohort-2-1": 6,
+          "cohort-2-2": 6
+        }
+      },
+      "4b": {
+        "archive": "../m5-business-study/context.zip",
+        "trialId": "trial-0007",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "counts": {
+            "cohort-1-1": 6,
+            "cohort-1-2": 12,
+            "cohort-2-1": 6,
+            "cohort-2-2": 6
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 9177.087,
+        "tokens": 3941,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 434,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      },
+      "9b": {
+        "archive": "context.zip",
+        "trialId": "trial-0003",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "counts": {
+            "cohort-1-1": 6,
+            "cohort-1-2": 12,
+            "cohort-2-1": 6,
+            "cohort-2-2": 6
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 16856.203,
+        "tokens": 4000,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 434,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      }
+    },
+    {
+      "stage": "context",
+      "taskId": "analytics-activations-verbose",
+      "strategy": "search",
+      "context": 32768,
+      "seed": 42,
+      "catalogSize": 25,
+      "order": 2,
+      "expected": {
+        "counts": {
+          "cohort-1-1": 6,
+          "cohort-1-2": 12,
+          "cohort-2-1": 6,
+          "cohort-2-2": 6
+        }
+      },
+      "4b": {
+        "archive": "../m5-business-study/context.zip",
+        "trialId": "trial-0008",
+        "exact": true,
+        "outcome": "exact",
+        "failure": null,
+        "timeoutStage": null,
+        "submitted": {
+          "counts": {
+            "cohort-1-1": 6,
+            "cohort-1-2": 12,
+            "cohort-2-1": 6,
+            "cohort-2-2": 6
+          }
+        },
+        "answerFormat": "native",
+        "elapsedMs": 78213.796,
+        "tokens": 28620,
+        "modelCalls": 3,
+        "toolCalls": 4,
+        "intermediateBytes": 142442,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      },
+      "9b": {
+        "archive": "context.zip",
+        "trialId": "trial-0004",
+        "exact": false,
+        "outcome": "timeout",
+        "failure": "The operation was aborted due to timeout",
+        "timeoutStage": "model",
+        "submitted": null,
+        "answerFormat": null,
+        "elapsedMs": 90008.509,
+        "tokens": null,
+        "modelCalls": 5,
+        "toolCalls": 3,
+        "intermediateBytes": 213842,
+        "requiredToolsNeverRevealed": [],
+        "requiredToolsWithoutSuccess": [],
+        "unexpectedToolSelections": 0,
+        "guestErrorCodes": {}
+      }
+    }
+  ]
+}

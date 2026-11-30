@@ -20,3 +20,5 @@ pnpm lab pilot experiments/m5-9b-context.json results/m5-9b-context
 ```
 
 [Ollama checkpoint and license](https://ollama.com/library/qwen3.5:9b-q4_K_M)
+
+The 18-attempt retest is complete. [Findings and recordings](../recordings/m5-9b-retest/README.md)
