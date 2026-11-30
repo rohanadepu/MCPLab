@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "label": "M5 Qwen3.5 9B rollout with 32K context",
+  "models": [
+    "qwen3.5:9b-q4_K_M"
+  ],
+  "strategies": [
+    "search",
+    "code"
+  ],
+  "tasks": [
+    "analytics-activations-compact",
+    "analytics-activations-verbose"
+  ],
+  "catalogSizes": [
+    25
+  ],
+  "seeds": [
+    42
+  ],
+  "repetitions": 1,
+  "context": 32768,
+  "maxOutput": 768,
+  "latencyMs": 0,
+  "schemaMode": "input-output"
+}

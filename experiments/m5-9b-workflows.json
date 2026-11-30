@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "label": "M5 Qwen3.5 9B workflow retest",
+  "models": [
+    "qwen3.5:9b-q4_K_M"
+  ],
+  "strategies": [
+    "search",
+    "code"
+  ],
+  "tasks": [
+    "commerce-stock-fanout",
+    "commerce-fulfillment-shortfall",
+    "commerce-order-status-audit",
+    "analytics-signup-fanout",
+    "analytics-activations-compact",
+    "analytics-activations-verbose"
+  ],
+  "catalogSizes": [
+    25
+  ],
+  "seeds": [
+    7
+  ],
+  "repetitions": 1,
+  "context": 16384,
+  "maxOutput": 768,
+  "latencyMs": 0,
+  "schemaMode": "input-output"
+}
