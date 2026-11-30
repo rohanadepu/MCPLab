@@ -2,6 +2,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import type { JSONObject, McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { makeFixtures } from "./fixtures.ts";
+import type { FixtureProfile } from "./fixtures.ts";
 
 export const domains = ["delivery", "observability"] as const;
 export type Domain = typeof domains[number];
@@ -36,8 +37,11 @@ function pageSchema<T extends z.ZodType>(item: T) {
   return z.object({ items: z.array(item), nextCursor: text.nullable() });
 }
 
-export function registerDomain(server: McpServer, domain: Domain, seed: number, latencyMs: number, fault?: Fault) {
-  const fixtures = makeFixtures(seed);
+export function registerDomain(
+  server: McpServer, domain: Domain, seed: number, latencyMs: number, fault?: Fault, profile: FixtureProfile = {},
+) {
+  const fixtures = makeFixtures(seed, profile);
+  const pageLimit = (limit = 3) => Math.min(limit, profile.pageCap ?? 10);
   let pendingFault = fault === "list_incidents_once";
   function register<Input extends z.ZodType>(
     name: string, description: string, inputSchema: Input, outputSchema: z.ZodType,
@@ -85,7 +89,7 @@ export function registerDomain(server: McpServer, domain: Domain, seed: number, 
       ...queryPage,
     }), pageSchema(issue), ({ repositoryId, status, severity, cursor, limit }) => page(
       fixtures.issues.filter(item => (!repositoryId || item.repositoryId === repositoryId)
-        && (!status || item.status === status) && (!severity || item.severity === severity)), cursor, limit,
+        && (!status || item.status === status) && (!severity || item.severity === severity)), cursor, pageLimit(limit),
     ));
 
     register("get_issue", "Retrieve a single repository issue by exact issue ID.", z.strictObject({
@@ -103,7 +107,7 @@ export function registerDomain(server: McpServer, domain: Domain, seed: number, 
     ...queryPage,
   }), pageSchema(deployment), ({ service, status, from, to, cursor, limit }) => page(
     fixtures.deployments.filter(item => (!service || item.service === service) && (!status || item.status === status)
-      && (!from || item.date >= from) && (!to || item.date <= to)), cursor, limit,
+      && (!from || item.date >= from) && (!to || item.date <= to)), cursor, pageLimit(limit),
   ));
 
   register("list_services", "List service names and the IDs of their source repositories.", z.strictObject({}),
@@ -115,7 +119,7 @@ export function registerDomain(server: McpServer, domain: Domain, seed: number, 
     service: serviceName.optional(), from: date.optional(), to: date.optional(), ...queryPage,
   }), pageSchema(incident), ({ service, from, to, cursor, limit }) => page(
     fixtures.incidents.filter(item => (!service || item.service === service)
-      && (!from || item.date >= from) && (!to || item.date <= to)), cursor, limit,
+      && (!from || item.date >= from) && (!to || item.date <= to)), cursor, pageLimit(limit),
   ));
 
   register("list_incident_events", "Read diagnostic events and error signatures for one incident.", z.strictObject({

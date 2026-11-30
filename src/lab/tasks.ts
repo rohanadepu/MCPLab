@@ -1,21 +1,8 @@
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { evaluationDate, makeFixtures } from "../mcp/fixtures.ts";
-import type { Fault } from "../mcp/domain-tools.ts";
-
-type Fixtures = ReturnType<typeof makeFixtures>;
-
-function task<Shape extends z.ZodObject>(options: {
-  instruction: string;
-  level: number;
-  capabilities: string[];
-  requiredTools: string[];
-  schema: Shape;
-  solve: (data: Fixtures) => z.output<Shape>;
-  fault?: Fault;
-}) {
-  return options;
-}
+import { task } from "./task-definition.ts";
+import { scenarios } from "./scenarios.ts";
 
 const deploymentStatus = z.enum(["failed", "succeeded"]);
 const service = z.string().min(1);
@@ -28,6 +15,7 @@ function elapsedDays(first: string, second: string) {
 
 export const tasks = {
   "deployment-status": task({
+    title: "Deployment status", family: "Lookup",
     instruction: "Find the status of deployment dep-1-3. Report its status.",
     level: 1,
     capabilities: ["lookup"],
@@ -36,6 +24,7 @@ export const tasks = {
     solve: data => ({ status: deploymentStatus.parse(data.deployments.find(item => item.id === "dep-1-3")?.status) }),
   }),
   "release-commits": task({
+    title: "Release and commit lookup", family: "Dependencies",
     instruction: "Find the latest release for repository repo-1. Report its version and all associated commit IDs.",
     level: 2,
     capabilities: ["dependent_calls"],
@@ -54,6 +43,7 @@ export const tasks = {
     },
   }),
   "failed-deployments": task({
+    title: "Failed deployments by service", family: "Pagination",
     instruction: `Find all failed deployments from ${lookupStart} through ${evaluationDate} inclusive. Use the deployment listing with a page size of 2 and follow every nextCursor. Return counts by service. Include only services with a failure.`,
     level: 3,
     capabilities: ["pagination", "filtering", "aggregation"],
@@ -71,6 +61,7 @@ export const tasks = {
     },
   }),
   "critical-issue-triage": task({
+    title: "Critical issue triage", family: "Recovery",
     instruction: `Find every repository with an open critical issue. For its service, get the latest deployment status and count incidents from ${lookupStart} through ${evaluationDate} inclusive. Return rows ranked by incident count descending, breaking ties by repository ID ascending. If a call reports a temporary error, retry it.`,
     level: 4,
     capabilities: ["join", "parallel_calls", "retry", "ranking"],
@@ -100,6 +91,7 @@ export const tasks = {
     },
   }),
   "recurring-timeouts": task({
+    title: "Recurring incident timeouts", family: "Joins and aggregation",
     instruction: `Find services with downstream_timeout in diagnostic events for at least two distinct incidents dated 2026-11-26 through ${evaluationDate}, inclusive. For each candidate service only, check whether it had a failed deployment one or two calendar days before any of those matching incidents. Return just the names of services that satisfy both conditions.`,
     level: 5,
     capabilities: ["large_intermediate_results", "parallel_calls", "conditional_calls", "time_correlation"],
@@ -119,9 +111,19 @@ export const tasks = {
       return { services };
     },
   }),
+  ...scenarios,
 } as const;
 
 export type TaskId = keyof typeof tasks;
+
+function sameValue(actual: unknown, expected: unknown) {
+  if (Array.isArray(actual) && Array.isArray(expected)
+    && actual.every(value => typeof value === "string") && expected.every(value => typeof value === "string")) {
+    const values = new Set(actual);
+    return actual.length === expected.length && expected.every(value => values.has(value));
+  }
+  return isDeepStrictEqual(actual, expected);
+}
 
 function compareFields(actual: unknown, expected: unknown): [matches: number, total: number] {
   if (Array.isArray(actual) && Array.isArray(expected)) {
@@ -135,7 +137,7 @@ function compareFields(actual: unknown, expected: unknown): [matches: number, to
   if (actual && expected && typeof actual === "object" && typeof expected === "object") {
     const keys = new Set([...Object.keys(actual), ...Object.keys(expected)]);
     let matches = 0;
-    for (const key of keys) if (isDeepStrictEqual(Reflect.get(actual, key), Reflect.get(expected, key))) matches++;
+    for (const key of keys) if (sameValue(Reflect.get(actual, key), Reflect.get(expected, key))) matches++;
     return keys.size ? [matches, keys.size] : [1, 1];
   }
   return [Number(isDeepStrictEqual(actual, expected)), 1];
@@ -143,12 +145,10 @@ function compareFields(actual: unknown, expected: unknown): [matches: number, to
 
 export function evaluate(taskId: TaskId, seed: number, submitted: unknown) {
   const selected = tasks[taskId];
-  const expected = selected.solve(makeFixtures(seed));
+  const expected = selected.solve(makeFixtures(seed, selected.fixture));
   const parsed = selected.schema.safeParse(submitted);
   if (!parsed.success) return { expected, formatValid: false, exact: false, partial: 0 };
   const answer = parsed.data;
-  if ("commitIds" in answer) answer.commitIds.sort();
-  if ("services" in answer) answer.services.sort();
   const [matches, total] = Object.entries(expected).reduce(([hits, units], [key, value]) => {
     const [matched, available] = compareFields(Reflect.get(answer, key), value);
     return [hits + matched, units + available];

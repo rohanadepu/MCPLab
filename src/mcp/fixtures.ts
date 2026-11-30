@@ -1,7 +1,23 @@
-export const datasetVersion = "delivery-observability-v2";
+export const datasetVersion = "delivery-observability-v3";
 export const evaluationDate = "2026-11-29";
 
-export function makeFixtures(seed: number) {
+export const payloadProfiles = ["standard", "compact", "verbose"] as const;
+export type FixtureProfile = { payload?: typeof payloadProfiles[number]; pageCap?: number };
+
+const diagnosticDetails = [
+  "A worker recorded the measured queue delay before dispatch and the deadline assigned to the operation.",
+  "The telemetry exporter stored request dimensions for the service and redacted identifying information.",
+  "The load balancer recorded the route selected from its active upstream pool and retained its timing.",
+  "The collector confirmed the sampling interval and recorded the aggregation bucket for later comparison.",
+  "Service ownership and release metadata were joined from the synthetic operational registry.",
+  "The monitoring pipeline assigned the event to its ingest shard using the incident's stable key.",
+  "The trace contains the duration of each cleanup and response stage after the upstream request returned.",
+  "The collector persisted the regional service health observation alongside the associated trace record.",
+  "The aggregation job confirmed the event ordering using the monotonic clock recorded at the source.",
+  "Operations retained this record with its measurement window and the reporting interval for the service.",
+];
+
+export function makeFixtures(seed: number, profile: FixtureProfile = {}) {
   if (!Number.isSafeInteger(seed) || seed < 0 || seed > 2 ** 32 - 1) {
     throw new Error("Seed must be an unsigned 32-bit integer");
   }
@@ -54,15 +70,18 @@ export function makeFixtures(seed: number) {
     const recurringTimeout = incident.service === "checkout"
       || (incident.service === "catalog" && seed % 2 === 1)
       || (incident.service === "identity" && seed % 3 === 1);
-    return Array.from({ length: relevantDate ? 24 : 8 }, (_, eventIndex) => ({
-      incidentId: incident.id,
-      signature: eventIndex < 4 && relevantDate && recurringTimeout
+    return Array.from({ length: relevantDate ? 24 : 8 }, (_, eventIndex) => {
+      const signature = eventIndex < 4 && relevantDate && recurringTimeout
         ? "downstream_timeout"
-        : ["request_aborted", "queue_delay", "upstream_reset"][nextInt(3)],
-      message: `Diagnostic sample ${eventIndex + 1} for ${incident.service}. Trace ${nextInt(1_000_000)}. `
-        + "The service recorded the request duration, queue depth, upstream response state, and worker health at collection time. "
-        + "The collector sampled the request path and confirmed that the event could be correlated with release and deployment logs.",
-    }));
+        : ["request_aborted", "queue_delay", "upstream_reset"][nextInt(3)];
+      const sample = `Diagnostic sample ${eventIndex + 1} for ${incident.service}. Trace ${nextInt(1_000_000)}. `;
+      const basic = "The service recorded the request duration, queue depth, upstream response state, and worker health at collection time. "
+        + "The collector sampled the request path and confirmed that the event could be correlated with release and deployment logs.";
+      const verbose = profile.payload === "verbose"
+        ? diagnosticDetails.map((detail, i) => ` Segment ${eventIndex + 1}.${i + 1} (${incident.service}). ${detail}`).join("") : "";
+      const message = profile.payload === "compact" ? sample.trim() : sample + basic + verbose;
+      return { incidentId: incident.id, signature, message };
+    });
   });
 
   return { services, repositories, releases, commits, issues, deployments, incidents, events };

@@ -153,7 +153,7 @@ export async function runEpisode(
   try {
     for (const domain of domains) {
       await observe("mcp", "tools/list", { domain }, async () => {
-        const client = await connectDomain(domain, seed, latencyMs, catalogSize, task.fault, signal);
+        const client = await connectDomain(domain, seed, latencyMs, catalogSize, task.fault, signal, task.fixture);
         clients.push(client);
         const { tools } = await client.listTools(undefined, { signal });
         for (const tool of tools) {
@@ -250,7 +250,7 @@ export async function runEpisode(
   }
 
   return {
-    taskId, instruction: task.instruction, level: task.level,
+    taskId, title: task.title, family: task.family, instruction: task.instruction, level: task.level, fixture: task.fixture,
     capabilities: task.capabilities, requiredTools: task.requiredTools, fault: task.fault,
     strategy, seed, latencyMs, datasetVersion, evaluationDate,
     catalogSize, loadedCatalogSize: catalog.length, catalogSeed, catalogOrderSha256, schemaMode,
