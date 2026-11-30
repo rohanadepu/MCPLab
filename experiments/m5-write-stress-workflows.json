@@ -1,0 +1,54 @@
+{
+  "checkpoint": "qwen3.5:9b-q4_K_M",
+  "context": 32768,
+  "maxOutput": 768,
+  "arms": [
+    "adaptive",
+    "adaptive-v3",
+    "openclaw-search"
+  ],
+  "cases": [
+    {
+      "task": "support-stale-close",
+      "catalogSize": 25,
+      "seed": 62,
+      "schemaMode": "input-output",
+      "promptStyle": "packet"
+    },
+    {
+      "task": "support-promoted-draft",
+      "catalogSize": 10,
+      "seed": 62,
+      "schemaMode": "input-output",
+      "promptStyle": "brief"
+    },
+    {
+      "task": "support-comment-retry",
+      "catalogSize": 25,
+      "seed": 105,
+      "schemaMode": "input-output",
+      "promptStyle": "brief"
+    },
+    {
+      "task": "support-close-approved-strict",
+      "catalogSize": 25,
+      "seed": 62,
+      "schemaMode": "input-output",
+      "promptStyle": "packet"
+    },
+    {
+      "task": "support-close-comment-batch",
+      "catalogSize": 25,
+      "seed": 19,
+      "schemaMode": "input-output",
+      "promptStyle": "packet"
+    },
+    {
+      "task": "support-resume-batch",
+      "catalogSize": 100,
+      "seed": 220,
+      "schemaMode": "input-output",
+      "promptStyle": "packet"
+    }
+  ]
+}
