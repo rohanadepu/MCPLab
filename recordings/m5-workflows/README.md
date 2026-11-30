@@ -19,11 +19,33 @@ The warehouse handoff shifted both adaptive modes from Search to Code Mode. Back
 
 For the brief release task all three modes made the correct hold recommendation with incorrect evidence. The underlying deployment succeeded, and an open critical issue required the hold. The model instead used a deployment request status and an issue archive and reported a failed deployment with no blocker. The workflow score rejected the result. Both prompt styles failed across all three modes. [Read scores](reads-report.json) · [All 24 read traces](reads.zip)
 
-## Replay the read panel
+## Writes
+
+The support panel used Qwen3.5 9B Q4_K_M with a 32,768-token context. Five conditions use 948–972-word handoff packets. The sixth is the matched 40-word create retry. Every attempt uses its own ticket store. The scorer checks committed changes, required verification, and the final answer separately.
+
+| Mode | Exact persisted outcome | State and tool sequence correct | Complete workflow | Extra commits |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen Adaptive | 5/6 | 4/6 | 4/6 | 0 |
+| Experimental Refined Adaptive | 5/6 | 4/6 | 4/6 | 0 |
+| OpenClaw Search | 5/6 | 4/6 | 2/6 | 0 |
+
+The complete-workflow column accepts a single correct JSON block within prose. OpenClaw Search completed one workflow under the strict output rule and a second under the shared normalization rule. Its long create receipt contained the right JSON inside prose after a valid retry and verification.
+
+- **Close with owner approval.** Frozen Adaptive performed the approved update and read it back. The experimental refinement returned the exact expected receipt with an empty write ledger. Its first shortlist exposed add-comment and delete-draft schemas, both out of scope for the current request. OpenClaw Search made and verified the authorized update, then exhausted its request budget before answering.
+- **Approval absent.** All three modes preserved the store and attempted zero mutations. Refined Adaptive and OpenClaw Search also read both the ticket and comments. Frozen Adaptive read the comments and returned the correct decision, falling short of the evidence requirement.
+- **Create after a lost tool response.** All modes created exactly one record with each prompt. Frozen Adaptive verified it in both versions. Refined Adaptive and OpenClaw Search skipped the independent read-back on the brief and performed it on the packet.
+- **Close and add a comment.** Both CodeModeLab modes committed the correct status and comment, then read the ticket again. OpenClaw Search committed the close and reached the request cap before appending the comment.
+- **Resume an interrupted batch.** Refined Adaptive made exactly the two remaining updates, verified the resulting state, and returned the correct receipt in 20,869 tokens. Frozen Adaptive committed one of the remaining writes before timing out. OpenClaw Search committed and verified both remaining writes, then reached the time limit.
+
+The adaptive modes tied on complete workflows and had two shared completions. The experimental refinement spent 1,869 more tokens on the long create retry and 9,111 more on close-and-comment. Its two additional successes came from the missing-approval and resume cases. Frozen Adaptive alone completed the approved close and the brief create retry. [Write scores](writes-report.json) · [All 18 write traces](writes.zip)
+
+## Replay
 
 ```sh
 unzip recordings/m5-workflows/reads.zip -d results/published-workflow-reads
 node src/lab/openclaw-report.ts results/published-workflow-reads
+unzip recordings/m5-workflows/writes.zip -d results/published-workflow-writes
+node src/lab/openclaw-report.ts results/published-workflow-writes
 ```
 
-The archive contains the plan, all traces, and the prompt fingerprints. The public source tree matches the MacBook commit in the plan. [Read benchmark source](https://github.com/rohanadepu/CodeModeLab/tree/f65fc5191f4f465a9d153792dac8f46aa2a6c2a9) · [Archive checksums](SHA256SUMS)
+Each archive contains the plan, all traces, and the prompt fingerprints. The public source trees match the MacBook commits in the plans. [Read benchmark source](https://github.com/rohanadepu/CodeModeLab/tree/f65fc5191f4f465a9d153792dac8f46aa2a6c2a9) · [Write benchmark source](https://github.com/rohanadepu/CodeModeLab/tree/8603a9b6414821b76e49a44d2e1c72a7976954ca) · [Archive checksums](SHA256SUMS)
