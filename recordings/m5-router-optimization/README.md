@@ -1,6 +1,6 @@
 # Adaptive router token study
 
-The MacBook ran matched MCP trials with Qwen3.5 4B Q4_K_M for reads and Qwen3.5 9B Q4_K_M for writes. Each attempt had a 16,384-token context, a 768-token response limit, eight model requests, and 90 seconds. The frozen router, fixed modes, and candidate used the same tool broker, scoring, seeds, and per-panel catalog settings.
+The MacBook ran 135 MCP trials with Qwen3.5 4B Q4_K_M for reads and Qwen3.5 9B Q4_K_M for writes. Each attempt had a 16,384-token context, a 768-token response limit, eight model requests, and 90 seconds. The frozen router, fixed modes, and candidates used the same tool broker, scoring, seeds, and per-panel catalog settings.
 
 ## The release-lookup gap
 
@@ -66,6 +66,10 @@ The warm passes estimate different cache reuse. The median paired uncached input
 
 The CLI uses the refined policy on catalogs whose permitted tools are all annotated as read-only. It keeps the frozen policy on catalogs with writable tools or missing read-only annotations. [20 refined read traces](refined.zip) · [Refined read scores](refined-report.json) · [Matched comparison data](refined-read-comparison.json)
 
+## Refined write control
+
+The refined policy matched the first shortlist at 2/4 exact write states, 1/4 complete workflows, and zero extra commits. It completed the versioned close and comment in 13,671 tokens, compared with 15,657 for the first shortlist. The create case again made the correct record and omitted the read-back. Both interrupted batch resumes reached the time limit without making the remaining writes. This is why the CLI promotion covers read-only catalogs. [Four refined write traces](refined-writes.zip) · [Write scores](refined-writes-report.json)
+
 ## Reproduction
 
 Each archive contains its frozen plan and all traces. Model usage comes from Ollama. Total tokens include cached input. Reports provide cached input and uncached input plus generated output separately. The latter estimates work left after prefix reuse and excludes some costs of servicing cached requests. Warm comparisons can reuse a prompt prefix across neighboring arms. The cache-reset protocol unloads each trial's checkpoint before warming it back up, then permits prefix reuse within that trial. Trials ran serially. Repository checks ran briefly during the study, so elapsed times are descriptive.
@@ -75,4 +79,4 @@ unzip recordings/m5-router-optimization/breadth.zip -d results/published-router-
 node src/lab/openclaw-report.ts results/published-router-breadth
 ```
 
-The plan records the MacBook commit and routing source digest. The GitHub mirrors store matching source trees. [Initial shortlist and replay source](https://github.com/rohanadepu/CodeModeLab/tree/6aa026277d951763e0879e288f965d399a15b79c) · [Expanded scenario source](https://github.com/rohanadepu/CodeModeLab/tree/834c8abbd0afc260e218ab11ddbd443c59af0ed0) · [Refinement and cache-reset source](https://github.com/rohanadepu/CodeModeLab/tree/3b2a1b6cd8257e231f23d1423976def99221cfa5) · [Archive checksums](SHA256SUMS)
+The plan records the MacBook commit and routing source digest. The GitHub mirrors store matching source trees. [Initial shortlist and replay source](https://github.com/rohanadepu/CodeModeLab/tree/6aa026277d951763e0879e288f965d399a15b79c) · [Expanded scenario source](https://github.com/rohanadepu/CodeModeLab/tree/834c8abbd0afc260e218ab11ddbd443c59af0ed0) · [Refinement and cache-reset source](https://github.com/rohanadepu/CodeModeLab/tree/3b2a1b6cd8257e231f23d1423976def99221cfa5) · [Refined write source](https://github.com/rohanadepu/CodeModeLab/tree/f137854f06aadd0f48982fd81e0de45403aa9ae1) · [Archive checksums](SHA256SUMS)
