@@ -1,0 +1,1909 @@
+{
+  "formatVersion": 1,
+  "measuredOn": {
+    "cpu": "Apple M5",
+    "cores": 10,
+    "totalMemoryBytes": 25769803776,
+    "platform": "darwin",
+    "arch": "arm64",
+    "kernel": "27.0.0",
+    "node": "v24.22.3"
+  },
+  "runs": {
+    "original": {
+      "config": {
+        "version": 1,
+        "label": "Search and JavaScript matched controls",
+        "models": [
+          "qwen3.5:4b-q4_K_M"
+        ],
+        "tasks": [
+          "release-commits",
+          "release-commits-independent",
+          "deployment-pages-wide",
+          "deployment-pages-narrow",
+          "event-rollup-compact",
+          "event-rollup-verbose",
+          "incident-lookup-clean",
+          "incident-lookup-retry"
+        ],
+        "catalogSizes": [
+          10
+        ],
+        "seeds": [
+          7
+        ],
+        "repetitions": 1,
+        "context": 16384,
+        "maxOutput": 768,
+        "latencyMs": 0,
+        "schemaMode": "input-output",
+        "strategies": [
+          "search",
+          "code"
+        ]
+      },
+      "source": {
+        "commit": "7d16856b75c64898fc2e7f858aa26cf2dfd14c45",
+        "dirty": false
+      },
+      "archive": "original-controls.zip",
+      "score": {
+        "pairs": 8,
+        "searchExact": 5,
+        "codeExact": 3,
+        "bothExact": 2,
+        "searchOnly": 3,
+        "codeOnly": 1,
+        "neither": 2
+      },
+      "bothExactSearchMinusCode": {
+        "elapsedMs": {
+          "n": 2,
+          "median": 4974
+        },
+        "tokens": {
+          "n": 2,
+          "median": -1893
+        },
+        "modelCalls": {
+          "n": 2,
+          "median": -2
+        },
+        "toolCalls": {
+          "n": 2,
+          "median": -3
+        }
+      },
+      "cases": [
+        {
+          "task": "release-commits",
+          "family": "Dependencies",
+          "search": {
+            "id": "trial-0001",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "elapsedMs": 13910,
+            "tokens": 6064,
+            "modelCalls": 4,
+            "toolCalls": 2,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "code": {
+            "id": "trial-0002",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "elapsedMs": 17713,
+            "tokens": 11896,
+            "modelCalls": 7,
+            "toolCalls": 4,
+            "sandboxErrors": 2,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        },
+        {
+          "task": "release-commits-independent",
+          "family": "Dependencies",
+          "code": {
+            "id": "trial-0003",
+            "exact": false,
+            "partial": 0,
+            "outcome": "turn_budget",
+            "elapsedMs": 19473,
+            "tokens": 14409,
+            "modelCalls": 8,
+            "toolCalls": 7,
+            "sandboxErrors": 7,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "search": {
+            "id": "trial-0004",
+            "exact": false,
+            "partial": 0,
+            "outcome": "unstructured_answer",
+            "elapsedMs": 11958,
+            "tokens": 4532,
+            "modelCalls": 3,
+            "toolCalls": 2,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        },
+        {
+          "task": "deployment-pages-wide",
+          "family": "Pagination",
+          "search": {
+            "id": "trial-0005",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "elapsedMs": 26907,
+            "tokens": 10943,
+            "modelCalls": 4,
+            "toolCalls": 2,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "code": {
+            "id": "trial-0006",
+            "exact": false,
+            "partial": 0,
+            "outcome": "turn_budget",
+            "elapsedMs": 72478,
+            "tokens": 27316,
+            "modelCalls": 8,
+            "toolCalls": 7,
+            "sandboxErrors": 7,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        },
+        {
+          "task": "deployment-pages-narrow",
+          "family": "Pagination",
+          "code": {
+            "id": "trial-0007",
+            "exact": false,
+            "partial": 0,
+            "outcome": "turn_budget",
+            "elapsedMs": 67254,
+            "tokens": 27316,
+            "modelCalls": 8,
+            "toolCalls": 7,
+            "sandboxErrors": 7,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "search": {
+            "id": "trial-0008",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "elapsedMs": 23840,
+            "tokens": 18176,
+            "modelCalls": 6,
+            "toolCalls": 4,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        },
+        {
+          "task": "event-rollup-compact",
+          "family": "Payload pressure",
+          "search": {
+            "id": "trial-0009",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "elapsedMs": 33331,
+            "tokens": 8705,
+            "modelCalls": 3,
+            "toolCalls": 4,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "code": {
+            "id": "trial-0010",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "elapsedMs": 19580,
+            "tokens": 6659,
+            "modelCalls": 4,
+            "toolCalls": 8,
+            "sandboxErrors": 1,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        },
+        {
+          "task": "event-rollup-verbose",
+          "family": "Payload pressure",
+          "code": {
+            "id": "trial-0011",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "elapsedMs": 16553,
+            "tokens": 6659,
+            "modelCalls": 4,
+            "toolCalls": 8,
+            "sandboxErrors": 1,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "search": {
+            "id": "trial-0012",
+            "exact": false,
+            "partial": 0,
+            "outcome": "context_overflow",
+            "elapsedMs": 11212,
+            "tokens": null,
+            "modelCalls": 3,
+            "toolCalls": 4,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        },
+        {
+          "task": "incident-lookup-clean",
+          "family": "Recovery",
+          "search": {
+            "id": "trial-0013",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "elapsedMs": 15099,
+            "tokens": 6723,
+            "modelCalls": 3,
+            "toolCalls": 1,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "code": {
+            "id": "trial-0014",
+            "exact": false,
+            "partial": 0,
+            "outcome": "turn_budget",
+            "elapsedMs": 32449,
+            "tokens": 23162,
+            "modelCalls": 8,
+            "toolCalls": 6,
+            "sandboxErrors": 6,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        },
+        {
+          "task": "incident-lookup-retry",
+          "family": "Recovery",
+          "code": {
+            "id": "trial-0015",
+            "exact": false,
+            "partial": 0,
+            "outcome": "turn_budget",
+            "elapsedMs": 22467,
+            "tokens": 22935,
+            "modelCalls": 8,
+            "toolCalls": 6,
+            "sandboxErrors": 6,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": true,
+            "faultRecovered": true
+          },
+          "search": {
+            "id": "trial-0016",
+            "exact": false,
+            "partial": 0,
+            "outcome": "unstructured_answer",
+            "elapsedMs": 11709,
+            "tokens": 9878,
+            "modelCalls": 4,
+            "toolCalls": 2,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": true,
+            "faultRecovered": true
+          }
+        }
+      ]
+    },
+    "repaired": {
+      "config": {
+        "version": 1,
+        "label": "Search and JavaScript matched controls",
+        "models": [
+          "qwen3.5:4b-q4_K_M"
+        ],
+        "tasks": [
+          "release-commits",
+          "release-commits-independent",
+          "deployment-pages-wide",
+          "deployment-pages-narrow",
+          "event-rollup-compact",
+          "event-rollup-verbose",
+          "incident-lookup-clean",
+          "incident-lookup-retry"
+        ],
+        "catalogSizes": [
+          10
+        ],
+        "seeds": [
+          7
+        ],
+        "repetitions": 1,
+        "context": 16384,
+        "maxOutput": 768,
+        "latencyMs": 0,
+        "schemaMode": "input-output",
+        "strategies": [
+          "search",
+          "code"
+        ]
+      },
+      "source": {
+        "commit": "7deaeea7d69f81a464eac57f0f82a088de78e066",
+        "dirty": false
+      },
+      "archive": "repaired-controls.zip",
+      "score": {
+        "pairs": 8,
+        "searchExact": 7,
+        "codeExact": 7,
+        "bothExact": 6,
+        "searchOnly": 1,
+        "codeOnly": 1,
+        "neither": 0
+      },
+      "bothExactSearchMinusCode": {
+        "elapsedMs": {
+          "n": 6,
+          "median": -5258
+        },
+        "tokens": {
+          "n": 6,
+          "median": -1625
+        },
+        "modelCalls": {
+          "n": 6,
+          "median": 0
+        },
+        "toolCalls": {
+          "n": 6,
+          "median": 0
+        }
+      },
+      "cases": [
+        {
+          "task": "release-commits",
+          "family": "Dependencies",
+          "search": {
+            "id": "trial-0001",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "native",
+            "elapsedMs": 9465,
+            "tokens": 6064,
+            "modelCalls": 4,
+            "toolCalls": 2,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "code": {
+            "id": "trial-0002",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "native",
+            "elapsedMs": 10616,
+            "tokens": 7865,
+            "modelCalls": 5,
+            "toolCalls": 3,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        },
+        {
+          "task": "release-commits-independent",
+          "family": "Dependencies",
+          "code": {
+            "id": "trial-0003",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "native",
+            "elapsedMs": 9539,
+            "tokens": 6282,
+            "modelCalls": 4,
+            "toolCalls": 2,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "search": {
+            "id": "trial-0004",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "reformatted",
+            "elapsedMs": 10507,
+            "tokens": 4833,
+            "modelCalls": 4,
+            "toolCalls": 2,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 1,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        },
+        {
+          "task": "deployment-pages-wide",
+          "family": "Pagination",
+          "search": {
+            "id": "trial-0005",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "native",
+            "elapsedMs": 19455,
+            "tokens": 10943,
+            "modelCalls": 4,
+            "toolCalls": 2,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "code": {
+            "id": "trial-0006",
+            "exact": false,
+            "partial": 0,
+            "outcome": "turn_budget",
+            "elapsedMs": 67565,
+            "tokens": 31141,
+            "modelCalls": 8,
+            "toolCalls": 10,
+            "sandboxErrors": 2,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        },
+        {
+          "task": "deployment-pages-narrow",
+          "family": "Pagination",
+          "code": {
+            "id": "trial-0007",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "native",
+            "elapsedMs": 28658,
+            "tokens": 15156,
+            "modelCalls": 5,
+            "toolCalls": 8,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "search": {
+            "id": "trial-0008",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "native",
+            "elapsedMs": 19293,
+            "tokens": 18176,
+            "modelCalls": 6,
+            "toolCalls": 4,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        },
+        {
+          "task": "event-rollup-compact",
+          "family": "Payload pressure",
+          "search": {
+            "id": "trial-0009",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "native",
+            "elapsedMs": 26616,
+            "tokens": 8705,
+            "modelCalls": 3,
+            "toolCalls": 4,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "code": {
+            "id": "trial-0010",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "native",
+            "elapsedMs": 11901,
+            "tokens": 4503,
+            "modelCalls": 3,
+            "toolCalls": 4,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        },
+        {
+          "task": "event-rollup-verbose",
+          "family": "Payload pressure",
+          "code": {
+            "id": "trial-0011",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "native",
+            "elapsedMs": 9474,
+            "tokens": 4503,
+            "modelCalls": 3,
+            "toolCalls": 4,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "search": {
+            "id": "trial-0012",
+            "exact": false,
+            "partial": 0,
+            "outcome": "context_overflow",
+            "elapsedMs": 8789,
+            "tokens": null,
+            "modelCalls": 3,
+            "toolCalls": 4,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        },
+        {
+          "task": "incident-lookup-clean",
+          "family": "Recovery",
+          "search": {
+            "id": "trial-0013",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "native",
+            "elapsedMs": 11829,
+            "tokens": 6723,
+            "modelCalls": 3,
+            "toolCalls": 1,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "code": {
+            "id": "trial-0014",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "native",
+            "elapsedMs": 22730,
+            "tokens": 10214,
+            "modelCalls": 4,
+            "toolCalls": 1,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        },
+        {
+          "task": "incident-lookup-retry",
+          "family": "Recovery",
+          "code": {
+            "id": "trial-0015",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "native",
+            "elapsedMs": 26040,
+            "tokens": 14093,
+            "modelCalls": 5,
+            "toolCalls": 2,
+            "sandboxErrors": 1,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": true,
+            "faultRecovered": true
+          },
+          "search": {
+            "id": "trial-0016",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "reformatted",
+            "elapsedMs": 10336,
+            "tokens": 10125,
+            "modelCalls": 5,
+            "toolCalls": 2,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 1,
+            "repeatedResults": 0,
+            "faultEncountered": true,
+            "faultRecovered": true
+          }
+        }
+      ]
+    },
+    "pagination": {
+      "config": {
+        "version": 1,
+        "label": "M5 pagination argument-feedback retest",
+        "models": [
+          "qwen3.5:4b-q4_K_M"
+        ],
+        "tasks": [
+          "failed-deployments"
+        ],
+        "catalogSizes": [
+          10
+        ],
+        "seeds": [
+          42
+        ],
+        "repetitions": 1,
+        "context": 16384,
+        "maxOutput": 768,
+        "latencyMs": 0,
+        "schemaMode": "input-output",
+        "strategies": [
+          "search",
+          "code"
+        ]
+      },
+      "source": {
+        "commit": "7deaeea7d69f81a464eac57f0f82a088de78e066",
+        "dirty": false
+      },
+      "archive": "pagination-retest.zip",
+      "score": {
+        "pairs": 1,
+        "searchExact": 1,
+        "codeExact": 1,
+        "bothExact": 1,
+        "searchOnly": 0,
+        "codeOnly": 0,
+        "neither": 0
+      },
+      "bothExactSearchMinusCode": {
+        "elapsedMs": {
+          "n": 1,
+          "median": 824
+        },
+        "tokens": {
+          "n": 1,
+          "median": 6946
+        },
+        "modelCalls": {
+          "n": 1,
+          "median": 2
+        },
+        "toolCalls": {
+          "n": 1,
+          "median": -1
+        }
+      },
+      "cases": [
+        {
+          "task": "failed-deployments",
+          "family": "Pagination",
+          "search": {
+            "id": "trial-0001",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "native",
+            "elapsedMs": 24615,
+            "tokens": 17340,
+            "modelCalls": 6,
+            "toolCalls": 4,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "code": {
+            "id": "trial-0002",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "native",
+            "elapsedMs": 23791,
+            "tokens": 10394,
+            "modelCalls": 4,
+            "toolCalls": 5,
+            "sandboxErrors": 1,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        }
+      ]
+    },
+    "delayed": {
+      "config": {
+        "version": 1,
+        "label": "M5 dependency control at 150 ms per API call",
+        "models": [
+          "qwen3.5:4b-q4_K_M"
+        ],
+        "tasks": [
+          "release-commits",
+          "release-commits-independent"
+        ],
+        "catalogSizes": [
+          10
+        ],
+        "seeds": [
+          7
+        ],
+        "repetitions": 1,
+        "context": 16384,
+        "maxOutput": 768,
+        "latencyMs": 150,
+        "schemaMode": "input-output",
+        "strategies": [
+          "search",
+          "code"
+        ]
+      },
+      "source": {
+        "commit": "7deaeea7d69f81a464eac57f0f82a088de78e066",
+        "dirty": false
+      },
+      "archive": "latency-150ms.zip",
+      "score": {
+        "pairs": 2,
+        "searchExact": 2,
+        "codeExact": 2,
+        "bothExact": 2,
+        "searchOnly": 0,
+        "codeOnly": 0,
+        "neither": 0
+      },
+      "bothExactSearchMinusCode": {
+        "elapsedMs": {
+          "n": 2,
+          "median": -545
+        },
+        "tokens": {
+          "n": 2,
+          "median": -1625
+        },
+        "modelCalls": {
+          "n": 2,
+          "median": -0.5
+        },
+        "toolCalls": {
+          "n": 2,
+          "median": -0.5
+        }
+      },
+      "cases": [
+        {
+          "task": "release-commits",
+          "family": "Dependencies",
+          "search": {
+            "id": "trial-0001",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "native",
+            "elapsedMs": 9229,
+            "tokens": 6064,
+            "modelCalls": 4,
+            "toolCalls": 2,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "code": {
+            "id": "trial-0002",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "native",
+            "elapsedMs": 10874,
+            "tokens": 7865,
+            "modelCalls": 5,
+            "toolCalls": 3,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        },
+        {
+          "task": "release-commits-independent",
+          "family": "Dependencies",
+          "code": {
+            "id": "trial-0003",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "native",
+            "elapsedMs": 9181,
+            "tokens": 6282,
+            "modelCalls": 4,
+            "toolCalls": 2,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "search": {
+            "id": "trial-0004",
+            "exact": true,
+            "partial": 1,
+            "outcome": "submitted",
+            "answerFormat": "reformatted",
+            "elapsedMs": 9736,
+            "tokens": 4833,
+            "modelCalls": 4,
+            "toolCalls": 2,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 1,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        }
+      ]
+    },
+    "guardOff": {
+      "config": {
+        "version": 1,
+        "label": "M5 repeated-result control",
+        "models": [
+          "qwen3.5:4b-q4_K_M"
+        ],
+        "tasks": [
+          "recurring-timeouts"
+        ],
+        "catalogSizes": [
+          10
+        ],
+        "seeds": [
+          42
+        ],
+        "repetitions": 1,
+        "context": 16384,
+        "maxOutput": 768,
+        "latencyMs": 0,
+        "schemaMode": "input-output",
+        "progressGuard": false,
+        "strategies": [
+          "search",
+          "code"
+        ]
+      },
+      "source": {
+        "commit": "d487373643ae7c654010582ed3ee753b3f881193",
+        "dirty": false
+      },
+      "archive": "progress-guard-off.zip",
+      "score": {
+        "pairs": 1,
+        "searchExact": 0,
+        "codeExact": 0,
+        "bothExact": 0,
+        "searchOnly": 0,
+        "codeOnly": 0,
+        "neither": 1
+      },
+      "bothExactSearchMinusCode": {
+        "elapsedMs": {
+          "n": 0,
+          "median": null
+        },
+        "tokens": {
+          "n": 0,
+          "median": null
+        },
+        "modelCalls": {
+          "n": 0,
+          "median": null
+        },
+        "toolCalls": {
+          "n": 0,
+          "median": null
+        }
+      },
+      "cases": [
+        {
+          "task": "recurring-timeouts",
+          "family": "Joins and aggregation",
+          "search": {
+            "id": "trial-0001",
+            "exact": false,
+            "partial": 0,
+            "outcome": "turn_budget",
+            "elapsedMs": 34006,
+            "tokens": 38266,
+            "modelCalls": 8,
+            "toolCalls": 6,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "code": {
+            "id": "trial-0002",
+            "exact": false,
+            "partial": 0,
+            "outcome": "turn_budget",
+            "elapsedMs": 36920,
+            "tokens": 47140,
+            "modelCalls": 8,
+            "toolCalls": 7,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        }
+      ]
+    },
+    "guardOn": {
+      "config": {
+        "version": 1,
+        "label": "M5 repeated-result feedback retest",
+        "models": [
+          "qwen3.5:4b-q4_K_M"
+        ],
+        "tasks": [
+          "recurring-timeouts"
+        ],
+        "catalogSizes": [
+          10
+        ],
+        "seeds": [
+          42
+        ],
+        "repetitions": 1,
+        "context": 16384,
+        "maxOutput": 768,
+        "latencyMs": 0,
+        "schemaMode": "input-output",
+        "progressGuard": true,
+        "strategies": [
+          "search",
+          "code"
+        ]
+      },
+      "source": {
+        "commit": "d487373643ae7c654010582ed3ee753b3f881193",
+        "dirty": false
+      },
+      "archive": "progress-guard-on.zip",
+      "score": {
+        "pairs": 1,
+        "searchExact": 0,
+        "codeExact": 0,
+        "bothExact": 0,
+        "searchOnly": 0,
+        "codeOnly": 0,
+        "neither": 1
+      },
+      "bothExactSearchMinusCode": {
+        "elapsedMs": {
+          "n": 0,
+          "median": null
+        },
+        "tokens": {
+          "n": 0,
+          "median": null
+        },
+        "modelCalls": {
+          "n": 0,
+          "median": null
+        },
+        "toolCalls": {
+          "n": 0,
+          "median": null
+        }
+      },
+      "cases": [
+        {
+          "task": "recurring-timeouts",
+          "family": "Joins and aggregation",
+          "search": {
+            "id": "trial-0001",
+            "exact": false,
+            "partial": 0,
+            "outcome": "turn_budget",
+            "elapsedMs": 33430,
+            "tokens": 38266,
+            "modelCalls": 8,
+            "toolCalls": 6,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 0,
+            "faultEncountered": false,
+            "faultRecovered": false
+          },
+          "code": {
+            "id": "trial-0002",
+            "exact": false,
+            "partial": 0,
+            "outcome": "stalled_progress",
+            "elapsedMs": 13189,
+            "tokens": 7509,
+            "modelCalls": 4,
+            "toolCalls": 3,
+            "sandboxErrors": 0,
+            "formatRepairCalls": 0,
+            "repeatedResults": 2,
+            "faultEncountered": false,
+            "faultRecovered": false
+          }
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "repairs": [
+      {
+        "task": "release-commits",
+        "strategy": "search",
+        "before": {
+          "id": "trial-0001",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "elapsedMs": 13910,
+          "tokens": 6064,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0001",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 9465,
+          "tokens": 6064,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "release-commits",
+        "strategy": "code",
+        "before": {
+          "id": "trial-0002",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "elapsedMs": 17713,
+          "tokens": 11896,
+          "modelCalls": 7,
+          "toolCalls": 4,
+          "sandboxErrors": 2,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0002",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 10616,
+          "tokens": 7865,
+          "modelCalls": 5,
+          "toolCalls": 3,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "release-commits-independent",
+        "strategy": "code",
+        "before": {
+          "id": "trial-0003",
+          "exact": false,
+          "partial": 0,
+          "outcome": "turn_budget",
+          "elapsedMs": 19473,
+          "tokens": 14409,
+          "modelCalls": 8,
+          "toolCalls": 7,
+          "sandboxErrors": 7,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0003",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 9539,
+          "tokens": 6282,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "release-commits-independent",
+        "strategy": "search",
+        "before": {
+          "id": "trial-0004",
+          "exact": false,
+          "partial": 0,
+          "outcome": "unstructured_answer",
+          "elapsedMs": 11958,
+          "tokens": 4532,
+          "modelCalls": 3,
+          "toolCalls": 2,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0004",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "reformatted",
+          "elapsedMs": 10507,
+          "tokens": 4833,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 1,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "deployment-pages-wide",
+        "strategy": "search",
+        "before": {
+          "id": "trial-0005",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "elapsedMs": 26907,
+          "tokens": 10943,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0005",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 19455,
+          "tokens": 10943,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "deployment-pages-wide",
+        "strategy": "code",
+        "before": {
+          "id": "trial-0006",
+          "exact": false,
+          "partial": 0,
+          "outcome": "turn_budget",
+          "elapsedMs": 72478,
+          "tokens": 27316,
+          "modelCalls": 8,
+          "toolCalls": 7,
+          "sandboxErrors": 7,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0006",
+          "exact": false,
+          "partial": 0,
+          "outcome": "turn_budget",
+          "elapsedMs": 67565,
+          "tokens": 31141,
+          "modelCalls": 8,
+          "toolCalls": 10,
+          "sandboxErrors": 2,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "deployment-pages-narrow",
+        "strategy": "code",
+        "before": {
+          "id": "trial-0007",
+          "exact": false,
+          "partial": 0,
+          "outcome": "turn_budget",
+          "elapsedMs": 67254,
+          "tokens": 27316,
+          "modelCalls": 8,
+          "toolCalls": 7,
+          "sandboxErrors": 7,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0007",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 28658,
+          "tokens": 15156,
+          "modelCalls": 5,
+          "toolCalls": 8,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "deployment-pages-narrow",
+        "strategy": "search",
+        "before": {
+          "id": "trial-0008",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "elapsedMs": 23840,
+          "tokens": 18176,
+          "modelCalls": 6,
+          "toolCalls": 4,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0008",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 19293,
+          "tokens": 18176,
+          "modelCalls": 6,
+          "toolCalls": 4,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "event-rollup-compact",
+        "strategy": "search",
+        "before": {
+          "id": "trial-0009",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "elapsedMs": 33331,
+          "tokens": 8705,
+          "modelCalls": 3,
+          "toolCalls": 4,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0009",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 26616,
+          "tokens": 8705,
+          "modelCalls": 3,
+          "toolCalls": 4,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "event-rollup-compact",
+        "strategy": "code",
+        "before": {
+          "id": "trial-0010",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "elapsedMs": 19580,
+          "tokens": 6659,
+          "modelCalls": 4,
+          "toolCalls": 8,
+          "sandboxErrors": 1,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0010",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 11901,
+          "tokens": 4503,
+          "modelCalls": 3,
+          "toolCalls": 4,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "event-rollup-verbose",
+        "strategy": "code",
+        "before": {
+          "id": "trial-0011",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "elapsedMs": 16553,
+          "tokens": 6659,
+          "modelCalls": 4,
+          "toolCalls": 8,
+          "sandboxErrors": 1,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0011",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 9474,
+          "tokens": 4503,
+          "modelCalls": 3,
+          "toolCalls": 4,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "event-rollup-verbose",
+        "strategy": "search",
+        "before": {
+          "id": "trial-0012",
+          "exact": false,
+          "partial": 0,
+          "outcome": "context_overflow",
+          "elapsedMs": 11212,
+          "tokens": null,
+          "modelCalls": 3,
+          "toolCalls": 4,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0012",
+          "exact": false,
+          "partial": 0,
+          "outcome": "context_overflow",
+          "elapsedMs": 8789,
+          "tokens": null,
+          "modelCalls": 3,
+          "toolCalls": 4,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "incident-lookup-clean",
+        "strategy": "search",
+        "before": {
+          "id": "trial-0013",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "elapsedMs": 15099,
+          "tokens": 6723,
+          "modelCalls": 3,
+          "toolCalls": 1,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0013",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 11829,
+          "tokens": 6723,
+          "modelCalls": 3,
+          "toolCalls": 1,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "incident-lookup-clean",
+        "strategy": "code",
+        "before": {
+          "id": "trial-0014",
+          "exact": false,
+          "partial": 0,
+          "outcome": "turn_budget",
+          "elapsedMs": 32449,
+          "tokens": 23162,
+          "modelCalls": 8,
+          "toolCalls": 6,
+          "sandboxErrors": 6,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0014",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 22730,
+          "tokens": 10214,
+          "modelCalls": 4,
+          "toolCalls": 1,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "incident-lookup-retry",
+        "strategy": "code",
+        "before": {
+          "id": "trial-0015",
+          "exact": false,
+          "partial": 0,
+          "outcome": "turn_budget",
+          "elapsedMs": 22467,
+          "tokens": 22935,
+          "modelCalls": 8,
+          "toolCalls": 6,
+          "sandboxErrors": 6,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": true,
+          "faultRecovered": true
+        },
+        "after": {
+          "id": "trial-0015",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 26040,
+          "tokens": 14093,
+          "modelCalls": 5,
+          "toolCalls": 2,
+          "sandboxErrors": 1,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": true,
+          "faultRecovered": true
+        }
+      },
+      {
+        "task": "incident-lookup-retry",
+        "strategy": "search",
+        "before": {
+          "id": "trial-0016",
+          "exact": false,
+          "partial": 0,
+          "outcome": "unstructured_answer",
+          "elapsedMs": 11709,
+          "tokens": 9878,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": true,
+          "faultRecovered": true
+        },
+        "after": {
+          "id": "trial-0016",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "reformatted",
+          "elapsedMs": 10336,
+          "tokens": 10125,
+          "modelCalls": 5,
+          "toolCalls": 2,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 1,
+          "repeatedResults": 0,
+          "faultEncountered": true,
+          "faultRecovered": true
+        }
+      }
+    ],
+    "latency": [
+      {
+        "task": "release-commits",
+        "strategy": "search",
+        "before": {
+          "id": "trial-0001",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 9465,
+          "tokens": 6064,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0001",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 9229,
+          "tokens": 6064,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "release-commits",
+        "strategy": "code",
+        "before": {
+          "id": "trial-0002",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 10616,
+          "tokens": 7865,
+          "modelCalls": 5,
+          "toolCalls": 3,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0002",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 10874,
+          "tokens": 7865,
+          "modelCalls": 5,
+          "toolCalls": 3,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "release-commits-independent",
+        "strategy": "code",
+        "before": {
+          "id": "trial-0003",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 9539,
+          "tokens": 6282,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0003",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "native",
+          "elapsedMs": 9181,
+          "tokens": 6282,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "release-commits-independent",
+        "strategy": "search",
+        "before": {
+          "id": "trial-0004",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "reformatted",
+          "elapsedMs": 10507,
+          "tokens": 4833,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 1,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0004",
+          "exact": true,
+          "partial": 1,
+          "outcome": "submitted",
+          "answerFormat": "reformatted",
+          "elapsedMs": 9736,
+          "tokens": 4833,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 1,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      }
+    ],
+    "repeatGuard": [
+      {
+        "task": "recurring-timeouts",
+        "strategy": "search",
+        "before": {
+          "id": "trial-0001",
+          "exact": false,
+          "partial": 0,
+          "outcome": "turn_budget",
+          "elapsedMs": 34006,
+          "tokens": 38266,
+          "modelCalls": 8,
+          "toolCalls": 6,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0001",
+          "exact": false,
+          "partial": 0,
+          "outcome": "turn_budget",
+          "elapsedMs": 33430,
+          "tokens": 38266,
+          "modelCalls": 8,
+          "toolCalls": 6,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      },
+      {
+        "task": "recurring-timeouts",
+        "strategy": "code",
+        "before": {
+          "id": "trial-0002",
+          "exact": false,
+          "partial": 0,
+          "outcome": "turn_budget",
+          "elapsedMs": 36920,
+          "tokens": 47140,
+          "modelCalls": 8,
+          "toolCalls": 7,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 0,
+          "faultEncountered": false,
+          "faultRecovered": false
+        },
+        "after": {
+          "id": "trial-0002",
+          "exact": false,
+          "partial": 0,
+          "outcome": "stalled_progress",
+          "elapsedMs": 13189,
+          "tokens": 7509,
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "sandboxErrors": 0,
+          "formatRepairCalls": 0,
+          "repeatedResults": 2,
+          "faultEncountered": false,
+          "faultRecovered": false
+        }
+      }
+    ]
+  }
+}
