@@ -1,0 +1,1164 @@
+{
+  "scores": {
+    "adaptive": {
+      "attempts": 20,
+      "exact": 19,
+      "exactAnswer": 19,
+      "normalizedAnswerExact": 19,
+      "schemaValidResponse": 20,
+      "completeWorkflow": 17,
+      "exactWithRequiredTools": 17,
+      "exactAllowingSingleEmbeddedJsonBlock": 19
+    },
+    "adaptive-v2": {
+      "attempts": 20,
+      "exact": 19,
+      "exactAnswer": 19,
+      "normalizedAnswerExact": 19,
+      "schemaValidResponse": 20,
+      "completeWorkflow": 18,
+      "exactWithRequiredTools": 18,
+      "exactAllowingSingleEmbeddedJsonBlock": 19
+    },
+    "lab-search": {
+      "attempts": 20,
+      "exact": 18,
+      "exactAnswer": 18,
+      "normalizedAnswerExact": 18,
+      "schemaValidResponse": 19,
+      "completeWorkflow": 16,
+      "exactWithRequiredTools": 16,
+      "exactAllowingSingleEmbeddedJsonBlock": 18
+    },
+    "adaptive-v3": {
+      "attempts": 20,
+      "exact": 19,
+      "exactAnswer": 19,
+      "normalizedAnswerExact": 19,
+      "schemaValidResponse": 20,
+      "completeWorkflow": 19,
+      "exactWithRequiredTools": 19,
+      "exactAllowingSingleEmbeddedJsonBlock": 19
+    }
+  },
+  "comparisons": {
+    "adaptive": {
+      "matchedConditions": 20,
+      "jointCompletions": 17,
+      "refinedOnlyCompletions": 2,
+      "comparatorOnlyCompletions": 0,
+      "costOnJointCompletions": {
+        "tokens": {
+          "n": 17,
+          "medianReduction": 1654,
+          "medianPercentReduction": 42.2477650063857,
+          "lower": 13,
+          "unchanged": 4,
+          "higher": 0
+        },
+        "uncachedInputPlusOutput": {
+          "n": 17,
+          "medianReduction": -8,
+          "medianPercentReduction": -0.25,
+          "lower": 7,
+          "unchanged": 0,
+          "higher": 10
+        },
+        "elapsedMs": {
+          "n": 17,
+          "medianReduction": -3637.5377910000097,
+          "medianPercentReduction": -48.566631808285436,
+          "lower": 3,
+          "unchanged": 0,
+          "higher": 14
+        },
+        "requests": {
+          "n": 17,
+          "medianReduction": 0,
+          "medianPercentReduction": 0.0,
+          "lower": 7,
+          "unchanged": 6,
+          "higher": 4
+        }
+      }
+    },
+    "adaptive-v2": {
+      "matchedConditions": 20,
+      "jointCompletions": 18,
+      "refinedOnlyCompletions": 1,
+      "comparatorOnlyCompletions": 0,
+      "costOnJointCompletions": {
+        "tokens": {
+          "n": 18,
+          "medianReduction": 0.0,
+          "medianPercentReduction": 0.0,
+          "lower": 5,
+          "unchanged": 10,
+          "higher": 3
+        },
+        "uncachedInputPlusOutput": {
+          "n": 18,
+          "medianReduction": -4.0,
+          "medianPercentReduction": -0.3922333960906767,
+          "lower": 5,
+          "unchanged": 2,
+          "higher": 11
+        },
+        "elapsedMs": {
+          "n": 18,
+          "medianReduction": -3411.345999500045,
+          "medianPercentReduction": -57.795108502689004,
+          "lower": 4,
+          "unchanged": 0,
+          "higher": 14
+        },
+        "requests": {
+          "n": 18,
+          "medianReduction": 0.0,
+          "medianPercentReduction": 0.0,
+          "lower": 5,
+          "unchanged": 10,
+          "higher": 3
+        }
+      }
+    },
+    "lab-search": {
+      "matchedConditions": 20,
+      "jointCompletions": 16,
+      "refinedOnlyCompletions": 3,
+      "comparatorOnlyCompletions": 0,
+      "costOnJointCompletions": {
+        "tokens": {
+          "n": 16,
+          "medianReduction": 1454.0,
+          "medianPercentReduction": 41.898105074271655,
+          "lower": 11,
+          "unchanged": 5,
+          "higher": 0
+        },
+        "uncachedInputPlusOutput": {
+          "n": 16,
+          "medianReduction": -289.0,
+          "medianPercentReduction": -15.689061083943535,
+          "lower": 6,
+          "unchanged": 0,
+          "higher": 10
+        },
+        "elapsedMs": {
+          "n": 16,
+          "medianReduction": -3478.823207999987,
+          "medianPercentReduction": -44.950879591637516,
+          "lower": 4,
+          "unchanged": 0,
+          "higher": 12
+        },
+        "requests": {
+          "n": 16,
+          "medianReduction": 0.5,
+          "medianPercentReduction": 12.5,
+          "lower": 8,
+          "unchanged": 7,
+          "higher": 1
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "task": "router-rollout-notice",
+      "catalogSize": 10,
+      "seed": 271,
+      "schemaMode": "input-only",
+      "arms": {
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 5220,
+          "firstRequestToolCount": 11,
+          "route": {
+            "strategy": "traditional"
+          },
+          "exactState": null
+        },
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 4820,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 4820,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 4820,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-tracker-title",
+      "catalogSize": 10,
+      "seed": 271,
+      "schemaMode": "input-output",
+      "arms": {
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 3222,
+          "firstRequestToolCount": 3,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "list_issues"
+            ]
+          },
+          "exactState": null
+        },
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 2846,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 2846,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 1525,
+          "firstRequestToolCount": 3,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "get_issue"
+            ]
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-release-inventory",
+      "catalogSize": 10,
+      "seed": 271,
+      "schemaMode": "input-only",
+      "arms": {
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 2718,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 5078,
+          "firstRequestToolCount": 11,
+          "route": {
+            "strategy": "traditional"
+          },
+          "exactState": null
+        },
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 1473,
+          "firstRequestToolCount": 3,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "list_release_commits"
+            ]
+          },
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 1473,
+          "firstRequestToolCount": 3,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "list_release_commits"
+            ]
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-incident-retry-summary",
+      "catalogSize": 25,
+      "seed": 271,
+      "schemaMode": "input-output",
+      "arms": {
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 8432,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 8432,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 8432,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 5132,
+          "firstRequestToolCount": 4,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "list_incidents",
+              "list_services"
+            ]
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-critical-by-repository",
+      "catalogSize": 25,
+      "seed": 271,
+      "schemaMode": "input-output",
+      "arms": {
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 19249,
+          "firstRequestToolCount": 4,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "list_repository_issue_archive_billing_us_east",
+              "list_repository_issue_archive_billing_us_west"
+            ]
+          },
+          "exactState": null
+        },
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": false,
+          "tokens": 6009,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": false,
+          "tokens": 6009,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 4114,
+          "firstRequestToolCount": 5,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "list_services",
+              "list_issues",
+              "list_repositories"
+            ]
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-rollout-and-issue",
+      "catalogSize": 25,
+      "seed": 271,
+      "schemaMode": "input-only",
+      "arms": {
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": false,
+          "tokens": 6678,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": false,
+          "tokens": 6678,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": false,
+          "tokens": 6678,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 1699,
+          "firstRequestToolCount": 4,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "get_deployment",
+              "get_issue"
+            ]
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-sampled-reset-count",
+      "catalogSize": 25,
+      "seed": 271,
+      "schemaMode": "input-output",
+      "arms": {
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 7375,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "code"
+          },
+          "exactState": null
+        },
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 7375,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "code"
+          },
+          "exactState": null
+        },
+        "lab-search": {
+          "outcome": "context_overflow",
+          "completeWorkflow": false,
+          "tokens": null,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 7375,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "code"
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-sellable-units",
+      "catalogSize": 10,
+      "seed": 271,
+      "schemaMode": "input-only",
+      "arms": {
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 2261,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 2261,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 3915,
+          "firstRequestToolCount": 11,
+          "route": {
+            "strategy": "traditional"
+          },
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 2261,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-pending-refunds",
+      "catalogSize": 10,
+      "seed": 271,
+      "schemaMode": "input-output",
+      "arms": {
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 4040,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 4040,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 1725,
+          "firstRequestToolCount": 3,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "list_order_refunds"
+            ]
+          },
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 1725,
+          "firstRequestToolCount": 3,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "list_order_refunds"
+            ]
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-second-shipment",
+      "catalogSize": 25,
+      "seed": 271,
+      "schemaMode": "input-output",
+      "arms": {
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 4803,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 2658,
+          "firstRequestToolCount": 3,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "list_orders"
+            ]
+          },
+          "exactState": null
+        },
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 4803,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 2658,
+          "firstRequestToolCount": 3,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "list_orders"
+            ]
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-order-price-range",
+      "catalogSize": 10,
+      "seed": 271,
+      "schemaMode": "input-output",
+      "arms": {
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 1959,
+          "firstRequestToolCount": 3,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "list_order_lines"
+            ]
+          },
+          "exactState": null
+        },
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 4257,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 4257,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 1959,
+          "firstRequestToolCount": 3,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "list_order_lines"
+            ]
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-signup-formula",
+      "catalogSize": 25,
+      "seed": 271,
+      "schemaMode": "input-only",
+      "arms": {
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 3568,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 3568,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 1337,
+          "firstRequestToolCount": 3,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "get_metric_definition"
+            ]
+          },
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 3568,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-variant-state",
+      "catalogSize": 25,
+      "seed": 271,
+      "schemaMode": "input-output",
+      "arms": {
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 7219,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 5267,
+          "firstRequestToolCount": 4,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "list_experiment_cohorts",
+              "list_experiment_preview_cohorts_billing_us_east"
+            ]
+          },
+          "exactState": null
+        },
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 7219,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 5632,
+          "firstRequestToolCount": 3,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "list_experiment_cohorts"
+            ]
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-peak-visits",
+      "catalogSize": 10,
+      "seed": 271,
+      "schemaMode": "input-only",
+      "arms": {
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 2817,
+          "firstRequestToolCount": 3,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "get_cohort_metrics"
+            ]
+          },
+          "exactState": null
+        },
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 4178,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 4570,
+          "firstRequestToolCount": 11,
+          "route": {
+            "strategy": "traditional"
+          },
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 4178,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-cohort-dismissals",
+      "catalogSize": 25,
+      "seed": 271,
+      "schemaMode": "input-output",
+      "arms": {
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 16130,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 5698,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "code"
+          },
+          "exactState": null
+        },
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 5698,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "code"
+          },
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 5698,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "code"
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-rollout-notice",
+      "catalogSize": 100,
+      "seed": 306,
+      "schemaMode": "input-output",
+      "arms": {
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 6745,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 6745,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 6745,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 6745,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-tracker-title",
+      "catalogSize": 25,
+      "seed": 306,
+      "schemaMode": "input-only",
+      "arms": {
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 4888,
+          "firstRequestToolCount": 3,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "list_issues"
+            ]
+          },
+          "exactState": null
+        },
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 3036,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 3036,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 1341,
+          "firstRequestToolCount": 3,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "get_issue"
+            ]
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-sellable-units",
+      "catalogSize": 100,
+      "seed": 306,
+      "schemaMode": "input-output",
+      "arms": {
+        "lab-search": {
+          "outcome": "incorrect_answer",
+          "completeWorkflow": false,
+          "tokens": 23782,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive": {
+          "outcome": "incorrect_answer",
+          "completeWorkflow": false,
+          "tokens": 23782,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "adaptive-v2": {
+          "outcome": "incorrect_answer",
+          "completeWorkflow": false,
+          "tokens": 23782,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "incorrect_answer",
+          "completeWorkflow": false,
+          "tokens": 23782,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-rollout-and-issue",
+      "catalogSize": 10,
+      "seed": 306,
+      "schemaMode": "input-output",
+      "arms": {
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 5496,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 5496,
+          "firstRequestToolCount": 2,
+          "route": {
+            "strategy": "search"
+          },
+          "exactState": null
+        },
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 5496,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 2397,
+          "firstRequestToolCount": 4,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "get_deployment",
+              "get_issue"
+            ]
+          },
+          "exactState": null
+        }
+      }
+    },
+    {
+      "task": "router-variant-state",
+      "catalogSize": 10,
+      "seed": 306,
+      "schemaMode": "input-only",
+      "arms": {
+        "adaptive-v2": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 3566,
+          "firstRequestToolCount": 3,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "list_experiment_cohorts"
+            ]
+          },
+          "exactState": null
+        },
+        "lab-search": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 4869,
+          "firstRequestToolCount": 2,
+          "route": null,
+          "exactState": null
+        },
+        "adaptive": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 6252,
+          "firstRequestToolCount": 11,
+          "route": {
+            "strategy": "traditional"
+          },
+          "exactState": null
+        },
+        "adaptive-v3": {
+          "outcome": "exact",
+          "completeWorkflow": true,
+          "tokens": 3566,
+          "firstRequestToolCount": 3,
+          "route": {
+            "strategy": "search",
+            "initiallyRevealed": [
+              "list_experiment_cohorts"
+            ]
+          },
+          "exactState": null
+        }
+      }
+    }
+  ]
+}

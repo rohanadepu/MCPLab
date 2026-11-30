@@ -1,6 +1,10 @@
 # Adaptive MCP strategy routing
 
-CodeModeLab can choose a strategy before the first model request. The host observes the user's instruction, the serialized native schemas from the permitted catalog, and the requested model context and output limits. It uses a rule with no model call. The episode records the selected strategy, reason, catalog estimate, and decision time.
+CodeModeLab chooses a strategy before the first model request. The host uses the user's instruction, the permitted MCP tool metadata and schema sizes, and the requested model limits. It makes the decision locally. The episode records the selected strategy, reason, catalog estimate, decision time, and any tool names exposed up front.
+
+`pnpm lab route` uses the refined policy when every advertised tool is annotated as read-only. For catalogs up to 25 tools, it can expose up to three relevant schemas immediately and keep Search available for anything else. The selector weighs matching words, penalizes extra words in tool names, and favors record lookups when the request asks for a specific ID. Large-catalog and verbose aggregation routes follow the frozen policy. Catalogs with writable tools or missing read-only annotations also follow the frozen policy. [Token study and replay archives](../recordings/m5-router-optimization/README.md)
+
+## Frozen policy
 
 1. Route requests that mention log, event, telemetry, or diagnostic aggregation over a set to Code Mode.
 2. Use Traditional MCP if the catalog estimate fits one quarter of the context remaining after reserving the output allowance, capped at 2,000 estimated tokens.
@@ -22,6 +26,7 @@ These systems overlap with parts of the experiment. The CodeModeLab question is 
 
 ```sh
 pnpm lab route deployment-service-by-id
+LAB_ROUTING_POLICY=frozen pnpm lab route deployment-service-by-id
 LAB_CATALOG_SIZE=25 pnpm lab route deployment-service-by-id
 pnpm lab pilot experiments/m5-adaptive-smoke.json results/adaptive-smoke
 pnpm lab routing-report results/adaptive-smoke

@@ -121,3 +121,18 @@ test("the refined shortlist favors the exact lookup over its broad listing", asy
   assert.equal(episode.exact, true, episode.failure);
   assert.deepEqual(episode.routing?.initiallyRevealed, ["get_issue"]);
 });
+
+test("the normal route keeps the frozen policy on a catalog with write tools", async () => {
+  const model: ModelAdapter = {
+    config: { model: "test", context: 16_384, maxOutput: 768, samplingSeed: 19, keepAlive: 0 },
+    async chat() {
+      return { message: { content: JSON.stringify(evaluate("support-create-retry", 19, {}).expected) } };
+    },
+  };
+  const options = { seed: 19, latencyMs: 0, catalogSize: 10 } as const;
+  const previous = await runEpisode(model, "support-create-retry", "adaptive", options);
+  const current = await runEpisode(model, "support-create-retry", "adaptive", { ...options, adaptivePolicy: "refined-read-only" });
+  assert.deepEqual(current.routing, previous.routing);
+  const tools = (episode: typeof current) => Reflect.get(episode.events.find(event => event.kind === "model")!.input as object, "tools");
+  assert.deepEqual(tools(current), tools(previous));
+});

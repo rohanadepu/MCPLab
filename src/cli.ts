@@ -47,6 +47,10 @@ try {
     const seed = Number(process.env.LAB_SEED ?? 7);
     const catalogSize = Number(process.env.LAB_CATALOG_SIZE ?? 10);
     if (!isCatalogSize(catalogSize)) throw new Error("Unsupported LAB_CATALOG_SIZE");
+    const routePolicy = process.env.LAB_ROUTING_POLICY ?? "refined";
+    if (command === "route" && !["refined", "frozen"].includes(routePolicy)) {
+      throw new Error("LAB_ROUTING_POLICY must be refined or frozen");
+    }
     const latencyMs = Number(process.env.LAB_LATENCY_MS ?? 0);
     if (!Number.isInteger(seed) || seed < 0 || seed > 2 ** 32 - 1) throw new Error("Invalid unsigned LAB_SEED");
     if (!Number.isInteger(latencyMs) || latencyMs < 0 || latencyMs > 10_000) throw new Error("Invalid LAB_LATENCY_MS");
@@ -59,7 +63,10 @@ try {
     const selected = command === "route" ? ["adaptive"] as const
       : command === "smoke" ? ["traditional"] as const : fixedStrategies;
     for (const strategy of selected) {
-      episodes.push(await runEpisode(adapter, taskName as TaskId, strategy, { seed, latencyMs, catalogSize }));
+      episodes.push(await runEpisode(adapter, taskName as TaskId, strategy, {
+        seed, latencyMs, catalogSize,
+        adaptivePolicy: command === "route" && routePolicy === "refined" ? "refined-read-only" : undefined,
+      }));
     }
     const loaded = await adapter.loaded(AbortSignal.timeout(10_000)).catch(() => undefined);
     const record = {

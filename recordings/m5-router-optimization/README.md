@@ -50,6 +50,22 @@ The two adaptive modes each had 19 exact read answers before checking required M
 
 The first shortlist completed the close-and-comment workflow. Its create retry produced the correct record and answer in 3,285 tokens, but omitted the required read-back, so it failed the workflow check. The frozen router and fixed Search completed the create workflow using 8,558 tokens each. All three modes failed the two interrupted batches. [12 write traces](writes.zip) · [State and workflow scores](writes-report.json)
 
+## Refined read routing
+
+The refined router completed **19 of 20** conditions on the second pass. It retained every grounded completion achieved by the frozen router, fixed Search, and the first shortlist. The joint comparisons match the same task, catalog size, fixture seed, schema mode, checkpoint, and limits across two passes. The comparators ran together with rotating arm order in the first pass. The second pass reran only the refined router.
+
+| Comparator | Completed | Joint completions | Refined median total token reduction | Shared cases with lower, equal, or higher token cost |
+| --- | ---: | ---: | ---: | --- |
+| Frozen Adaptive | 17/20 | 17 | 42.2% | 13 lower, 4 equal, 0 higher |
+| Fixed Search | 16/20 | 16 | 41.9% | 11 lower, 5 equal, 0 higher |
+| First shortlist | 18/20 | 18 | 0.0% | 5 lower, 10 equal, 3 higher |
+
+The issue-by-repository query fell to 4,114 tokens after the two archive schemas dropped off the shortlist. The exact issue lookup at 25 tools fell from 4,888 to 1,341 tokens. The refined router also exposed both tools for the independent rollout and issue lookup, reducing that 25-tool condition from 6,678 to 1,699 tokens. All methods missed the same 100-tool warehouse lookup.
+
+The warm passes estimate different cache reuse. The median paired uncached input plus output was 0.25% higher than frozen Adaptive and 15.7% higher than fixed Search. The cache-reset result isolates a real improvement on the release lookup. The broader replay measures total prompt footprint and completion rates under warm conditions. The refined host decision took under 0.6 ms in every broad trial.
+
+The CLI uses the refined policy on catalogs whose permitted tools are all annotated as read-only. It keeps the frozen policy on catalogs with writable tools or missing read-only annotations. [20 refined read traces](refined.zip) · [Refined read scores](refined-report.json) · [Matched comparison data](refined-read-comparison.json)
+
 ## Reproduction
 
 Each archive contains its frozen plan and all traces. Model usage comes from Ollama. Total tokens include cached input. Reports provide cached input and uncached input plus generated output separately. The latter estimates work left after prefix reuse and excludes some costs of servicing cached requests. Warm comparisons can reuse a prompt prefix across neighboring arms. The cache-reset protocol unloads each trial's checkpoint before warming it back up, then permits prefix reuse within that trial. Trials ran serially. Repository checks ran briefly during the study, so elapsed times are descriptive.
