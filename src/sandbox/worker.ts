@@ -129,7 +129,8 @@ process.once("message", (message: ParentMessage) => {
   if (message.type !== "start") return;
   execute(message).catch((error: unknown) => {
     const detail = error instanceof Error ? error.message : String(error);
-    const invalidArguments = /Tool (calls require|arguments must be) (a name and )?a JSON object/.test(detail);
+    const invalidArguments = detail.startsWith("Input validation error: Invalid arguments for tool")
+      || /Tool (calls require|arguments must be) (a name and )?a JSON object/.test(detail);
     send({ type: "end", outcome: {
       ok: false, error: detail.slice(0, 1_000),
       ...(invalidArguments ? { errorCode: "invalid_arguments" } as const : {}),

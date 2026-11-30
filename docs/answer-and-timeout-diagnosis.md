@@ -8,6 +8,7 @@ The four wall-time failures in the first 71 recorded trials spent 88.8–89.3 se
 
 - Accept a complete JSON answer that passes the task schema. A nonempty prose answer can use one additional schema-constrained formatting request within the existing eight-call budget. The formatting request receives the task, schema, and candidate answer. It keeps the original candidate in the trace and has no tools. [Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs)
 - Treat a JavaScript program's last expression as its return value. Run the resulting source only in the Wasm guest. Capture bounded guest-local console output as a fallback when the program returns no value. Traces identify when either path was used.
+- Keep strict tool schemas. A failed captured pagination program passed null for an optional string. Validation feedback now names the bad field and reminds models to omit unset optional fields.
 - Short-circuit identical deterministic script failures. The model gets a revision prompt, and a round containing only exhausted repeats ends with a distinct status. A temporary MCP failure still allows retry.
 - Record model output limits, stalled retries, formatting calls, and the stage of an episode timeout separately. The 90-second episode limit, eight model calls, and 24 underlying tool calls remain in place.
 

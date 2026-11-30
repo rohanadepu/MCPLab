@@ -101,3 +101,18 @@ test("repeating a syntactically failed script stalls, while a transient API erro
   assert.equal(recovered.toolAttempts, 2);
   assert.equal(measure(recovered).faultRecovered, true);
 });
+
+test("strict MCP null argument errors explain the correction and prevent identical retries", async () => {
+  let step = 0;
+  const adapter: ModelAdapter = { config, async chat() {
+    const request = step++ === 0 ? call("search_tools", { query: "list deployments" })
+      : call("execute_js", { source: 'return await tools.list_deployments({ service: null });' });
+    return { message: { content: "", tool_calls: [request] } };
+  } };
+  const run = await runEpisode(adapter, "failed-deployments", "code", { seed: 7, latencyMs: 0 });
+  assert.equal(run.outcome, "stalled_retries");
+  assert.equal(run.toolAttempts, 1);
+  const failure = run.events.find(event => event.kind === "sandbox")?.output;
+  assert.match(JSON.stringify(failure), /Omit optional fields with no value/);
+  assert.equal(measure(run).invalidArguments, 1);
+});

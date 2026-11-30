@@ -133,8 +133,12 @@ export async function runEpisode(
           events[eventId - 1].brokered = true;
           const result = await client.callTool({ name, arguments: args }, { signal: callSignal });
           if (result.isError) {
-            const detail = result.content.find(item => item.type === "text");
-            return { ok: false, error: detail?.text ?? "MCP returned a tool error" };
+            const detail = result.content.find(item => item.type === "text")?.text ?? "MCP returned a tool error";
+            if (detail.startsWith("Input validation error: Invalid arguments for tool")) {
+              const hint = Object.values(args).includes(null) ? " Omit optional fields with no value." : "";
+              return { ok: false, errorCode: "invalid_arguments", error: detail + hint };
+            }
+            return { ok: false, error: detail };
           }
           const output = { ok: true, value: result.structuredContent } as const;
           if (Buffer.byteLength(JSON.stringify(output)) > sandboxLimits.resultBytes) {
