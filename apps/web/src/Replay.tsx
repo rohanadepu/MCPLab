@@ -61,11 +61,15 @@ function useTrace(trial?: Trial) {
 }
 
 const eventNames: Record<string, string> = {
-  model: "Inference", mcp: "MCP listing", discovery: "Discovery",
+  model: "Inference", routing: "Routing decision", mcp: "MCP listing", discovery: "Discovery",
   sandbox: "JavaScript", tool: "Tool call", tool_rejected: "Rejected call", repeated_result: "Repeated evidence",
 };
 
 function eventLabel(event: TraceEvent) {
+  if (event.kind === "routing") {
+    const selected = property(event.output, "strategy");
+    if (selected === "traditional" || selected === "search" || selected === "code") return strategyNames[selected];
+  }
   if (event.kind !== "model") return event.name;
   if (property(event.input, "stage") === "answer_format") return "Format final answer";
   const turn = property(event.input, "turn");
@@ -106,8 +110,8 @@ function Step({ event, cursor, duration, nested }: {
   </details>;
 }
 
-function Lane({ chosen, onChange, trial, state, cursor, duration }: {
-  chosen: Strategy; onChange: (value: Strategy) => void; trial?: Trial;
+function Lane({ chosen, options, onChange, trial, state, cursor, duration }: {
+  chosen: Strategy; options: Strategy[]; onChange: (value: Strategy) => void; trial?: Trial;
   state?: ReturnType<typeof useTrace>; cursor: number; duration: number;
 }) {
   const metrics = trial?.metrics;
@@ -118,7 +122,7 @@ function Lane({ chosen, onChange, trial, state, cursor, duration }: {
       <div className="lane-strategy">
         <span className="strategy-mark" aria-hidden="true" />
         <select aria-label={strategyNames[chosen] + " lane strategy"} value={chosen} onChange={event => onChange(event.target.value as Strategy)}>
-          {strategies.map(id => <option key={id} value={id}>{strategyNames[id]}</option>)}
+          {options.map(id => <option key={id} value={id}>{strategyNames[id]}</option>)}
         </select>
       </div>
       {trial ? <span className={"result " + (trial.exact ? "success" : "failure")}>{outcome(trial)}</span> : null}
@@ -128,6 +132,9 @@ function Lane({ chosen, onChange, trial, state, cursor, duration }: {
       <div><dt>Tool calls</dt><dd>{metrics?.underlyingInvocations ?? "—"}</dd></div>
       <div><dt>Total tokens</dt><dd>{metrics?.measured.totalTokens == null ? "—" : integer.format(metrics.measured.totalTokens)}</dd></div>
     </dl>
+    {episode?.routing ? <p className="route-decision">
+      <strong>{strategyNames[episode.routing.strategy]}</strong> {episode.routing.reason}
+    </p> : null}
     <div className="lane-timeline">
       {!trial ? <p className="empty">This pairing has no {strategyNames[chosen]} trace.</p> : null}
       {trial && !state ? <p className="empty">Loading recorded steps…</p> : null}
@@ -150,12 +157,14 @@ export function Replay({ recording }: { recording: Recording }) {
   const pairs = groupTrials(recording.trials);
   const defaultPair = pairs.find(pair => pair.representative.phase === "warm" && pair.representative.taskId === "release-commits")
     ?? pairs.find(pair => pair.representative.phase === "warm") ?? pairs[0];
+  const options = strategies.filter(id => recording.trials.some(trial => trial.strategy === id));
   const [selection, setSelection] = useState(defaultPair?.pairId);
   const [setupOpen, setSetupOpen] = useState(false);
   const [left, setLeft] = useState<Strategy>(
-    defaultPair?.trials.some(trial => trial.strategy === "traditional") ? "traditional" : "search",
+    options.includes("adaptive") ? "adaptive" : options[0] ?? "search",
   );
-  const [right, setRight] = useState<Strategy>("code");
+  const [right, setRight] = useState<Strategy>(options.includes("adaptive") && options.includes("search") ? "search"
+    : options.includes("code") ? "code" : options[1] ?? options[0] ?? "code");
   const [position, setPosition] = useState<number | null>(null);
   const playhead = useRef(0);
   const [playing, setPlaying] = useState(false);
@@ -243,8 +252,8 @@ export function Replay({ recording }: { recording: Recording }) {
         <time>{milliseconds(duration)}</time>
       </div>
       <div className="lanes">
-        <Lane chosen={left} onChange={value => { setLeft(value); reset(); }} trial={leftTrial} state={leftTrace} cursor={cursor} duration={duration} />
-        <Lane chosen={right} onChange={value => { setRight(value); reset(); }} trial={rightTrial} state={rightTrace} cursor={cursor} duration={duration} />
+        <Lane chosen={left} options={options} onChange={value => { setLeft(value); reset(); }} trial={leftTrial} state={leftTrace} cursor={cursor} duration={duration} />
+        <Lane chosen={right} options={options} onChange={value => { setRight(value); reset(); }} trial={rightTrial} state={rightTrace} cursor={cursor} duration={duration} />
       </div>
     </section>
   </div>;

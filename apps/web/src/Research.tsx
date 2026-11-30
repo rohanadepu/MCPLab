@@ -58,11 +58,12 @@ export function Benchmarks({ recording }: { recording: Recording }) {
   const [metric, setMetric] = useState<Measure>("accuracy");
   const [pivot, setPivot] = useState<Pivot>("catalogSize");
   const list = recording.trials;
+  const available = strategies.filter(id => list.some(trial => trial.strategy === id));
   const filtered = list.filter(run => run.phase === phase && (!model || run.model === model)
     && (!task || run.taskId === task) && (!catalog || String(run.catalogSize) === catalog) && (!strategy || run.strategy === strategy));
   const values = [...new Set(filtered.map(run => String(run[pivot])))];
   if (pivot === "catalogSize") values.sort((a, b) => Number(a) - Number(b));
-  const displayed = strategies.filter(value => (!strategy || value === strategy) && (metric !== "sandbox" || value === "code"));
+  const displayed = available.filter(value => (!strategy || value === strategy) && (metric !== "sandbox" || value === "code" || value === "adaptive"));
   const data = values.map(value => ({
     value,
     series: displayed.map(id => ({ id, sample: groupMeasure(filtered.filter(run => String(run[pivot]) === value && run.strategy === id), metric) })),
@@ -90,7 +91,7 @@ export function Benchmarks({ recording }: { recording: Recording }) {
       </select></label>
       <label className="field">Strategy<select value={strategy} onChange={event => setStrategy(event.target.value as Strategy | "")}>
         <option value="">All strategies</option>
-        {strategies.map(id => <option key={id} value={id}>{strategyNames[id]}</option>)}
+        {available.map(id => <option key={id} value={id}>{strategyNames[id]}</option>)}
       </select></label>
       <label className="field">Residency<select value={phase} onChange={event => setPhase(event.target.value as Trial["phase"])}>
         <option value="warm">Warm</option><option value="cold">Cold start</option>
@@ -130,7 +131,7 @@ export function Benchmarks({ recording }: { recording: Recording }) {
       <h2>Accuracy and efficiency</h2>
       <p>Paired outcomes for the current selection. Token medians use trials with complete usage.</p>
       <div className="table-scroll"><table><thead><tr><th>Strategy</th><th>Exact matches</th><th>Median tokens</th><th>Median time</th></tr></thead>
-        <tbody>{strategies.filter(id => !strategy || id === strategy).map(id => {
+        <tbody>{available.filter(id => !strategy || id === strategy).map(id => {
           const rows = filtered.filter(run => run.strategy === id);
           const tokens = groupMeasure(rows, "tokens");
           const latency = groupMeasure(rows, "latency");
@@ -163,7 +164,7 @@ export function Architecture() {
     )}</div>
     <section className="method-note">
       <h2>Adaptive hybrid</h2>
-      <p>A future routing strategy would choose among the three execution modes before the first model request. Its own cost and any routing errors would count against the same task budget.</p>
+      <p>The adaptive router uses the task and catalog size to choose an execution mode before the first model request. Replay shows the selected mode and the reason for the choice.</p>
     </section>
   </div>;
 }
@@ -172,6 +173,7 @@ export function Findings({ recording }: { recording: Recording }) {
   const warm = recording.trials.filter(trial => trial.phase === "warm");
   const overflow = warm.filter(trial => trial.outcome === "context_overflow").length;
   const partialOrExact = warm.filter(trial => trial.partial > 0).length;
+  const available = strategies.filter(id => warm.some(trial => trial.strategy === id));
   const catalogs = [...new Set(warm.map(trial => trial.catalogSize))].sort((a, b) => a - b);
   const codeRuns = warm.filter(trial => trial.strategy === "code" && (trial.metrics?.sandboxExecutions ?? 0) > 0);
   const codeErrors = codeRuns.filter(trial => (trial.metrics?.sandboxErrors ?? 0) > 0).length;
@@ -190,8 +192,8 @@ export function Findings({ recording }: { recording: Recording }) {
       <h2>Observed outcomes</h2>
       <p>Exact matches per warm trial, pooled across the recorded checkpoints and scenarios at each catalog size.</p>
       <div className="table-scroll"><table>
-        <thead><tr><th scope="col">Catalog</th>{strategies.map(strategy => <th scope="col" key={strategy}>{strategyNames[strategy]}</th>)}</tr></thead>
-        <tbody>{catalogs.map(size => <tr key={size}><th scope="row">{size} tools</th>{strategies.map(strategy => {
+        <thead><tr><th scope="col">Catalog</th>{available.map(strategy => <th scope="col" key={strategy}>{strategyNames[strategy]}</th>)}</tr></thead>
+        <tbody>{catalogs.map(size => <tr key={size}><th scope="row">{size} tools</th>{available.map(strategy => {
           const matches = warm.filter(trial => trial.strategy === strategy && trial.catalogSize === size);
           return <td key={strategy}>{matches.filter(trial => trial.exact).length} / {matches.length}</td>;
         })}</tr>)}</tbody>

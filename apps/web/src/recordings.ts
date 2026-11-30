@@ -1,9 +1,10 @@
-export const strategies = ["traditional", "search", "code"] as const;
+export const strategies = ["traditional", "search", "code", "adaptive"] as const;
 export type Strategy = typeof strategies[number];
 export const strategyNames = {
   traditional: "Traditional MCP",
   search: "Search-based MCP",
   code: "Code Mode",
+  adaptive: "Adaptive routing",
 } satisfies Record<Strategy, string>;
 
 export const taskNames: Record<string, string> = {
@@ -70,6 +71,7 @@ export type Trace = {
   setupFailure?: string;
   episode: null | {
     instruction: string;
+    routing?: { strategy: Exclude<Strategy, "adaptive">; reason: string };
     submitted?: unknown;
     expected: unknown;
     failure?: string;
