@@ -1,0 +1,87 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
+import { z } from "zod";
+import { parseAnswer } from "./final-answer.ts";
+import { evaluate, tasks } from "./tasks.ts";
+import type { TaskId } from "./tasks.ts";
+
+const arms = ["adaptive", "openclaw-search", "openclaw-code"] as const;
+const taskId = z.custom<TaskId>(id => typeof id === "string" && Object.hasOwn(tasks, id));
+const trace = z.object({
+  trial: z.object({ id: z.string(), group: z.number(), task: taskId, seed: z.number(),
+    catalogSize: z.number(), arm: z.enum(arms), schemaMode: z.string() }),
+  exact: z.boolean(), grounded: z.boolean(), outcome: z.string(), tokens: z.number().nullable(),
+  observedTokens: z.number().nullable(), elapsedMs: z.number(), modelRequestMs: z.number(), requests: z.number(),
+  toolCalls: z.number().optional(), route: z.object({ strategy: z.string() }).optional(),
+  external: z.object({ modelCompleted: z.boolean(),
+    envelope: z.object({ final: z.string().nullable().optional() }).optional() }).optional(),
+  episode: z.object({ rawCandidate: z.unknown().optional() }).optional(),
+});
+type Row = z.infer<typeof trace>;
+
+function fencedExact(row: Row) {
+  if (row.exact) return true;
+  if (row.external && !row.external.modelCompleted) return false;
+  const raw = row.external?.envelope?.final ?? row.episode?.rawCandidate;
+  if (typeof raw !== "string") return false;
+  const blocks = [...raw.matchAll(/\x60\x60\x60json\s*\n([\s\S]*?)\n\x60\x60\x60/gi)];
+  return blocks.length === 1 && evaluate(row.trial.task, row.trial.seed, parseAnswer(blocks[0][1])).exact;
+}
+
+function pairedDelta(pairs: [Row, Row][], key: "tokens" | "elapsedMs" | "modelRequestMs") {
+  const diffs = pairs.flatMap(([lab, claw]) => lab[key] == null || claw[key] == null ? [] : [lab[key] - claw[key]])
+    .sort((a, b) => a - b);
+  const n = diffs.length;
+  return { n, median: n ? (diffs[Math.floor((n - 1) / 2)] + diffs[Math.floor(n / 2)]) / 2 : null };
+}
+
+const [directory] = process.argv.slice(2);
+if (!directory) throw new Error("Usage: node src/lab/openclaw-report.ts <completed-results-dir>");
+const read = async (name: string) => JSON.parse(await readFile(join(directory, name), "utf8"));
+const plan = z.object({ openClawVersion: z.string(), config: z.unknown(),
+  trials: z.array(z.looseObject({ id: z.string() })), host: z.unknown(), revision: z.string(), model: z.unknown() })
+  .parse(await read("plan.json"));
+const done = z.object({ status: z.literal("complete"), recorded: z.number() }).parse(await read("summary.json"));
+if (done.recorded !== plan.trials.length) throw new Error("Run counts differ");
+const rows = await Promise.all(plan.trials.map(async trial => {
+  const raw = await read("traces/" + trial.id + ".json");
+  if (!isDeepStrictEqual(raw.trial, trial)) throw new Error("Trace identity mismatch " + trial.id);
+  return trace.parse(raw);
+}));
+const grouped = Map.groupBy(rows, row => row.trial.group);
+const cases = [...grouped.values()].map(group => {
+  if (group.length !== arms.length || arms.some(arm => group.filter(row => row.trial.arm === arm).length !== 1)) {
+    throw new Error("Incomplete comparison group");
+  }
+  const first = group[0].trial;
+  if (group.some(({ trial }) => trial.task !== first.task || trial.seed !== first.seed
+    || trial.catalogSize !== first.catalogSize || trial.schemaMode !== first.schemaMode)) {
+    throw new Error("Mismatched scenario conditions in group " + first.group);
+  }
+  return group.map(row => ({ ...row, fencedExact: fencedExact(row) }));
+});
+const comparisons = Object.fromEntries(arms.slice(1).map(arm => {
+  const pairs: [Row, Row][] = cases.map(group => [group.find(row => row.trial.arm === "adaptive")!,
+    group.find(row => row.trial.arm === arm)!]);
+  const exact = pairs.filter(([lab, claw]) => lab.exact && claw.exact);
+  const withFence = pairs.filter(([lab, claw]) => fencedExact(lab) && fencedExact(claw));
+  return [arm, {
+    bothExact: exact.length,
+    adaptiveMinusOpenClawTokens: pairedDelta(exact, "tokens"),
+    adaptiveMinusOpenClawElapsedMs: pairedDelta(exact, "elapsedMs"),
+    adaptiveMinusOpenClawModelMs: pairedDelta(exact, "modelRequestMs"),
+    bothExactAllowingSingleEmbeddedJsonBlock: withFence.length,
+    adaptiveMinusOpenClawTokensAllowingSingleEmbeddedJsonBlock: pairedDelta(withFence, "tokens"),
+  }];
+}));
+console.log(JSON.stringify({
+  host: plan.host, revision: plan.revision, model: plan.model, openClawVersion: plan.openClawVersion,
+  config: plan.config, cases: cases.map(group => group.map(({ external, episode, ...row }) => row)), comparisons,
+  scores: Object.fromEntries(arms.map(arm => {
+    const selected = rows.filter(row => row.trial.arm === arm);
+    return [arm, { attempts: selected.length, exact: selected.filter(row => row.exact).length,
+      exactWithRequiredTools: selected.filter(row => row.exact && row.grounded).length,
+      exactAllowingSingleEmbeddedJsonBlock: selected.filter(fencedExact).length }];
+  })),
+}, null, 2));

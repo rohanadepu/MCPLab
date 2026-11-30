@@ -1,0 +1,404 @@
+{
+  "host": {
+    "cpu": "Apple M5",
+    "totalMemoryBytes": 25769803776,
+    "arch": "arm64",
+    "node": "v24.22.3"
+  },
+  "revision": "8251f60f2c41e1508a3936536b7872a1462b8062",
+  "model": {
+    "runtime": "ollama",
+    "version": "0.40.19",
+    "name": "qwen3.5:4b-q4_K_M",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "size": 3324173934,
+    "details": {
+      "parameter_size": "4.2B",
+      "quantization_level": "Q4_K_M"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "config": {
+      "model": "qwen3.5:4b-q4_K_M",
+      "context": 16384,
+      "maxOutput": 768,
+      "samplingSeed": 0,
+      "keepAlive": "15m",
+      "temperature": 0,
+      "think": false,
+      "truncate": false
+    }
+  },
+  "openClawVersion": "OpenClaw 2026.11.12 (d8f98b6)",
+  "config": {
+    "checkpoint": "qwen3.5:4b-q4_K_M",
+    "context": 16384,
+    "maxOutput": 768,
+    "cases": [
+      {
+        "task": "issue-status-by-id",
+        "catalogSize": 10,
+        "seed": 42,
+        "schemaMode": "input-only"
+      },
+      {
+        "task": "release-commit-diff",
+        "catalogSize": 25,
+        "seed": 103,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "event-rollup-verbose",
+        "catalogSize": 25,
+        "seed": 103,
+        "schemaMode": "input-output"
+      },
+      {
+        "task": "commerce-stock-fanout",
+        "catalogSize": 100,
+        "seed": 7,
+        "schemaMode": "input-output"
+      }
+    ]
+  },
+  "cases": [
+    [
+      {
+        "trial": {
+          "id": "trial-01",
+          "group": 1,
+          "task": "issue-status-by-id",
+          "seed": 42,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-only"
+        },
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4853,
+        "observedTokens": 4853,
+        "elapsedMs": 4688.778625,
+        "modelRequestMs": 4288.432791,
+        "requests": 2,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "traditional"
+        },
+        "fencedExact": true
+      },
+      {
+        "trial": {
+          "id": "trial-02",
+          "group": 1,
+          "task": "issue-status-by-id",
+          "seed": 42,
+          "catalogSize": 10,
+          "arm": "openclaw-search",
+          "schemaMode": "input-only"
+        },
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 7510,
+        "observedTokens": 7510,
+        "elapsedMs": 11566.729749999999,
+        "modelRequestMs": 6190.223915999999,
+        "requests": 2,
+        "toolCalls": 1,
+        "fencedExact": true
+      },
+      {
+        "trial": {
+          "id": "trial-03",
+          "group": 1,
+          "task": "issue-status-by-id",
+          "seed": 42,
+          "catalogSize": 10,
+          "arm": "openclaw-code",
+          "schemaMode": "input-only"
+        },
+        "exact": false,
+        "grounded": false,
+        "outcome": "turn_budget",
+        "tokens": 40680,
+        "observedTokens": 40680,
+        "elapsedMs": 47908.648457999996,
+        "modelRequestMs": 43136.371751,
+        "requests": 8,
+        "toolCalls": 0,
+        "fencedExact": false
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-04",
+          "group": 2,
+          "task": "release-commit-diff",
+          "seed": 103,
+          "catalogSize": 25,
+          "arm": "openclaw-search",
+          "schemaMode": "input-output"
+        },
+        "exact": false,
+        "grounded": true,
+        "outcome": "unstructured_answer",
+        "tokens": 40400,
+        "observedTokens": 40400,
+        "elapsedMs": 28193.599250000007,
+        "modelRequestMs": 22859.647790999996,
+        "requests": 5,
+        "toolCalls": 2,
+        "fencedExact": true
+      },
+      {
+        "trial": {
+          "id": "trial-05",
+          "group": 2,
+          "task": "release-commit-diff",
+          "seed": 103,
+          "catalogSize": 25,
+          "arm": "openclaw-code",
+          "schemaMode": "input-output"
+        },
+        "exact": false,
+        "grounded": true,
+        "outcome": "unstructured_answer",
+        "tokens": 51265,
+        "observedTokens": 51265,
+        "elapsedMs": 77875.978042,
+        "modelRequestMs": 72856.19879099999,
+        "requests": 8,
+        "toolCalls": 4,
+        "fencedExact": false
+      },
+      {
+        "trial": {
+          "id": "trial-06",
+          "group": 2,
+          "task": "release-commit-diff",
+          "seed": 103,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4354,
+        "observedTokens": 4354,
+        "elapsedMs": 12483.487125000014,
+        "modelRequestMs": 12037.318332999974,
+        "requests": 3,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-07",
+          "group": 3,
+          "task": "event-rollup-verbose",
+          "seed": 103,
+          "catalogSize": 25,
+          "arm": "openclaw-code",
+          "schemaMode": "input-output"
+        },
+        "exact": false,
+        "grounded": false,
+        "outcome": "turn_budget",
+        "tokens": 41661,
+        "observedTokens": 41661,
+        "elapsedMs": 58412.328750000015,
+        "modelRequestMs": 52413.01937599995,
+        "requests": 8,
+        "toolCalls": 0,
+        "fencedExact": false
+      },
+      {
+        "trial": {
+          "id": "trial-08",
+          "group": 3,
+          "task": "event-rollup-verbose",
+          "seed": 103,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 13863,
+        "observedTokens": 13863,
+        "elapsedMs": 15851.345916999999,
+        "modelRequestMs": 15048.552083000046,
+        "requests": 7,
+        "toolCalls": 5,
+        "route": {
+          "strategy": "code"
+        },
+        "fencedExact": true
+      },
+      {
+        "trial": {
+          "id": "trial-09",
+          "group": 3,
+          "task": "event-rollup-verbose",
+          "seed": 103,
+          "catalogSize": 25,
+          "arm": "openclaw-search",
+          "schemaMode": "input-output"
+        },
+        "exact": false,
+        "grounded": true,
+        "outcome": "turn_budget",
+        "tokens": 51522,
+        "observedTokens": 51522,
+        "elapsedMs": 39126.231457999995,
+        "modelRequestMs": 33118.823375999986,
+        "requests": 8,
+        "toolCalls": 10,
+        "fencedExact": false
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-10",
+          "group": 4,
+          "task": "commerce-stock-fanout",
+          "seed": 7,
+          "catalogSize": 100,
+          "arm": "adaptive",
+          "schemaMode": "input-output"
+        },
+        "exact": false,
+        "grounded": false,
+        "outcome": "incorrect_answer",
+        "tokens": 11001,
+        "observedTokens": 11001,
+        "elapsedMs": 13288.864041999972,
+        "modelRequestMs": 12800.51312399999,
+        "requests": 4,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": false
+      },
+      {
+        "trial": {
+          "id": "trial-11",
+          "group": 4,
+          "task": "commerce-stock-fanout",
+          "seed": 7,
+          "catalogSize": 100,
+          "arm": "openclaw-search",
+          "schemaMode": "input-output"
+        },
+        "exact": false,
+        "grounded": true,
+        "outcome": "unstructured_answer",
+        "tokens": 53440,
+        "observedTokens": 53440,
+        "elapsedMs": 57878.83254099998,
+        "modelRequestMs": 51731.98433300009,
+        "requests": 8,
+        "toolCalls": 20,
+        "fencedExact": true
+      },
+      {
+        "trial": {
+          "id": "trial-12",
+          "group": 4,
+          "task": "commerce-stock-fanout",
+          "seed": 7,
+          "catalogSize": 100,
+          "arm": "openclaw-code",
+          "schemaMode": "input-output"
+        },
+        "exact": false,
+        "grounded": false,
+        "outcome": "turn_budget",
+        "tokens": 44825,
+        "observedTokens": 44825,
+        "elapsedMs": 86342.48662499996,
+        "modelRequestMs": 80396.16304200003,
+        "requests": 8,
+        "toolCalls": 0,
+        "fencedExact": false
+      }
+    ]
+  ],
+  "comparisons": {
+    "openclaw-search": {
+      "bothExact": 1,
+      "adaptiveMinusOpenClawTokens": {
+        "n": 1,
+        "median": -2657
+      },
+      "adaptiveMinusOpenClawElapsedMs": {
+        "n": 1,
+        "median": -6877.951124999999
+      },
+      "adaptiveMinusOpenClawModelMs": {
+        "n": 1,
+        "median": -1901.7911249999988
+      },
+      "bothExactAllowingSingleEmbeddedJsonBlock": 2,
+      "adaptiveMinusOpenClawTokensAllowingSingleEmbeddedJsonBlock": {
+        "n": 2,
+        "median": -19351.5
+      }
+    },
+    "openclaw-code": {
+      "bothExact": 0,
+      "adaptiveMinusOpenClawTokens": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOpenClawElapsedMs": {
+        "n": 0,
+        "median": null
+      },
+      "adaptiveMinusOpenClawModelMs": {
+        "n": 0,
+        "median": null
+      },
+      "bothExactAllowingSingleEmbeddedJsonBlock": 0,
+      "adaptiveMinusOpenClawTokensAllowingSingleEmbeddedJsonBlock": {
+        "n": 0,
+        "median": null
+      }
+    }
+  },
+  "scores": {
+    "adaptive": {
+      "attempts": 4,
+      "exact": 3,
+      "exactWithRequiredTools": 3,
+      "exactAllowingSingleEmbeddedJsonBlock": 3
+    },
+    "openclaw-search": {
+      "attempts": 4,
+      "exact": 1,
+      "exactWithRequiredTools": 1,
+      "exactAllowingSingleEmbeddedJsonBlock": 3
+    },
+    "openclaw-code": {
+      "attempts": 4,
+      "exact": 0,
+      "exactWithRequiredTools": 0,
+      "exactAllowingSingleEmbeddedJsonBlock": 0
+    }
+  }
+}
