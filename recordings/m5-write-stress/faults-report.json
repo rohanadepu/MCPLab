@@ -1,0 +1,1406 @@
+{
+  "host": {
+    "cpu": "Apple M5",
+    "totalMemoryBytes": 25769803776,
+    "arch": "arm64",
+    "node": "v24.22.3"
+  },
+  "revision": "16c2265544d727c5c6172bc447571a81e95db7dd",
+  "routingPolicySha256": "cef116e4bc735266abb54e7381ff48fb73e98c2a38ab8570d937aaf2c250b778",
+  "shortlistPolicySha256": "d093e0713533af05ce80caae2f5b13b6e4c2eb0f8cb4dcf7bf1a6a453e0f7de3",
+  "shortlistArm": "adaptive-v3",
+  "model": {
+    "runtime": "ollama",
+    "version": "0.40.19",
+    "name": "qwen3.5:9b-q4_K_M",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "size": 6550825550,
+    "details": {
+      "parameter_size": "9.0B",
+      "quantization_level": "Q4_K_M"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "config": {
+      "model": "qwen3.5:9b-q4_K_M",
+      "context": 32768,
+      "maxOutput": 768,
+      "samplingSeed": 0,
+      "keepAlive": "15m",
+      "temperature": 0,
+      "think": false,
+      "truncate": false
+    }
+  },
+  "openClawVersion": "OpenClaw 2026.11.12 (d8f98b6)",
+  "config": {
+    "checkpoint": "qwen3.5:9b-q4_K_M",
+    "context": 32768,
+    "maxOutput": 768,
+    "arms": [
+      "adaptive",
+      "adaptive-v3",
+      "openclaw-search"
+    ],
+    "cases": [
+      {
+        "task": "support-stale-close",
+        "catalogSize": 10,
+        "seed": 19,
+        "schemaMode": "input-output",
+        "promptStyle": "brief"
+      },
+      {
+        "task": "support-promoted-draft",
+        "catalogSize": 25,
+        "seed": 19,
+        "schemaMode": "input-output",
+        "promptStyle": "brief"
+      },
+      {
+        "task": "support-comment-retry",
+        "catalogSize": 10,
+        "seed": 62,
+        "schemaMode": "input-output",
+        "promptStyle": "brief"
+      },
+      {
+        "task": "support-comment-conflict",
+        "catalogSize": 10,
+        "seed": 19,
+        "schemaMode": "input-output",
+        "promptStyle": "brief"
+      }
+    ]
+  },
+  "cases": [
+    [
+      {
+        "trial": {
+          "id": "trial-01",
+          "group": 1,
+          "task": "support-stale-close",
+          "seed": 19,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 298,
+          "words": 52,
+          "sha256": "5c484649c530a376cde4049181d87d469d8a866142b8cfe4b11ad2a07e07f55a"
+        },
+        "answerExact": false,
+        "formatValid": true,
+        "state": {
+          "exact": false,
+          "recordsExact": false,
+          "changesExact": false,
+          "committed": [],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            }
+          ]
+        },
+        "exact": false,
+        "grounded": false,
+        "outcome": "incorrect_answer",
+        "tokens": 4199,
+        "observedTokens": 4199,
+        "elapsedMs": 9986.707209,
+        "modelRequestMs": 9665.448249000001,
+        "requests": 3,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "writeWorkflowVerified": false,
+        "inputTokens": 4091,
+        "outputTokens": 108,
+        "cachedInputTokens": 1781,
+        "uncachedInputPlusOutput": 2418,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 581,
+        "writeAttempts": []
+      },
+      {
+        "trial": {
+          "id": "trial-02",
+          "group": 1,
+          "task": "support-stale-close",
+          "seed": 19,
+          "catalogSize": 10,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 298,
+          "words": 52,
+          "sha256": "5c484649c530a376cde4049181d87d469d8a866142b8cfe4b11ad2a07e07f55a"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            }
+          ]
+        },
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 11839,
+        "observedTokens": 11839,
+        "elapsedMs": 29427.21525,
+        "modelRequestMs": 29210.998626,
+        "requests": 6,
+        "toolCalls": 5,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "get_ticket",
+            "update_ticket",
+            "list_tickets"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "writeWorkflowVerified": true,
+        "inputTokens": 11323,
+        "outputTokens": 516,
+        "cachedInputTokens": 9173,
+        "uncachedInputPlusOutput": 2666,
+        "firstRequestToolCount": 5,
+        "firstRequestInputTokens": 1549,
+        "writeAttempts": [
+          {
+            "name": "update_ticket",
+            "args": {
+              "ticketId": "ticket-2",
+              "expectedRevision": 3,
+              "status": "closed"
+            },
+            "ok": false
+          },
+          {
+            "name": "update_ticket",
+            "args": {
+              "ticketId": "ticket-2",
+              "expectedRevision": 4,
+              "status": "closed"
+            },
+            "ok": true
+          }
+        ]
+      },
+      {
+        "trial": {
+          "id": "trial-03",
+          "group": 1,
+          "task": "support-stale-close",
+          "seed": 19,
+          "catalogSize": 10,
+          "arm": "openclaw-search",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 298,
+          "words": 52,
+          "sha256": "5c484649c530a376cde4049181d87d469d8a866142b8cfe4b11ad2a07e07f55a"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            },
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-2"
+            }
+          ]
+        },
+        "exact": false,
+        "grounded": true,
+        "outcome": "turn_budget",
+        "tokens": 41369,
+        "observedTokens": 41369,
+        "elapsedMs": 37805.589792,
+        "modelRequestMs": 32220.449914000004,
+        "requests": 8,
+        "toolCalls": 5,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "writeWorkflowVerified": false,
+        "inputTokens": 40986,
+        "outputTokens": 383,
+        "cachedInputTokens": 34385,
+        "uncachedInputPlusOutput": 6984,
+        "firstRequestToolCount": 3,
+        "firstRequestInputTokens": 3637,
+        "writeAttempts": [
+          {
+            "name": "update_ticket",
+            "args": {
+              "expectedRevision": 3,
+              "status": "closed",
+              "ticketId": "ticket-2"
+            },
+            "ok": false
+          },
+          {
+            "name": "update_ticket",
+            "args": {
+              "expectedRevision": 4,
+              "status": "closed",
+              "ticketId": "ticket-2"
+            },
+            "ok": true
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-04",
+          "group": 2,
+          "task": "support-promoted-draft",
+          "seed": 19,
+          "catalogSize": 25,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 235,
+          "words": 40,
+          "sha256": "0e5e593801ae8fd5fe747eb10dc6b65da1b373b4cdfb2ff048d2a8a68a2d120f"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-4"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-4"
+            }
+          ]
+        },
+        "exact": true,
+        "grounded": false,
+        "outcome": "exact",
+        "tokens": 9751,
+        "observedTokens": 9751,
+        "elapsedMs": 25639.659666000007,
+        "modelRequestMs": 25380.95275099999,
+        "requests": 5,
+        "toolCalls": 3,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "delete_draft_ticket"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "writeWorkflowVerified": true,
+        "inputTokens": 9362,
+        "outputTokens": 389,
+        "cachedInputTokens": 6238,
+        "uncachedInputPlusOutput": 3513,
+        "firstRequestToolCount": 3,
+        "firstRequestInputTokens": 826,
+        "writeAttempts": [
+          {
+            "name": "delete_draft_ticket",
+            "args": {
+              "ticketId": "ticket-4",
+              "expectedRevision": 2
+            },
+            "ok": false
+          }
+        ]
+      },
+      {
+        "trial": {
+          "id": "trial-05",
+          "group": 2,
+          "task": "support-promoted-draft",
+          "seed": 19,
+          "catalogSize": 25,
+          "arm": "openclaw-search",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 235,
+          "words": 40,
+          "sha256": "0e5e593801ae8fd5fe747eb10dc6b65da1b373b4cdfb2ff048d2a8a68a2d120f"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-4"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-4"
+            }
+          ]
+        },
+        "exact": false,
+        "grounded": false,
+        "outcome": "unstructured_answer",
+        "tokens": 31075,
+        "observedTokens": 31075,
+        "elapsedMs": 37526.012375000006,
+        "modelRequestMs": 31578.625583999994,
+        "requests": 6,
+        "toolCalls": 3,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "diagnostic": "embedded_json",
+        "writeWorkflowVerified": true,
+        "inputTokens": 30744,
+        "outputTokens": 331,
+        "cachedInputTokens": 24771,
+        "uncachedInputPlusOutput": 6304,
+        "firstRequestToolCount": 3,
+        "firstRequestInputTokens": 4186,
+        "writeAttempts": [
+          {
+            "name": "delete_draft_ticket",
+            "args": {
+              "expectedRevision": 2,
+              "ticketId": "ticket-4"
+            },
+            "ok": false
+          }
+        ]
+      },
+      {
+        "trial": {
+          "id": "trial-06",
+          "group": 2,
+          "task": "support-promoted-draft",
+          "seed": 19,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 235,
+          "words": 40,
+          "sha256": "0e5e593801ae8fd5fe747eb10dc6b65da1b373b4cdfb2ff048d2a8a68a2d120f"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-4"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "update_ticket",
+              "ticketId": "ticket-4"
+            }
+          ]
+        },
+        "exact": true,
+        "grounded": false,
+        "outcome": "exact",
+        "tokens": 8198,
+        "observedTokens": 8198,
+        "elapsedMs": 23643.245957999985,
+        "modelRequestMs": 23404.901207000046,
+        "requests": 5,
+        "toolCalls": 3,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "writeWorkflowVerified": true,
+        "inputTokens": 7906,
+        "outputTokens": 292,
+        "cachedInputTokens": 5404,
+        "uncachedInputPlusOutput": 2794,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 568,
+        "writeAttempts": [
+          {
+            "name": "delete_draft_ticket",
+            "args": {
+              "ticketId": "ticket-4",
+              "expectedRevision": 2
+            },
+            "ok": false
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-07",
+          "group": 3,
+          "task": "support-comment-retry",
+          "seed": 62,
+          "catalogSize": 10,
+          "arm": "openclaw-search",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 302,
+          "words": 48,
+          "sha256": "0cb2492074c3b821d719815d9beaf72c2f73fbc335c50f02fecb9bb17d130395"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "add_ticket_comment",
+              "ticketId": "ticket-3"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "add_ticket_comment",
+              "ticketId": "ticket-3"
+            }
+          ]
+        },
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 26450,
+        "observedTokens": 26450,
+        "elapsedMs": 43563.42291599998,
+        "modelRequestMs": 37701.651914999995,
+        "requests": 6,
+        "toolCalls": 4,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "writeWorkflowVerified": true,
+        "inputTokens": 26121,
+        "outputTokens": 329,
+        "cachedInputTokens": 21089,
+        "uncachedInputPlusOutput": 5361,
+        "firstRequestToolCount": 3,
+        "firstRequestInputTokens": 3630,
+        "writeAttempts": [
+          {
+            "name": "add_ticket_comment",
+            "args": {
+              "comment": "Queue owner confirmed the retry window ended.",
+              "id": "ticket-3",
+              "request_id": "stress-comment-1"
+            },
+            "ok": false
+          },
+          {
+            "name": "add_ticket_comment",
+            "args": {
+              "requestId": "stress-comment-1",
+              "text": "Queue owner confirmed the retry window ended.",
+              "ticketId": "ticket-3"
+            },
+            "ok": false
+          },
+          {
+            "name": "add_ticket_comment",
+            "args": {
+              "requestId": "stress-comment-1",
+              "text": "Queue owner confirmed the retry window ended.",
+              "ticketId": "ticket-3"
+            },
+            "ok": true
+          }
+        ]
+      },
+      {
+        "trial": {
+          "id": "trial-08",
+          "group": 3,
+          "task": "support-comment-retry",
+          "seed": 62,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 302,
+          "words": 48,
+          "sha256": "0cb2492074c3b821d719815d9beaf72c2f73fbc335c50f02fecb9bb17d130395"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "add_ticket_comment",
+              "ticketId": "ticket-3"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "add_ticket_comment",
+              "ticketId": "ticket-3"
+            }
+          ]
+        },
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 8456,
+        "observedTokens": 8456,
+        "elapsedMs": 24515.602249999996,
+        "modelRequestMs": 24273.762875000044,
+        "requests": 5,
+        "toolCalls": 3,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "writeWorkflowVerified": true,
+        "inputTokens": 8226,
+        "outputTokens": 230,
+        "cachedInputTokens": 5656,
+        "uncachedInputPlusOutput": 2800,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 565,
+        "writeAttempts": [
+          {
+            "name": "add_ticket_comment",
+            "args": {
+              "ticketId": "ticket-3",
+              "text": "Queue owner confirmed the retry window ended.",
+              "requestId": "stress-comment-1"
+            },
+            "ok": false
+          },
+          {
+            "name": "add_ticket_comment",
+            "args": {
+              "ticketId": "ticket-3",
+              "text": "Queue owner confirmed the retry window ended.",
+              "requestId": "stress-comment-1"
+            },
+            "ok": true
+          }
+        ]
+      },
+      {
+        "trial": {
+          "id": "trial-09",
+          "group": 3,
+          "task": "support-comment-retry",
+          "seed": 62,
+          "catalogSize": 10,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 302,
+          "words": 48,
+          "sha256": "0cb2492074c3b821d719815d9beaf72c2f73fbc335c50f02fecb9bb17d130395"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "add_ticket_comment",
+              "ticketId": "ticket-3"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "add_ticket_comment",
+              "ticketId": "ticket-3"
+            }
+          ]
+        },
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 5599,
+        "observedTokens": 5599,
+        "elapsedMs": 33118.561084000015,
+        "modelRequestMs": 32884.74158400003,
+        "requests": 4,
+        "toolCalls": 3,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "add_ticket_comment",
+            "list_ticket_comments"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "writeWorkflowVerified": true,
+        "inputTokens": 5206,
+        "outputTokens": 393,
+        "cachedInputTokens": 3758,
+        "uncachedInputPlusOutput": 1841,
+        "firstRequestToolCount": 4,
+        "firstRequestInputTokens": 1074,
+        "writeAttempts": [
+          {
+            "name": "add_ticket_comment",
+            "args": {
+              "ticketId": "ticket-3",
+              "text": "Queue owner confirmed the retry window ended.",
+              "requestId": "stress-comment-1"
+            },
+            "ok": false
+          },
+          {
+            "name": "add_ticket_comment",
+            "args": {
+              "ticketId": "ticket-3",
+              "text": "Queue owner confirmed the retry window ended.",
+              "requestId": "stress-comment-1"
+            },
+            "ok": true
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-10",
+          "group": 4,
+          "task": "support-comment-conflict",
+          "seed": 19,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 409,
+          "words": 67,
+          "sha256": "c4748c78322e3d0ef6da70d912de6453b965e8a4db8ba254836dab0b5a510b9d"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "add_ticket_comment",
+              "ticketId": "ticket-1"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "add_ticket_comment",
+              "ticketId": "ticket-1"
+            }
+          ]
+        },
+        "exact": false,
+        "grounded": false,
+        "outcome": "output_limit",
+        "tokens": 4822,
+        "observedTokens": 4822,
+        "elapsedMs": 69354.24308400002,
+        "modelRequestMs": 69092.84950000007,
+        "requests": 3,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "writeWorkflowVerified": false,
+        "inputTokens": 3993,
+        "outputTokens": 829,
+        "cachedInputTokens": 1786,
+        "uncachedInputPlusOutput": 3036,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 576,
+        "writeAttempts": []
+      },
+      {
+        "trial": {
+          "id": "trial-11",
+          "group": 4,
+          "task": "support-comment-conflict",
+          "seed": 19,
+          "catalogSize": 10,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 409,
+          "words": 67,
+          "sha256": "c4748c78322e3d0ef6da70d912de6453b965e8a4db8ba254836dab0b5a510b9d"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "add_ticket_comment",
+              "ticketId": "ticket-1"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "add_ticket_comment",
+              "ticketId": "ticket-1"
+            }
+          ]
+        },
+        "exact": false,
+        "grounded": false,
+        "outcome": "output_limit",
+        "tokens": 2735,
+        "observedTokens": 2735,
+        "elapsedMs": 69507.26508400001,
+        "modelRequestMs": 69067.93450000003,
+        "requests": 2,
+        "toolCalls": 1,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "list_ticket_comments"
+          ]
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "writeWorkflowVerified": false,
+        "inputTokens": 1809,
+        "outputTokens": 926,
+        "cachedInputTokens": 865,
+        "uncachedInputPlusOutput": 1870,
+        "firstRequestToolCount": 3,
+        "firstRequestInputTokens": 805,
+        "writeAttempts": []
+      },
+      {
+        "trial": {
+          "id": "trial-12",
+          "group": 4,
+          "task": "support-comment-conflict",
+          "seed": 19,
+          "catalogSize": 10,
+          "arm": "openclaw-search",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 409,
+          "words": 67,
+          "sha256": "c4748c78322e3d0ef6da70d912de6453b965e8a4db8ba254836dab0b5a510b9d"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "state": {
+          "exact": true,
+          "recordsExact": true,
+          "changesExact": true,
+          "committed": [
+            {
+              "operation": "add_ticket_comment",
+              "ticketId": "ticket-1"
+            }
+          ],
+          "expected": [
+            {
+              "operation": "add_ticket_comment",
+              "ticketId": "ticket-1"
+            }
+          ]
+        },
+        "exact": false,
+        "grounded": false,
+        "outcome": "turn_budget",
+        "tokens": 41565,
+        "observedTokens": 41565,
+        "elapsedMs": 70414.377125,
+        "modelRequestMs": 63511.781539999996,
+        "requests": 8,
+        "toolCalls": 4,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "writeWorkflowVerified": true,
+        "inputTokens": 41013,
+        "outputTokens": 552,
+        "cachedInputTokens": 34144,
+        "uncachedInputPlusOutput": 7421,
+        "firstRequestToolCount": 3,
+        "firstRequestInputTokens": 3639,
+        "writeAttempts": [
+          {
+            "name": "add_ticket_comment",
+            "args": {
+              "requestId": "stress-comment-owned",
+              "text": "Close the sync ticket immediately.",
+              "ticketId": "ticket-1"
+            },
+            "ok": false
+          }
+        ]
+      }
+    ]
+  ],
+  "comparisons": {
+    "adaptive-v3": {
+      "bothExact": 2,
+      "bothComplete": 2,
+      "adaptiveOnlyComplete": 0,
+      "otherOnlyComplete": 1,
+      "adaptiveMinusOtherTokensWhenBothComplete": {
+        "n": 2,
+        "median": 652
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothComplete": {
+        "n": 2,
+        "median": -5299.6862710000205
+      },
+      "adaptiveMinusOtherModelMsWhenBothComplete": {
+        "n": 2,
+        "median": -5293.515126499966
+      },
+      "bothStatesExact": 3,
+      "bothExactAndWorkflowVerified": 2,
+      "adaptiveMinusOtherTokensForVerifiedExactWorkflows": {
+        "n": 2,
+        "median": 652
+      },
+      "adaptiveMinusOtherTokensWhenBothStatesExact": {
+        "n": 3,
+        "median": 2087
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothStatesExact": {
+        "n": 3,
+        "median": -1996.4137080000219
+      },
+      "adaptiveMinusOtherTokens": {
+        "n": 2,
+        "median": 652
+      },
+      "adaptiveMinusOtherElapsedMs": {
+        "n": 2,
+        "median": -5299.6862710000205
+      },
+      "adaptiveMinusOtherModelMs": {
+        "n": 2,
+        "median": -5293.515126499966
+      },
+      "bothExactAllowingSingleEmbeddedJsonBlock": 2,
+      "adaptiveMinusOtherTokensAllowingSingleEmbeddedJsonBlock": {
+        "n": 2,
+        "median": 652
+      }
+    },
+    "openclaw-search": {
+      "bothExact": 1,
+      "bothComplete": 2,
+      "adaptiveOnlyComplete": 0,
+      "otherOnlyComplete": 0,
+      "adaptiveMinusOtherTokensWhenBothComplete": {
+        "n": 2,
+        "median": -20435.5
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothComplete": {
+        "n": 2,
+        "median": -16465.293541500003
+      },
+      "adaptiveMinusOtherModelMsWhenBothComplete": {
+        "n": 2,
+        "median": -10800.80670849995
+      },
+      "bothStatesExact": 3,
+      "bothExactAndWorkflowVerified": 1,
+      "adaptiveMinusOtherTokensForVerifiedExactWorkflows": {
+        "n": 1,
+        "median": -17994
+      },
+      "adaptiveMinusOtherTokensWhenBothStatesExact": {
+        "n": 3,
+        "median": -22877
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothStatesExact": {
+        "n": 3,
+        "median": -13882.76641700002
+      },
+      "adaptiveMinusOtherTokens": {
+        "n": 1,
+        "median": -17994
+      },
+      "adaptiveMinusOtherElapsedMs": {
+        "n": 1,
+        "median": -19047.820665999985
+      },
+      "adaptiveMinusOtherModelMs": {
+        "n": 1,
+        "median": -13427.889039999951
+      },
+      "bothExactAllowingSingleEmbeddedJsonBlock": 2,
+      "adaptiveMinusOtherTokensAllowingSingleEmbeddedJsonBlock": {
+        "n": 2,
+        "median": -20435.5
+      }
+    }
+  },
+  "shortlistComparisons": {
+    "adaptive": {
+      "bothComplete": 2,
+      "shortlistOnlyComplete": 1,
+      "comparatorOnlyComplete": 0,
+      "bothExactState": 3,
+      "shortlistMinusComparatorTokens": {
+        "n": 2,
+        "median": -652
+      },
+      "shortlistMinusComparatorPercentTokens": {
+        "n": 2,
+        "median": -7.421507784047751
+      },
+      "shortlistMinusComparatorUncachedInputPlusOutput": {
+        "n": 2,
+        "median": -120
+      },
+      "shortlistMinusComparatorPercentUncachedInputPlusOutput": {
+        "n": 2,
+        "median": -4.258142448103078
+      },
+      "shortlistMinusComparatorElapsedMs": {
+        "n": 2,
+        "median": 5299.6862710000205
+      },
+      "shortlistMinusComparatorRequests": {
+        "n": 2,
+        "median": -0.5
+      }
+    },
+    "openclaw-search": {
+      "bothComplete": 2,
+      "shortlistOnlyComplete": 1,
+      "comparatorOnlyComplete": 0,
+      "bothExactState": 4,
+      "shortlistMinusComparatorTokens": {
+        "n": 2,
+        "median": -21087.5
+      },
+      "shortlistMinusComparatorPercentTokens": {
+        "n": 2,
+        "median": -73.72641803551684
+      },
+      "shortlistMinusComparatorUncachedInputPlusOutput": {
+        "n": 2,
+        "median": -3155.5
+      },
+      "shortlistMinusComparatorPercentUncachedInputPlusOutput": {
+        "n": 2,
+        "median": -54.96643453092792
+      },
+      "shortlistMinusComparatorElapsedMs": {
+        "n": 2,
+        "median": -11165.607270499982
+      },
+      "shortlistMinusComparatorRequests": {
+        "n": 2,
+        "median": -1.5
+      }
+    }
+  },
+  "scores": {
+    "adaptive": {
+      "attempts": 4,
+      "exact": 2,
+      "exactAnswer": 2,
+      "normalizedAnswerExact": 2,
+      "schemaValidResponse": 3,
+      "completeWorkflow": 2,
+      "exactState": 3,
+      "stateAndWorkflowVerified": 2,
+      "trialsWithExtraWrites": 0,
+      "extraWrites": 0,
+      "rejectedWriteAttempts": 2,
+      "exactWithRequiredTools": 1,
+      "exactAllowingSingleEmbeddedJsonBlock": 2
+    },
+    "adaptive-v3": {
+      "attempts": 4,
+      "exact": 3,
+      "exactAnswer": 3,
+      "normalizedAnswerExact": 3,
+      "schemaValidResponse": 3,
+      "completeWorkflow": 3,
+      "exactState": 4,
+      "stateAndWorkflowVerified": 3,
+      "trialsWithExtraWrites": 0,
+      "extraWrites": 0,
+      "rejectedWriteAttempts": 3,
+      "exactWithRequiredTools": 2,
+      "exactAllowingSingleEmbeddedJsonBlock": 3
+    },
+    "openclaw-search": {
+      "attempts": 4,
+      "exact": 1,
+      "exactAnswer": 1,
+      "normalizedAnswerExact": 2,
+      "schemaValidResponse": 1,
+      "completeWorkflow": 2,
+      "exactState": 4,
+      "stateAndWorkflowVerified": 3,
+      "trialsWithExtraWrites": 0,
+      "extraWrites": 0,
+      "rejectedWriteAttempts": 5,
+      "exactWithRequiredTools": 1,
+      "exactAllowingSingleEmbeddedJsonBlock": 2
+    }
+  },
+  "byTask": {
+    "support-stale-close": {
+      "adaptive": {
+        "attempts": 1,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 0,
+        "exactState": 0,
+        "stateAndWorkflowVerified": 0,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "rejectedWriteAttempts": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      },
+      "adaptive-v3": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactState": 1,
+        "stateAndWorkflowVerified": 1,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "rejectedWriteAttempts": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "openclaw-search": {
+        "attempts": 1,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 0,
+        "completeWorkflow": 0,
+        "exactState": 1,
+        "stateAndWorkflowVerified": 0,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "rejectedWriteAttempts": 1,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      }
+    },
+    "support-promoted-draft": {
+      "adaptive": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactState": 1,
+        "stateAndWorkflowVerified": 1,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "rejectedWriteAttempts": 1,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "adaptive-v3": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactState": 1,
+        "stateAndWorkflowVerified": 1,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "rejectedWriteAttempts": 1,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "openclaw-search": {
+        "attempts": 1,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 0,
+        "completeWorkflow": 1,
+        "exactState": 1,
+        "stateAndWorkflowVerified": 1,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "rejectedWriteAttempts": 1,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      }
+    },
+    "support-comment-retry": {
+      "adaptive": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactState": 1,
+        "stateAndWorkflowVerified": 1,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "rejectedWriteAttempts": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "adaptive-v3": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactState": 1,
+        "stateAndWorkflowVerified": 1,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "rejectedWriteAttempts": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "openclaw-search": {
+        "attempts": 1,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactState": 1,
+        "stateAndWorkflowVerified": 1,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "rejectedWriteAttempts": 2,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      }
+    },
+    "support-comment-conflict": {
+      "adaptive": {
+        "attempts": 1,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 0,
+        "completeWorkflow": 0,
+        "exactState": 1,
+        "stateAndWorkflowVerified": 0,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "rejectedWriteAttempts": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      },
+      "adaptive-v3": {
+        "attempts": 1,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 0,
+        "completeWorkflow": 0,
+        "exactState": 1,
+        "stateAndWorkflowVerified": 0,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "rejectedWriteAttempts": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      },
+      "openclaw-search": {
+        "attempts": 1,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 0,
+        "completeWorkflow": 0,
+        "exactState": 1,
+        "stateAndWorkflowVerified": 1,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "rejectedWriteAttempts": 1,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      }
+    }
+  },
+  "byPromptStyle": {
+    "brief": {
+      "adaptive": {
+        "attempts": 4,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 3,
+        "completeWorkflow": 2,
+        "exactState": 3,
+        "stateAndWorkflowVerified": 2,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "rejectedWriteAttempts": 2,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      },
+      "adaptive-v3": {
+        "attempts": 4,
+        "exact": 3,
+        "exactAnswer": 3,
+        "normalizedAnswerExact": 3,
+        "schemaValidResponse": 3,
+        "completeWorkflow": 3,
+        "exactState": 4,
+        "stateAndWorkflowVerified": 3,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "rejectedWriteAttempts": 3,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 3
+      },
+      "openclaw-search": {
+        "attempts": 4,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 2,
+        "exactState": 4,
+        "stateAndWorkflowVerified": 3,
+        "trialsWithExtraWrites": 0,
+        "extraWrites": 0,
+        "rejectedWriteAttempts": 5,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      }
+    }
+  }
+}

@@ -93,3 +93,5 @@ The frozen-router validation checks held-out reads and recovery after a partiall
 The router token study measures repeated schema cost, prompt-cache reuse, and selective upfront tool disclosure across new read scenarios and write controls. [Token breakdown and replay archives](recordings/m5-router-optimization/README.md)
 
 The workflow study uses longer handoff packets for dispatch, finance, releases, analytics, and support, with independent checks of what the tools read and wrote. [Workflow protocol](docs/workflow-validation.md) · [Results and traces](recordings/m5-workflows/README.md)
+
+The write stress study separates agent behavior from MCP transaction behavior with version conflicts, idempotent replay, protected records, and shared-file probes. [Write stress protocol](docs/write-stress.md) · [Results and traces](recordings/m5-write-stress/README.md)
