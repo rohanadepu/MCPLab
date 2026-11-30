@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "label": "M5 Adaptive token cutoff replay",
+  "models": [
+    "qwen3.5:4b-q4_K_M"
+  ],
+  "strategies": [
+    "traditional",
+    "search",
+    "code",
+    "adaptive"
+  ],
+  "tasks": [
+    "deployment-service-by-id",
+    "release-commit-diff"
+  ],
+  "catalogSizes": [
+    10
+  ],
+  "seeds": [
+    103
+  ],
+  "repetitions": 1,
+  "context": 16384,
+  "maxOutput": 768,
+  "latencyMs": 0,
+  "schemaMode": "input-output"
+}

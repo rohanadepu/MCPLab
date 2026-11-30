@@ -45,7 +45,10 @@ test("guest deadlines, aggregate calls, heap size and output bytes are bounded",
   );
   assert.equal((await run("while (true) {}", 300)).ok, false);
   assert.equal((await run("return new ArrayBuffer(32 * 1024 * 1024);")).ok, false);
-  assert.equal((await run('return "x".repeat(25000);')).ok, false);
+  const oversized = await run('return "x".repeat(25000);');
+  assert.equal(oversized.ok, false);
+  assert.equal(oversized.errorCode, "output_too_large");
+  assert.match(oversized.error, /return only the requested fields or counts/);
   assert.equal((await run("await tools.lookup(); return await tools.lookup();")).ok, false);
   assert.equal(calls, 1);
 });

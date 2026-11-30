@@ -9,11 +9,12 @@ import type { TaskId } from "../src/lab/tasks.ts";
 import type { ModelAdapter, ToolCall } from "../src/model/ollama.ts";
 
 test("routing uses catalog cost, context, and the instruction", () => {
-  assert.equal(chooseStrategy("Find a deployment by ID.", 12_000, 16_384, 768).strategy, "traditional");
+  assert.equal(chooseStrategy("Find a deployment by ID.", 6_000, 16_384, 768).strategy, "traditional");
+  assert.equal(chooseStrategy("Find a deployment by ID.", 12_000, 16_384, 768).strategy, "search");
   assert.equal(chooseStrategy("Find a deployment by ID.", 30_000, 16_384, 768).strategy, "search");
-  assert.equal(chooseStrategy("Find a deployment by ID.", 12_000, 4_096, 768).strategy, "search");
+  assert.equal(chooseStrategy("Find a deployment by ID.", 6_000, 4_096, 768).strategy, "search");
   assert.equal(chooseStrategy("Count diagnostic events for each incident.", 30_000, 16_384, 768).strategy, "code");
-  assert.equal(chooseStrategy("Read the first event.", 12_000, 16_384, 768).strategy, "traditional");
+  assert.equal(chooseStrategy("Read the first event.", 6_000, 16_384, 768).strategy, "traditional");
 });
 
 test("adaptive episodes use the selected tool interface on real MCP servers", async t => {
@@ -51,7 +52,7 @@ test("adaptive episodes use the selected tool interface on real MCP servers", as
           return { message: { content: "", tool_calls: [{ function: call }] } };
         },
       };
-      const episode = await runEpisode(model, item.task, "adaptive", { seed: 7, latencyMs: 0, catalogSize: item.catalog });
+      const episode = await runEpisode(model, item.task, "adaptive", { seed: 7, latencyMs: 0, catalogSize: item.catalog, schemaMode: item.mode === "traditional" ? "input-only" : "input-output" });
       assert.equal(episode.routing?.strategy, item.mode);
       assert.equal(episode.strategy, "adaptive");
       assert.equal(episode.exact, true, episode.failure);

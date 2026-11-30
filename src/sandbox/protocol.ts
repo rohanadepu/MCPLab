@@ -10,7 +10,7 @@ export const sandboxLimits = {
 
 export type Outcome =
   | { ok: true; value: unknown; resultChannel?: "console"; implicitReturn?: true }
-  | { ok: false; error: string; errorCode?: "syntax" | "missing_result" | "invalid_arguments" | "duplicate_script"; retryExhausted?: true };
+  | { ok: false; error: string; errorCode?: "syntax" | "missing_result" | "invalid_arguments" | "output_too_large" | "duplicate_script"; retryExhausted?: true };
 export type ParentMessage =
   | { type: "start"; source: string; names: string[]; timeoutMs: number }
   | { type: "result"; id: number; outcome: Outcome };

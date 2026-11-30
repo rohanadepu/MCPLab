@@ -105,9 +105,13 @@ async function execute({ source, names, timeoutMs }: Extract<ParentMessage, { ty
     pump();
     const output = vm.unwrapResult(await resolved);
     const json = output.consume(value => vm.getString(value));
-    if (Buffer.byteLength(json) > sandboxLimits.outputBytes) throw new Error("Guest output exceeds the byte limit");
-    const parsed = JSON.parse(json);
     if (failureReported) return;
+    if (Buffer.byteLength(json) > sandboxLimits.outputBytes) {
+      send({ type: "end", outcome: { ok: false, errorCode: "output_too_large",
+        error: `Guest output exceeds the byte limit (${sandboxLimits.outputBytes} bytes). Reduce the data inside the script and return only the requested fields or counts.` } });
+      return;
+    }
+    const parsed = JSON.parse(json);
     if (!Object.hasOwn(parsed, "value")) {
       send({ type: "end", outcome: { ok: false, errorCode: "missing_result",
         error: "The script finished without a JSON result. Put an explicit return in the outer body." } });

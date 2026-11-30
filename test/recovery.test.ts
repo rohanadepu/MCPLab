@@ -151,3 +151,29 @@ test("a caught tool validation error remains actionable when the script yields n
   assert.equal(measure(run).invalidArguments, 1);
   assert.ok(run.toolAttempts > 2);
 });
+
+test("an oversized sandbox result can be reduced without rerunning the identical script", async () => {
+  const raw = call("execute_js", { source: 'return await tools.list_incident_events({ incidentId: "inc-1-2" });' });
+  const reduced = call("execute_js", { source: `
+    const counts = {};
+    for (const incidentId of ["inc-1-2", "inc-1-3", "inc-2-2", "inc-2-3"]) {
+      const { items } = await tools.list_incident_events({ incidentId });
+      counts[incidentId] = items.filter(item => item.signature === "downstream_timeout").length;
+    }
+    return { counts };
+  ` });
+  const commands = [call("search_tools", { query: "list incident events" }), raw, raw, reduced];
+  let step = 0;
+  const adapter: ModelAdapter = { config, async chat(messages) {
+    const last = messages.at(-1)?.content ?? "";
+    if (step === 2) assert.match(last, /output_too_large.*return only the requested fields or counts/);
+    if (step === 3) assert.match(last, /duplicate_script.*return only the requested fields or counts/);
+    const next = commands[step++] ?? call("submit_answer", JSON.parse(last).value);
+    return { message: { content: "", tool_calls: [next] } };
+  } };
+  const run = await runEpisode(adapter, "event-rollup-verbose", "adaptive", { seed: 103, latencyMs: 0, catalogSize: 25 });
+  assert.equal(run.routing?.strategy, "code");
+  assert.equal(run.exact, true);
+  assert.equal(run.toolAttempts, 5);
+  assert.equal(measure(run).duplicateScripts, 1);
+});

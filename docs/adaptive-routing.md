@@ -3,10 +3,10 @@
 CodeModeLab can choose a strategy before the first model request. The host observes the user's instruction, the serialized native schemas from the permitted catalog, and the requested model context and output limits. It uses a rule with no model call. The episode records the selected strategy, reason, catalog estimate, and decision time.
 
 1. Route requests that mention log, event, telemetry, or diagnostic aggregation over a set to Code Mode.
-2. Use Traditional MCP if the catalog estimate fits one quarter of the context remaining after reserving the output allowance.
+2. Use Traditional MCP if the catalog estimate fits one quarter of the context remaining after reserving the output allowance, capped at 2,000 estimated tokens.
 3. Use Search-based MCP for other catalogs.
 
-The catalog estimate is UTF-8 schema bytes divided by four and rounded up. Runtime-reported tokens measure actual cost. The initial rule uses task words as hints for likely payload size. Identical prompts can produce different response sizes. The route runs once per episode, using the same discovery, tool broker, and sandbox as the fixed arms. It receives no fixture, expected answer, task ID, or list of scored tools.
+The catalog estimate is UTF-8 schema bytes divided by four and rounded up. Runtime-reported tokens measure actual cost. The 2,000-token cap is provisional. It routes the full schemas from both ten-tool smoke cases to Search after their measured token results. The initial rule uses task words as hints for likely payload size. Identical prompts can produce different response sizes. The route runs once per episode, using the same discovery, tool broker, and sandbox as the fixed arms. It receives no fixture, expected answer, task ID, or list of scored tools.
 
 ## Existing systems
 
@@ -37,3 +37,7 @@ The smoke plan is complete. [Results and all 24 traces](../recordings/m5-adaptiv
 - Give structured callers a read-only endpoint with field projection or native aggregation. Retain the current verbose endpoint and compare both with identical ground truth. This tests whether reducing the tool output can recover the Code Mode benefit through a conventional call.
 - Compare routing to all fixed arms across unseen prompts, two checkpoints, seeds, and larger catalogs. Separate uniformly sampled workload results from targeted diagnostics. Count timeouts and measure routing cost. Add a hindsight best exact arm as an upper bound on what this mode selection could achieve.
 - Evaluate a host-approved reusable workflow for repeated aggregations. Saved snippets amortize generation over recurring work. [Cloudflare Code Mode](https://developers.cloudflare.com/agents/tools/codemode/)
+
+## Follow-up plans
+
+The token-cutoff and output-recovery plans repeat three smoke cases after lowering the direct schema allowance and surfacing oversized sandbox results as a retryable correction. Identical failed scripts receive the original reduction guidance without reissuing their tool calls. The lean-catalog plan checks an input-only catalog on a separate lookup and seed. Each plan compares all four arms. The repeated cases measure changes against the original run. The lean-catalog case checks a separate regime.
