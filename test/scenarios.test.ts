@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { z } from "zod";
+import { holdoutScenarios } from "../src/lab/holdout-scenarios.ts";
 import { evaluate, tasks } from "../src/lab/tasks.ts";
 import type { TaskId } from "../src/lab/tasks.ts";
 import { createTrialPlan } from "../src/lab/pilot.ts";
@@ -77,14 +78,14 @@ test("MCP payload and page contrasts keep schema and underlying records equivale
   assert.deepEqual([...first.items, ...second.items], full.items);
 });
 
-test("the head-to-head plan covers all scenarios and counterbalances both strategies", async () => {
+test("the development plan covers its scenario set and counterbalances both strategies", async () => {
   const read = async (name: string) =>
     JSON.parse(await readFile(new URL("../experiments/m5-head-to-head-" + name + ".json", import.meta.url), "utf8"));
   const quick = createTrialPlan(await read("quick"));
   assert.equal(quick.length, 16);
   assert.deepEqual(quick.slice(0, 4).map(row => row.strategy), ["search", "code", "code", "search"]);
   const full = createTrialPlan(await read("full"));
-  const operations = Object.entries(tasks).filter(([, definition]) => !definition.toolset).map(([name]) => name);
+  const operations = Object.entries(tasks).filter(([name, definition]) => !definition.toolset && !Object.hasOwn(holdoutScenarios, name)).map(([name]) => name);
   assert.equal(full.length, operations.length * 8);
   assert.deepEqual(new Set(full.map(row => row.taskId)), new Set(operations));
   for (let index = 0; index < full.length; index += 2) {

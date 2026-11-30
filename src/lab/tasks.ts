@@ -2,6 +2,7 @@ import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { evaluationDate, makeFixtures } from "../mcp/fixtures.ts";
 import { task } from "./task-definition.ts";
+import { holdoutScenarios } from "./holdout-scenarios.ts";
 import { supportScenarios } from "./support-scenarios.ts";
 import { businessScenarios } from "./business-scenarios.ts";
 import { scenarios } from "./scenarios.ts";
@@ -116,6 +117,7 @@ export const tasks = {
   ...scenarios,
   ...businessScenarios,
   ...supportScenarios,
+  ...holdoutScenarios,
 } as const;
 
 export type TaskId = keyof typeof tasks;
@@ -149,7 +151,7 @@ function compareFields(actual: unknown, expected: unknown): [matches: number, to
 
 export function evaluate(taskId: TaskId, seed: number, submitted: unknown) {
   const selected = tasks[taskId];
-  const expected = selected.solve(makeFixtures(seed, selected.fixture));
+  const expected = selected.solve(makeFixtures(seed, selected.fixture), seed);
   const parsed = selected.schema.safeParse(submitted);
   if (!parsed.success) return { expected, formatValid: false, exact: false, partial: 0 };
   const answer = parsed.data;

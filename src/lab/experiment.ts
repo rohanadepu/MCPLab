@@ -7,7 +7,8 @@ import { z } from "zod";
 import { connectDomain } from "../mcp/client.ts";
 import type { CatalogSize } from "../mcp/catalog.ts";
 import { toolsets } from "../mcp/domain-tools.ts";
-import { initialSupportState, persistSupportState, readSupportState } from "../mcp/support-state.ts";
+import { readSupportState } from "../mcp/support-state.ts";
+import { prepareSupportTrial } from "./prepare-support-trial.ts";
 import { checkSupportState } from "./support-scenarios.ts";
 import { datasetVersion, evaluationDate } from "../mcp/fixtures.ts";
 import { OllamaRequestError } from "../model/ollama.ts";
@@ -235,7 +236,7 @@ export async function runEpisode(
     if (task.toolset === "support" && !supportFile) {
       ownedSupport = await mkdtemp(join(tmpdir(), "codemodelab-support-"));
       supportFile = join(ownedSupport, "tickets.json");
-      persistSupportState(supportFile, initialSupportState(seed));
+      await prepareSupportTrial(supportFile, taskId, seed);
     }
     for (const domain of toolsets[task.toolset ?? "operations"]) {
       await observe("mcp", "tools/list", { domain }, async () => {

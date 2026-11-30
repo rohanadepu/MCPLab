@@ -23,7 +23,7 @@ serveStdio(() => {
     capabilities: { tools: {} },
   });
   const seed = Number(seedText ?? 1);
-  if (domain === "support") registerSupport(server, seed, latency, supportFile || undefined, fault === "support_create_lost_response");
+  if (domain === "support") registerSupport(server, seed, latency, supportFile || undefined, fault);
   else registerDomain(server, domain, seed, latency, fault, profile);
   registerDistractors(server, domain, catalogSize, latency);
   return server;

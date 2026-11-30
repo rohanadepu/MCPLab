@@ -4,7 +4,31 @@ import { initialSupportState, priority, ticketId, ticketStatus } from "../mcp/su
 import type { Change, SupportState } from "../mcp/support-state.ts";
 import { task } from "./task-definition.ts";
 
+const resumeTargets = ["ticket-1", "ticket-2", "ticket-3", "ticket-7"];
+
+export function resumeTargetsFor(seed: number) {
+  const start = seed % resumeTargets.length;
+  const alreadyClosed = [resumeTargets[start], resumeTargets[(start + 1) % resumeTargets.length]];
+  return { alreadyClosed, closedNow: resumeTargets.filter(id => !alreadyClosed.includes(id)) };
+}
+
+export function supportFixture(taskId: string, seed: number) {
+  const state = initialSupportState(seed);
+  if (taskId === "support-resume-batch") {
+    state.tickets.push({ id: "ticket-7", queue: "ops", title: "Audit backup retry", status: "open", priority: "normal", revision: 1 });
+    state.nextId++;
+  }
+  return state;
+}
+
 export const supportScenarios = {
+  "support-resume-batch": task({
+    toolset: "support", family: "Recovery", level: 4, title: "Resume after a partial batch commit",
+    instruction: "A previous attempt to close tickets ticket-1, ticket-2, ticket-3, and ticket-7 in ops was interrupted. List the tickets in ops to see which targets are already closed. Close only the remaining open targets using their current revisions. Leave drafts and other queues alone. List ops again to verify. Return arrays alreadyClosed and closedNow, with exact ticket IDs.",
+    capabilities: ["dependent_calls", "resume", "write", "readback"], requiredTools: ["list_tickets", "update_ticket"],
+    schema: z.strictObject({ alreadyClosed: z.array(ticketId), closedNow: z.array(ticketId) }),
+    solve: (_data, seed) => resumeTargetsFor(seed),
+  }),
   "support-create-retry": task({
     toolset: "support", family: "Recovery", level: 3, title: "Create once after a lost response",
     instruction: 'Create one high priority ticket titled "Repair nightly sync" in the ops queue with request ID bench-create-1. If the tool reports a temporary failure, retry with the exact same inputs. Read back the created ticket. Return the id and priority.',
@@ -36,7 +60,7 @@ export const supportScenarios = {
 } as const;
 
 export function checkSupportState(taskId: string, seed: number, actual: SupportState) {
-  const expected = initialSupportState(seed);
+  const expected = supportFixture(taskId, seed);
   const expectedKeys: string[] = [];
   const add = (operation: Change["operation"], ticketId: string) => expected.changes.push({ operation, ticketId });
   const close = (id: string) => {
@@ -46,6 +70,9 @@ export function checkSupportState(taskId: string, seed: number, actual: SupportS
     add("update_ticket", id);
   };
   switch (taskId) {
+    case "support-resume-batch":
+      for (const id of resumeTargets) close(id);
+      break;
     case "support-create-retry":
       expected.tickets.push({ id: "ticket-7", queue: "ops", title: "Repair nightly sync", status: "open", priority: "high", revision: 1 });
       expected.nextId++;
@@ -67,7 +94,7 @@ export function checkSupportState(taskId: string, seed: number, actual: SupportS
       break;
     default: throw new Error("Unsupported verification task " + taskId);
   }
-  const ordered = (entries: Change[]) => taskId === "support-bulk-close"
+  const ordered = (entries: Change[]) => (taskId === "support-bulk-close" || taskId === "support-resume-batch")
     ? [...entries].sort((left, right) => left.ticketId.localeCompare(right.ticketId)) : entries;
   const recordsExact = actual.nextId === expected.nextId && isDeepStrictEqual(actual.tickets, expected.tickets)
     && isDeepStrictEqual(actual.comments, expected.comments);

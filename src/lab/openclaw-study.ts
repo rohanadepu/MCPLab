@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { execFile, execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile, rename } from "node:fs/promises";
 import { arch, cpus, totalmem } from "node:os";
@@ -7,7 +8,8 @@ import { promisify } from "node:util";
 import { z } from "zod";
 import { isCatalogSize } from "../mcp/catalog.ts";
 import type { CatalogSize } from "../mcp/catalog.ts";
-import { initialSupportState, persistSupportState, readSupportState } from "../mcp/support-state.ts";
+import { readSupportState } from "../mcp/support-state.ts";
+import { prepareSupportTrial } from "./prepare-support-trial.ts";
 import { checkSupportState } from "./support-scenarios.ts";
 import { toolsets } from "../mcp/domain-tools.ts";
 import { Ollama } from "../model/ollama.ts";
@@ -134,7 +136,8 @@ const trials = config.cases.flatMap((scenario, index) => {
   return order.map((arm, position) => ({ ...scenario, arm, position: position + 1, group: index + 1,
     id: "trial-" + String(index * order.length + position + 1).padStart(2, "0") }));
 });
-await save(join(output, "plan.json"), { host, revision, model, openClawVersion, config, trials,
+const routingPolicySha256 = createHash("sha256").update(await readFile(new URL("./routing.ts", import.meta.url))).digest("hex");
+await save(join(output, "plan.json"), { host, revision, routingPolicySha256, model, openClawVersion, config, trials,
   wallMs: 90_000, maxModelRequests: 8 });
 const rows = [];
 try {
@@ -145,7 +148,7 @@ try {
 
   for (const trial of trials) {
     const supportFile = tasks[trial.task].toolset === "support" ? join(scratch, trial.id + "-tickets.json") : undefined;
-    if (supportFile) persistSupportState(supportFile, initialSupportState(trial.seed));
+    const interruption = supportFile ? await prepareSupportTrial(supportFile, trial.task, trial.seed) : undefined;
     const started = performance.now();
     const signal = AbortSignal.timeout(90_000);
     const capture: WireTrial = { seed: trial.seed, arm: trial.arm, requests: [], signal };
@@ -153,9 +156,9 @@ try {
     try {
       let episode: Awaited<ReturnType<typeof runEpisode>> | undefined;
       let external: Awaited<ReturnType<typeof openClaw>> | undefined;
-      if (trial.arm === "adaptive" || trial.arm === "lab-code") {
+      if (trial.arm === "adaptive" || trial.arm === "lab-search" || trial.arm === "lab-code") {
         const adapter = new Ollama({ ...native.config, samplingSeed: trial.seed }, wire.url);
-        episode = await runEpisode(adapter, trial.task, trial.arm === "lab-code" ? "code" : "adaptive", {
+        episode = await runEpisode(adapter, trial.task, trial.arm === "lab-code" ? "code" : trial.arm === "lab-search" ? "search" : "adaptive", {
           seed: trial.seed, catalogSeed: trial.seed + 737, catalogSize: trial.catalogSize, latencyMs: 0,
           schemaMode: trial.schemaMode, signal, supportFile,
         });
@@ -185,12 +188,12 @@ try {
         (event.output as { ok?: boolean } | undefined)?.ok).map(event => event.name)
         : external?.calls.filter(call => call.ok).map(call => call.name) ?? [];
       const grounded = tasks[trial.task].requiredTools.every(name => successfulTools.includes(name));
-      const result = { trial, exact, answerExact, state, grounded, outcome, expected: judged.expected,
+      const result = { trial, exact, answerExact, formatValid: judged.formatValid, state, grounded, outcome, expected: judged.expected,
         submitted: episode?.submitted ?? external?.submitted, route: episode?.routing,
         elapsedMs: performance.now() - started, ...wireTotals(capture.requests),
         toolCalls: episode?.toolAttempts ?? external?.calls.filter(call => call.ok === undefined).length,
       };
-      await save(join(output, "traces", trial.id + ".json"), { ...result, requestsDetail: capture.requests, episode, external });
+      await save(join(output, "traces", trial.id + ".json"), { ...result, requestsDetail: capture.requests, interruption, episode, external });
       rows.push(result);
       await save(join(output, "progress.json"), { planned: trials.length, recorded: rows.length });
       console.log(trial.id, trial.arm, trial.task, outcome, result.tokens ?? "missing tokens");

@@ -13,7 +13,7 @@ export function task<Shape extends z.ZodObject>(options: {
   capabilities: string[];
   requiredTools: string[];
   schema: Shape;
-  solve: (data: Fixtures) => z.output<Shape>;
+  solve: (data: Fixtures, seed: number) => z.output<Shape>;
   fault?: Fault;
   fixture?: FixtureProfile;
 }) {

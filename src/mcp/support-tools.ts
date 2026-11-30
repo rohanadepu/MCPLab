@@ -3,6 +3,7 @@ import type { JSONObject, McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { change, comment, initialSupportState, persistSupportState, priority, queue, readSupportState, ticket,
   ticketId, ticketStatus } from "./support-state.ts";
+import type { Fault } from "./domain-tools.ts";
 import type { Change, SupportState } from "./support-state.ts";
 
 const byId = { ticketId };
@@ -16,11 +17,12 @@ function failure(error: string) {
 }
 type Result = JSONObject | { error: string };
 
-export function registerSupport(server: McpServer, seed: number, latencyMs: number, file?: string, lostResponse = false) {
+export function registerSupport(server: McpServer, seed: number, latencyMs: number, file?: string, fault?: Fault) {
   let state = file ? readSupportState(file) : initialSupportState(seed);
   const find = (id: string) => state.tickets.find(row => row.id === id);
   const queueNames = ["ops", "quality"] as const;
-  let pendingLostResponse = lostResponse;
+  let pendingLostResponse = fault === "support_create_lost_response";
+  let updates = 0;
 
   function commit(next: SupportState, entry: Change) {
     next.changes.push(entry);
@@ -93,6 +95,9 @@ export function registerSupport(server: McpServer, seed: number, latencyMs: numb
       row.status = input.status;
       row.revision++;
       commit(next, { operation: "update_ticket", ticketId: current.id });
+      if (fault === "support_second_update_lost_response" && ++updates === 2) {
+        return failure("TEMPORARILY_UNAVAILABLE: response lost after the second update committed.");
+      }
       return row;
     }, { destructiveHint: true, idempotentHint: false });
 
