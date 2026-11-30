@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
-import { parseSingleJsonBlock } from "./final-answer.ts";
+import { parseAnswer, parseSingleJsonBlock } from "./final-answer.ts";
 import { comparisonArms } from "./openclaw-wire.ts";
 import { resumeTargetsFor } from "./support-scenarios.ts";
 import { evaluate, tasks } from "./tasks.ts";
@@ -33,7 +33,7 @@ const trace = z.object({
   exact: z.boolean(), grounded: z.boolean(), outcome: z.string(), tokens: z.number().nullable(),
   observedTokens: z.number().nullable(), elapsedMs: z.number(), modelRequestMs: z.number(), requests: z.number(),
   toolCalls: z.number().optional(), route: z.object({ strategy: z.string() }).optional(),
-  external: z.object({ modelCompleted: z.boolean(), calls: z.array(mcpLog).optional(),
+  external: z.object({ modelCompleted: z.boolean(), calls: z.array(mcpLog).optional(), stderr: z.string().optional(),
     envelope: z.object({ final: z.string().nullable().optional() }).optional() }).optional(),
   episode: z.object({ rawCandidate: z.unknown().optional(), events: z.array(toolEvent).optional() }).optional(),
 });
@@ -52,6 +52,17 @@ function fencedExact(row: Row) {
 
 function completeWorkflow(row: Row) {
   return fencedExact(row) && (row.state ? writeWorkflowVerified(row) : row.grounded);
+}
+
+function diagnose(row: Row) {
+  if (row.requests === 0 && row.external?.stderr?.includes("Context overflow: prompt too large for the model (precheck)")) {
+    return "host_context_precheck";
+  }
+  if (row.outcome !== "unstructured_answer") return undefined;
+  const raw = row.external?.envelope?.final;
+  if (typeof raw !== "string" || !raw.trim()) return "missing_answer";
+  if (parseAnswer(raw) !== undefined) return "json_schema_mismatch";
+  return parseSingleJsonBlock(raw) === undefined ? "unparseable_answer" : "embedded_json";
 }
 
 type Call = { name: string; args: Record<string, unknown>; ok: boolean };
@@ -174,7 +185,8 @@ const cases = [...grouped.values()].map(group => {
   }
   return group.map(row => ({
     ...row, fencedExact: fencedExact(row), normalizedAnswerExact: normalizedAnswerExact(row),
-    completeWorkflow: completeWorkflow(row), writeWorkflowVerified: row.state ? writeWorkflowVerified(row) : undefined,
+    completeWorkflow: completeWorkflow(row), diagnostic: diagnose(row),
+    writeWorkflowVerified: row.state ? writeWorkflowVerified(row) : undefined,
     recoveredCommits: row.interruption ? row.state?.committed.slice(row.interruption.committedBeforeRestart.length) : undefined,
   }));
 });
