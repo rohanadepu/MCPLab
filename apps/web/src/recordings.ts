@@ -1,13 +1,21 @@
 import { currentModeLabel } from "../../../src/lab/strategy-names";
 
-export const strategies = ["traditional", "search", "code", "toolmode"] as const;
+const fixedStrategies = ["traditional", "search", "code"] as const;
+export const strategies = [...fixedStrategies, "toolmode-v3", "toolmode"] as const;
 export type Strategy = typeof strategies[number];
 export const strategyNames = {
   traditional: "Traditional MCP",
   search: "Search-based MCP",
   code: "Code Mode",
-  toolmode: "ToolMode",
+  "toolmode-v3": "ToolMode",
+  toolmode: "ToolMode (frozen)",
 } satisfies Record<Strategy, string>;
+
+export const replaySources = {
+  holdout: { title: "ToolMode read holdout", folder: "replays/final-holdout" },
+  local: { title: "Local pilot recording", folder: "recordings" },
+} as const;
+export type ReplaySource = keyof typeof replaySources;
 
 export const taskNames: Record<string, string> = {
   "deployment-status": "Deployment status",
@@ -25,14 +33,9 @@ export const taskLevels: Record<string, number> = {
 export type Metrics = {
   modelCalls: number;
   underlyingInvocations: number;
-  sandboxExecutions: number;
-  sandboxErrors: number;
-  discoveryCalls: number;
-  faultRecovered: boolean;
   measured: {
-    inputTokens: number | null;
-    outputTokens: number | null;
     totalTokens: number | null;
+    cachedInputTokens?: number | null;
     elapsedMs: number;
   };
 };
@@ -47,7 +50,8 @@ export type Trial = {
   catalogSize: number;
   seed: number;
   repetition: number;
-  phase: "warm" | "cold";
+  phase: "warm" | "cold" | "cache-reset";
+  schemaMode?: "input-output" | "input-only";
   strategy: Strategy;
   pairId: string;
   outcome: string;
@@ -73,7 +77,7 @@ export type Trace = {
   setupFailure?: string;
   episode: null | {
     instruction: string;
-    routing?: { strategy: Exclude<Strategy, "toolmode">; reason: string };
+    routing?: { strategy: typeof fixedStrategies[number]; reason: string };
     submitted?: unknown;
     expected: unknown;
     failure?: string;
@@ -89,22 +93,23 @@ export type Recording = {
   planned: number;
   recorded: number;
   host: { cpu?: string };
-  settings?: { context: number; latencyMs: number; schemaMode: "input-output" | "input-only" };
+  settings?: { context: number; latencyMs?: number; schemaMode?: Trial["schemaMode"] };
+  measure?: "workflow" | "answer";
   trials: Trial[];
 };
 
 const base = new URL(import.meta.env.BASE_URL, document.baseURI);
-export async function loadRecording<T>(path: string, signal: AbortSignal): Promise<T> {
-  const response = await fetch(new URL("recordings/" + path, base), { signal });
+export async function loadRecording<T>(path: string, signal: AbortSignal, source: ReplaySource): Promise<T> {
+  const response = await fetch(new URL(replaySources[source].folder + "/" + path, base), { signal });
   if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) {
     throw new Error("Install a recording export to load this experiment.");
   }
   return response.json();
 }
 
-export async function loadRecordingIndex(signal: AbortSignal): Promise<Recording> {
+export async function loadRecordingIndex(signal: AbortSignal, source: ReplaySource = "local"): Promise<Recording> {
   type RecordedTrial = Omit<Trial, "strategy"> & { strategy: Strategy | "adaptive" };
-  const recording = await loadRecording<Omit<Recording, "trials"> & { trials?: RecordedTrial[] }>("summary.json", signal);
+  const recording = await loadRecording<Omit<Recording, "trials"> & { trials?: RecordedTrial[] }>("summary.json", signal, source);
   return {
     ...recording,
     label: currentModeLabel(recording.label),

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import {
   integer, labelModel, labelTask, loadRecording, milliseconds, property, strategies, strategyNames, taskLevels,
 } from "./recordings";
-import type { Recording, Strategy, Trace, TraceEvent, Trial } from "./recordings";
+import type { Recording, ReplaySource, Strategy, Trace, TraceEvent, Trial } from "./recordings";
 
 type Case = { pairId: string; representative: Trial; trials: Trial[] };
 type Facet = "model" | "taskId" | "catalogSize" | "seed" | "phase" | "repetition";
@@ -17,7 +17,7 @@ function facetText(facet: Facet, value: string, trials: Trial[]) {
   if (facet === "model") return labelModel(value);
   if (facet === "taskId") return labelTask(trials, value);
   if (facet === "catalogSize") return value + " tools";
-  if (facet === "phase") return value === "warm" ? "Warm" : "Cold start";
+  if (facet === "phase") return value === "cache-reset" ? "Cache reset per attempt" : value === "warm" ? "Warm" : "Cold start";
   return value;
 }
 
@@ -29,8 +29,8 @@ const outcomeLabels: Record<string, string> = {
   context_overflow: "Context overflow", provider_error: "Provider error", cancelled: "Cancelled",
 };
 
-function outcome(trial: Trial) {
-  if (trial.exact) return "Exact match";
+function outcome(trial: Trial, measure?: Recording["measure"]) {
+  if (trial.exact) return measure === "workflow" ? "Workflow complete" : "Exact match";
   return outcomeLabels[trial.outcome] ?? "Incorrect answer";
 }
 
@@ -44,19 +44,19 @@ function groupTrials(trials: Trial[]) {
   return [...map.values()];
 }
 
-function useTrace(trial?: Trial) {
+function useTrace(source: ReplaySource, trial?: Trial) {
   const [state, setState] = useState<{ id: string; trace?: Trace; error?: string }>();
   useEffect(() => {
     if (!trial) return;
     const controller = new AbortController();
     const id = trial.id;
-    loadRecording<Trace>("traces/" + id + ".json", controller.signal)
+    loadRecording<Trace>("traces/" + id + ".json", controller.signal, source)
       .then(trace => { if (!controller.signal.aborted) setState({ id, trace }); })
       .catch((error: unknown) => {
         if (!controller.signal.aborted) setState({ id, error: error instanceof Error ? error.message : "Trace unavailable" });
       });
     return () => controller.abort();
-  }, [trial]);
+  }, [source, trial]);
   return state?.id === trial?.id ? state : undefined;
 }
 
@@ -110,9 +110,9 @@ function Step({ event, cursor, duration, nested }: {
   </details>;
 }
 
-function Lane({ chosen, options, onChange, trial, state, cursor, duration }: {
+function Lane({ chosen, options, onChange, trial, state, cursor, duration, measure }: {
   chosen: Strategy; options: Strategy[]; onChange: (value: Strategy) => void; trial?: Trial;
-  state?: ReturnType<typeof useTrace>; cursor: number; duration: number;
+  state?: ReturnType<typeof useTrace>; cursor: number; duration: number; measure?: Recording["measure"];
 }) {
   const metrics = trial?.metrics;
   const episode = state?.trace?.episode;
@@ -125,7 +125,7 @@ function Lane({ chosen, options, onChange, trial, state, cursor, duration }: {
           {options.map(id => <option key={id} value={id}>{strategyNames[id]}</option>)}
         </select>
       </div>
-      {trial ? <span className={"result " + (trial.exact ? "success" : "failure")}>{outcome(trial)}</span> : null}
+      {trial ? <span className={"result " + (trial.exact ? "success" : "failure")}>{outcome(trial, measure)}</span> : null}
     </header>
     <dl className="lane-metrics">
       <div><dt>Model calls</dt><dd>{metrics?.modelCalls ?? "—"}</dd></div>
@@ -153,7 +153,7 @@ function Lane({ chosen, options, onChange, trial, state, cursor, duration }: {
   </section>;
 }
 
-export function Replay({ recording }: { recording: Recording }) {
+export function Replay({ recording, source }: { recording: Recording; source: ReplaySource }) {
   const pairs = groupTrials(recording.trials);
   const defaultPair = pairs.find(pair => pair.representative.phase === "warm" && pair.representative.taskId === "release-commits")
     ?? pairs.find(pair => pair.representative.phase === "warm") ?? pairs[0];
@@ -161,9 +161,10 @@ export function Replay({ recording }: { recording: Recording }) {
   const [selection, setSelection] = useState(defaultPair?.pairId);
   const [setupOpen, setSetupOpen] = useState(false);
   const [left, setLeft] = useState<Strategy>(
-    options.includes("toolmode") ? "toolmode" : options[0] ?? "search",
+    options.includes("toolmode-v3") ? "toolmode-v3" : options.includes("toolmode") ? "toolmode" : options[0] ?? "search",
   );
-  const [right, setRight] = useState<Strategy>(options.includes("toolmode") && options.includes("search") ? "search"
+  const [right, setRight] = useState<Strategy>(options.includes("toolmode-v3") && options.includes("toolmode") ? "toolmode"
+    : options.includes("toolmode") && options.includes("search") ? "search"
     : options.includes("code") ? "code" : options[1] ?? options[0] ?? "code");
   const [position, setPosition] = useState<number | null>(null);
   const playhead = useRef(0);
@@ -172,8 +173,8 @@ export function Replay({ recording }: { recording: Recording }) {
   const representative = current?.representative;
   const leftTrial = current?.trials.find(trial => trial.strategy === left);
   const rightTrial = current?.trials.find(trial => trial.strategy === right);
-  const leftTrace = useTrace(leftTrial);
-  const rightTrace = useTrace(rightTrial);
+  const leftTrace = useTrace(source, leftTrial);
+  const rightTrace = useTrace(source, rightTrial);
   const duration = Math.max(leftTrial?.metrics?.measured.elapsedMs ?? 0, rightTrial?.metrics?.measured.elapsedMs ?? 0, 1);
   const cursor = Math.min(duration, position ?? duration);
   const instruction = leftTrace?.trace?.episode?.instruction ?? rightTrace?.trace?.episode?.instruction;
@@ -229,8 +230,8 @@ export function Replay({ recording }: { recording: Recording }) {
       </label>)}
       {recording.settings ? <dl className="recorded-settings">
         <div><dt>Context</dt><dd>{integer.format(recording.settings.context)} tokens</dd></div>
-        <div><dt>Latency</dt><dd>{recording.settings.latencyMs} ms added</dd></div>
-        <div><dt>Metadata</dt><dd>{recording.settings.schemaMode === "input-output" ? "Input + return" : "Input only"}</dd></div>
+        {recording.settings.latencyMs !== undefined && <div><dt>Latency</dt><dd>{recording.settings.latencyMs} ms added</dd></div>}
+        {(representative?.schemaMode ?? recording.settings.schemaMode) && <div><dt>Metadata</dt><dd>{(representative?.schemaMode ?? recording.settings.schemaMode) === "input-output" ? "Input + return" : "Input only"}</dd></div>}
       </dl> : null}
       <footer><span className="source-dot" aria-hidden="true" />{recording.host.cpu ?? "Local hardware"} <span>·</span> Ollama</footer>
       </div>
@@ -252,8 +253,8 @@ export function Replay({ recording }: { recording: Recording }) {
         <time>{milliseconds(duration)}</time>
       </div>
       <div className="lanes">
-        <Lane chosen={left} options={options} onChange={value => { setLeft(value); reset(); }} trial={leftTrial} state={leftTrace} cursor={cursor} duration={duration} />
-        <Lane chosen={right} options={options} onChange={value => { setRight(value); reset(); }} trial={rightTrial} state={rightTrace} cursor={cursor} duration={duration} />
+        <Lane chosen={left} options={options} onChange={value => { setLeft(value); reset(); }} trial={leftTrial} state={leftTrace} cursor={cursor} duration={duration} measure={recording.measure} />
+        <Lane chosen={right} options={options} onChange={value => { setRight(value); reset(); }} trial={rightTrial} state={rightTrace} cursor={cursor} duration={duration} measure={recording.measure} />
       </div>
     </section>
   </div>;

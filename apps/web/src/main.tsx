@@ -3,8 +3,8 @@ import { createRoot } from "react-dom/client";
 import { Architecture, Findings } from "./Research";
 import { Benchmarks } from "./Benchmarks";
 import { Replay } from "./Replay";
-import { loadRecordingIndex } from "./recordings";
-import type { Recording } from "./recordings";
+import { loadRecordingIndex, replaySources } from "./recordings";
+import type { Recording, ReplaySource } from "./recordings";
 import "./styles.css";
 
 const views = {
@@ -15,31 +15,36 @@ const views = {
 } as const;
 
 type View = keyof typeof views;
-function activeView(): View {
-  const name = location.hash.slice(1).split("?")[0];
+function activeView(hash: string): View {
+  const name = hash.slice(1).split("?")[0];
   return Object.hasOwn(views, name) ? name as View : "replay";
 }
 
 function App() {
-  const [view, setView] = useState<View>(activeView);
-  const [recording, setRecording] = useState<Recording>();
-  const [error, setError] = useState<string>();
+  const [hash, setHash] = useState(() => location.hash);
+  const view = activeView(hash);
+  const selected = new URLSearchParams(hash.split("?")[1]).get("recording");
+  const source: ReplaySource = selected === "local" || selected === "holdout" ? selected
+    : document.documentElement.dataset.replayDefault === "local" ? "local" : "holdout";
+  const [state, setState] = useState<{ source: ReplaySource; recording?: Recording; error?: string }>();
+  const recording = state?.source === source ? state.recording : undefined;
+  const error = state?.source === source ? state.error : undefined;
   useEffect(() => {
-    const onHash = () => setView(activeView());
+    const onHash = () => setHash(location.hash);
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
   useEffect(() => {
     if (view !== "replay" || recording) return;
     const controller = new AbortController();
-    loadRecordingIndex(controller.signal).then(data => {
+    loadRecordingIndex(controller.signal, source).then(data => {
       if (data.formatVersion !== 1 || !data.trials?.length) throw new Error("The recording has no completed attempts.");
-      if (!controller.signal.aborted) setRecording(data);
+      if (!controller.signal.aborted) setState({ source, recording: data });
     }).catch((cause: unknown) => {
-      if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "Recording could not load.");
+      if (!controller.signal.aborted) setState({ source, error: cause instanceof Error ? cause.message : "Recording could not load." });
     });
     return () => controller.abort();
-  }, [view, recording]);
+  }, [view, source, recording]);
 
   return <>
     <a className="skip-link" href="#main" onClick={event => {
@@ -65,13 +70,21 @@ function App() {
           <h1>{views[view].title}</h1>
           <p>{views[view].description}</p>
         </div>
-        {view === "replay" && recording && <div className="recording-label"><span>{recording.label}</span><small>{recording.recorded} of {recording.planned} trials recorded{recording.status === "recording" ? " · pilot in progress" : recording.status === "interrupted" ? " · interrupted" : ""}</small></div>}
+        {view === "replay" && <div className="recording-picker">
+          <label className="field">Recording<select aria-label="Recording" value={source}
+            onChange={event => { location.hash = "replay?recording=" + event.target.value; }}>
+            {Object.entries(replaySources).map(([id, entry]) => <option key={id} value={id}>{entry.title}</option>)}
+          </select></label>
+          {recording && <div className="recording-label"><small>{source === "local" ? recording.label + " · " : ""}
+            {recording.recorded} of {recording.planned} trials recorded
+            {recording.status === "recording" ? " · pilot in progress" : recording.status === "interrupted" ? " · interrupted" : ""}</small></div>}
+        </div>}
       </header>}
       {view === "benchmarks" ? <Benchmarks /> : view === "architecture" ? <Architecture /> : view === "findings" ? <Findings />
         : !recording ? <div className="empty-state" role="status">
         <h2>{error ? "Recording unavailable" : "Loading the recording"}</h2>
-        {error ? <p>{error} Run <code>pnpm web:recording</code> with a local pilot directory and reload this page.</p> : null}
-      </div> : <Replay recording={recording} />}
+        {error && <p>{error} {source === "local" ? <>Run <code>pnpm web:recording</code> with a local pilot directory or select the ToolMode read holdout.</> : <>Run <code>pnpm web:replays</code> to restore the bundled replays.</>}</p>}
+      </div> : <Replay key={source} recording={recording} source={source} />}
     </main>
     <footer className="site-footer"><span>CodeModeLab</span><span>Local inference · Real MCP traces</span></footer>
   </>;

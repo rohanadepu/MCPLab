@@ -6,3 +6,4 @@ node_modules/
 .DS_Store
 /apps/web/dist/
 /apps/web/public/recordings/
+/apps/web/public/replays/
