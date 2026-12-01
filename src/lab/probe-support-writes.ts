@@ -22,6 +22,9 @@ async function session<T>(file: string, seed: number, run: (client: Client) => P
   }
 }
 
+const sessionPair = <T>(file: string, seed: number, run: (first: Client, second: Client) => Promise<T>) =>
+  session(file, seed, first => session(file, seed, second => run(first, second)));
+
 const invoke = (client: Client, name: string, args: Record<string, unknown>) =>
   client.callTool({ name, arguments: args });
 const read = async (client: Client, id: string) => ticket.parse((await invoke(client, "get_ticket", { ticketId: id })).structuredContent);
@@ -111,7 +114,7 @@ const probes = {
     return { passed: true };
   },
   async separateServersStaleRevision(file, seed) {
-    return session(file, seed, first => session(file, seed, async second => {
+    return sessionPair(file, seed, async (first, second) => {
       const [original, stale] = await Promise.all([read(first, "ticket-2"), read(second, "ticket-2")]);
       assert.equal(original.revision, stale.revision);
       assert.ok(!(await update(first, original, "closed")).isError);
@@ -119,10 +122,10 @@ const probes = {
       const final = readSupportState(file).tickets.find(row => row.id === stale.id)!;
       const staleWriteAccepted = rejection.isError !== true;
       return { passed: !staleWriteAccepted && final.status === "closed", staleWriteAccepted, finalStatus: final.status };
-    }));
+    });
   },
   async separateServersDistinctCreates(file, seed) {
-    return session(file, seed, first => session(file, seed, async second => {
+    return sessionPair(file, seed, async (first, second) => {
       await Promise.all([read(first, "ticket-1"), read(second, "ticket-1")]);
       const a = ticket.parse((await invoke(first, "create_ticket", {
         ...createArgs, title: "First intake", requestId: "separate-first",
@@ -134,7 +137,50 @@ const probes = {
       const receipts = Object.keys(persisted.receipts);
       return { passed: a.id !== b.id && receipts.length === 2 && persisted.changes.length === 2,
         returnedIds: [a.id, b.id], persistedReceipts: receipts, persistedCommits: persisted.changes.length };
-    }));
+    });
+  },
+  async separateServersParallelCreates(file, seed) {
+    return sessionPair(file, seed, async (first, second) => {
+      const results = await Promise.all([first, second].map((client, index) => invoke(client, "create_ticket", {
+        ...createArgs, title: "Parallel intake " + index, requestId: "parallel-" + index,
+      })));
+      const ids = results.map(result => ticket.parse(result.structuredContent).id).sort();
+      assert.deepEqual(ids, ["ticket-7", "ticket-8"]);
+      const persisted = readSupportState(file);
+      assert.deepEqual(Object.keys(persisted.receipts).sort(), ["create:parallel-0", "create:parallel-1"]);
+      assert.equal(persisted.changes.length, 2);
+      assert.equal(persisted.nextId, 9);
+      for (const client of [first, second]) {
+        for (const id of ids) await read(client, id);
+      }
+      return { passed: true, returnedIds: ids, persistedCommits: persisted.changes.length };
+    });
+  },
+  async separateServersParallelSameReceipt(file, seed) {
+    return sessionPair(file, seed, async (first, second) => {
+      const results = await Promise.all([first, second].map(client => invoke(client, "add_ticket_comment", retryComment)));
+      for (const result of results) {
+        assert.deepEqual(result.structuredContent, { ticketId: retryComment.ticketId, text: retryComment.text });
+      }
+      exact(file, seed, "support-comment-retry");
+      return { passed: true, submittedCalls: 2, committedComments: readSupportState(file).comments.length };
+    });
+  },
+  async separateServersParallelRevision(file, seed) {
+    return sessionPair(file, seed, async (first, second) => {
+      const [a, b] = await Promise.all([read(first, "ticket-2"), read(second, "ticket-2")]);
+      assert.equal(a.revision, b.revision);
+      const results = await Promise.all([update(first, a, "closed"), update(second, b, "open")]);
+      const accepted = results.filter(result => !result.isError);
+      assert.equal(accepted.length, 1);
+      assertFailure(results.find(result => result.isError)!, /Revision conflict/);
+      const final = await read(first, "ticket-2");
+      assert.deepEqual(final, await read(second, "ticket-2"));
+      assert.equal(final.revision, a.revision + 1);
+      assert.equal(final.status, ticket.parse(accepted[0].structuredContent).status);
+      assert.equal(readSupportState(file).changes.length, 1);
+      return { passed: true, accepted: accepted.length, finalStatus: final.status };
+    });
   },
 } satisfies Record<string, Probe>;
 

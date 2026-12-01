@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { connectDomain } from "../src/mcp/client.ts";
-import { initialSupportState, persistSupportState, readSupportState, ticket } from "../src/mcp/support-state.ts";
+import { initialSupportState, persistSupportState, readSupportState, ticket, transactSupportState } from "../src/mcp/support-state.ts";
 import { checkSupportState, supportFixture } from "../src/lab/support-scenarios.ts";
 import { runEpisode } from "../src/lab/experiment.ts";
 import type { ModelAdapter, ToolCall } from "../src/model/ollama.ts";
@@ -55,6 +57,49 @@ test("a lost create response can be retried without a second committed write", a
   assert.equal(ticket.parse((await create(args)).structuredContent).id, "ticket-7");
   assert.equal((await create({ ...args, title: "Different request" })).isError, true);
   assert.equal(checkSupportState("support-create-retry", 7, readSupportState(path)).exact, true);
+});
+
+test("a create receipt still returns its original record after the ticket changes", async t => {
+  const client = await connectDomain("support", 7, 0, 10);
+  t.after(() => client.close());
+  const args = { queue: "ops", title: "New intake", priority: "high", requestId: "stable-create" };
+  const create = () => client.callTool({ name: "create_ticket", arguments: args });
+  const original = ticket.parse((await create()).structuredContent);
+  const closed = await client.callTool({ name: "update_ticket", arguments: {
+    ticketId: original.id, expectedRevision: original.revision, status: "closed",
+  } });
+  assert.equal(ticket.parse(closed.structuredContent).status, "closed");
+  assert.deepEqual((await create()).structuredContent, original);
+});
+
+test("a writer killed while holding the lock leaves the previous snapshot and releases the lock", async t => {
+  const directory = await mkdtemp(join(tmpdir(), "codemodelab-dead-writer-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const file = join(directory, "tickets.json");
+  const initial = initialSupportState(17);
+  persistSupportState(file, initial);
+  const module = new URL("../src/mcp/support-state.ts", import.meta.url).href;
+  const script = `
+    const { transactSupportState } = await import(process.argv[1]);
+    transactSupportState(process.argv[2], state => {
+      state.nextId += 100;
+      process.stdout.write("locked\\n");
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0);
+      return { state, result: undefined };
+    });
+  `;
+  const child = spawn(process.execPath, ["--input-type=module", "-e", script, module, file]);
+  const exited = once(child, "exit");
+  try {
+    const [ready] = await once(child.stdout, "data", { signal: AbortSignal.timeout(5_000) });
+    assert.match(String(ready), /locked/);
+  } finally {
+    child.kill("SIGKILL");
+    await exited;
+  }
+  assert.deepEqual(readSupportState(file), initial);
+  transactSupportState(file, state => ({ state: { ...state, nextId: state.nextId + 1 }, result: undefined }));
+  assert.equal(readSupportState(file).nextId, initial.nextId + 1);
 });
 
 test("revision conflicts and attempts to delete an open ticket preserve the state", async t => {
