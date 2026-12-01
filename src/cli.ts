@@ -11,8 +11,9 @@ import { headToHead, routingReport } from "./lab/head-to-head.ts";
 import { isCatalogSize } from "./mcp/catalog.ts";
 import type { TaskId } from "./lab/tasks.ts";
 
-const [command, taskName = command === "smoke" ? "deployment-status" : "release-commits",
+const [requestedCommand, taskName = requestedCommand === "smoke" ? "deployment-status" : "release-commits",
   model = "qwen3.5:4b-q4_K_M", output] = process.argv.slice(2);
+const command = requestedCommand === "route" ? "toolmode" : requestedCommand;
 
 try {
   if (command === "scenarios") {
@@ -41,14 +42,14 @@ try {
     console.log(`Recorded ${result.recorded} / ${result.planned} trials`);
     if (cancellation.signal.aborted) process.exitCode = 130;
   } else {
-    if (!["smoke", "compare", "route"].includes(command) || !Object.hasOwn(tasks, taskName)) {
-      throw new Error("Usage: pnpm lab <smoke|compare|route> [deployment-status|release-commits] [ollama-model] [result.json]");
+    if (!["smoke", "compare", "toolmode"].includes(command) || !Object.hasOwn(tasks, taskName)) {
+      throw new Error("Usage: pnpm lab <smoke|compare|toolmode> [deployment-status|release-commits] [ollama-model] [result.json]");
     }
     const seed = Number(process.env.LAB_SEED ?? 7);
     const catalogSize = Number(process.env.LAB_CATALOG_SIZE ?? 10);
     if (!isCatalogSize(catalogSize)) throw new Error("Unsupported LAB_CATALOG_SIZE");
     const routePolicy = process.env.LAB_ROUTING_POLICY ?? "refined";
-    if (command === "route" && !["refined", "frozen"].includes(routePolicy)) {
+    if (command === "toolmode" && !["refined", "frozen"].includes(routePolicy)) {
       throw new Error("LAB_ROUTING_POLICY must be refined or frozen");
     }
     const latencyMs = Number(process.env.LAB_LATENCY_MS ?? 0);
@@ -60,12 +61,12 @@ try {
     const startedAt = new Date().toISOString();
     const { template, ...metadata } = await adapter.describe(AbortSignal.timeout(10_000));
     const episodes = [];
-    const selected = command === "route" ? ["adaptive"] as const
+    const selected = command === "toolmode" ? ["toolmode"] as const
       : command === "smoke" ? ["traditional"] as const : fixedStrategies;
     for (const strategy of selected) {
       episodes.push(await runEpisode(adapter, taskName as TaskId, strategy, {
         seed, latencyMs, catalogSize,
-        adaptivePolicy: command === "route" && routePolicy === "refined" ? "refined-read-only" : undefined,
+        toolModePolicy: command === "toolmode" && routePolicy === "refined" ? "refined-read-only" : undefined,
       }));
     }
     const loaded = await adapter.loaded(AbortSignal.timeout(10_000)).catch(() => undefined);

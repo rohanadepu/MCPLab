@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Architecture, Findings } from "./Research";
 import { Benchmarks } from "./Benchmarks";
 import { Replay } from "./Replay";
-import { loadRecording } from "./recordings";
+import { loadRecordingIndex } from "./recordings";
 import type { Recording } from "./recordings";
 import "./styles.css";
 
@@ -32,7 +32,7 @@ function App() {
   useEffect(() => {
     if (view !== "replay" || recording) return;
     const controller = new AbortController();
-    loadRecording<Recording>("summary.json", controller.signal).then(data => {
+    loadRecordingIndex(controller.signal).then(data => {
       if (data.formatVersion !== 1 || !data.trials?.length) throw new Error("The recording has no completed attempts.");
       if (!controller.signal.aborted) setRecording(data);
     }).catch((cause: unknown) => {

@@ -3,7 +3,7 @@
   "context": 16384,
   "maxOutput": 768,
   "arms": [
-    "adaptive-v3"
+    "toolmode-v3"
   ],
   "cases": [
     {

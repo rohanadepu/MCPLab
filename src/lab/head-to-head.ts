@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import { strategies } from "./experiment.ts";
 import { fixedStrategies } from "./routing.ts";
+import { currentModeId } from "./strategy-names.ts";
 import { tasks } from "./tasks.ts";
 import type { TaskId } from "./tasks.ts";
 
@@ -10,7 +11,8 @@ const id = z.string().regex(/^trial-\d{4,}$/);
 const trialShape = z.object({
   id, pairId: z.string(), model: z.string(), taskId: z.string(), taskTitle: z.string().optional(),
   taskFamily: z.string().optional(), seed: z.number(), catalogSize: z.number(),
-  phase: z.enum(["warm", "cold"]), repetition: z.number(), strategy: z.enum(strategies),
+  phase: z.enum(["warm", "cold"]), repetition: z.number(),
+  strategy: z.string().transform(currentModeId).pipe(z.enum(strategies)),
 });
 type Identity = z.infer<typeof trialShape>;
 
@@ -178,8 +180,8 @@ export async function routingReport(directory: string) {
   }
   const matched = [...groups.values()].filter(allStrategies);
   const selected = Object.fromEntries(fixedStrategies.map(strategy =>
-    [strategy, matched.filter(group => group.adaptive.episode?.routing?.strategy === strategy).length]));
-  const routingTimes = matched.flatMap(group => group.adaptive.metrics?.measured.routingMs ?? []);
+    [strategy, matched.filter(group => group.toolmode.episode?.routing?.strategy === strategy).length]));
+  const routingTimes = matched.flatMap(group => group.toolmode.metrics?.measured.routingMs ?? []);
   return {
     formatVersion: 1, plannedTrials: planned, recordedTrials: recorded,
     matchedGroups: matched.length, incompleteGroups: groups.size - matched.length, selected,
@@ -187,14 +189,14 @@ export async function routingReport(directory: string) {
     exact: Object.fromEntries(strategies.map(strategy =>
       [strategy, matched.filter(group => group[strategy].episode?.exact).length])),
     comparisons: Object.fromEntries(fixedStrategies.map(strategy => {
-      const pairs = matched.filter(group => group.adaptive.episode?.exact && group[strategy].episode?.exact);
+      const pairs = matched.filter(group => group.toolmode.episode?.exact && group[strategy].episode?.exact);
       return [strategy, { bothExact: pairs.length,
-        adaptiveMinusFixedWhenBothExact: pairedCosts(pairs.map(group => [group.adaptive, group[strategy]])),
+        toolModeMinusFixedWhenBothExact: pairedCosts(pairs.map(group => [group.toolmode, group[strategy]])),
       }];
     })),
     matches: matched.map(group => ({
-      ...group.adaptive.trial,
-      route: group.adaptive.episode?.routing,
+      ...group.toolmode.trial,
+      route: group.toolmode.episode?.routing,
       outcomes: Object.fromEntries(strategies.map(strategy => [strategy, {
         trial: group[strategy].trial.id, outcome: outcome(group[strategy]),
         tokens: group[strategy].metrics?.measured.totalTokens ?? null,

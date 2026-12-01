@@ -17,6 +17,7 @@ import { runEpisode, schemaModes } from "./experiment.ts";
 import { parseAnswer } from "./final-answer.ts";
 import { comparisonArms, startWire, wireTotals } from "./openclaw-wire.ts";
 import type { WireTrial } from "./openclaw-wire.ts";
+import { currentModeId } from "./strategy-names.ts";
 import { evaluate, tasks } from "./tasks.ts";
 import type { TaskId } from "./tasks.ts";
 import { workflowPromptStyles } from "./workflow-scenarios.ts";
@@ -28,7 +29,7 @@ const planSchema = z.strictObject({
   maxOutput: z.number().int().min(128).max(2048),
   resetModelCache: z.boolean().optional(),
   routeFromCurrentRequest: z.boolean().optional(),
-  arms: z.array(z.enum(comparisonArms)).min(1)
+  arms: z.array(z.string().transform(currentModeId).pipe(z.enum(comparisonArms))).min(1)
     .refine(values => new Set(values).size === values.length).optional(),
   cases: z.array(z.strictObject({
     task: z.custom<TaskId>(id => typeof id === "string" && Object.hasOwn(tasks, id)),
@@ -41,17 +42,17 @@ type Case = z.infer<typeof planSchema>["cases"][number];
 type Arm = WireTrial["arm"];
 type OpenClawArm = Extract<Arm, `openclaw-${string}`>;
 const labStrategies = {
-  adaptive: "adaptive",
-  "adaptive-v2": "adaptive",
-  "adaptive-v3": "adaptive",
+  toolmode: "toolmode",
+  "toolmode-v2": "toolmode",
+  "toolmode-v3": "toolmode",
   "lab-direct": "traditional",
   "lab-search": "search",
   "lab-code": "code",
 } as const;
 const orders: Arm[][] = [
-  ["adaptive", "openclaw-search", "openclaw-code"],
-  ["openclaw-search", "openclaw-code", "adaptive"],
-  ["openclaw-code", "adaptive", "openclaw-search"],
+  ["toolmode", "openclaw-search", "openclaw-code"],
+  ["openclaw-search", "openclaw-code", "toolmode"],
+  ["openclaw-code", "toolmode", "openclaw-search"],
 ];
 const stateEnv = (state: string, config?: string) => ({
   PATH: dirname(process.execPath) + ":/usr/bin:/bin",
@@ -165,7 +166,7 @@ const trials = config.cases.flatMap((scenario, index) => {
     id: "trial-" + String(index * order.length + position + 1).padStart(2, "0") }));
 });
 const routingPolicySha256 = createHash("sha256").update(await readFile(new URL("./routing.ts", import.meta.url))).digest("hex");
-const shortlistPolicySha256 = config.arms?.some(arm => arm === "adaptive-v2" || arm === "adaptive-v3")
+const shortlistPolicySha256 = config.arms?.some(arm => arm === "toolmode-v2" || arm === "toolmode-v3")
   ? createHash("sha256").update(await readFile(new URL("./routing-shortlist.ts", import.meta.url))).digest("hex") : undefined;
 await save(join(output, "plan.json"), { host, revision, routingPolicySha256, shortlistPolicySha256, model, openClawVersion, config, trials, promptManifest,
   wallMs: 90_000, maxModelRequests: 8 });
@@ -197,13 +198,13 @@ try {
     try {
       let episode: Awaited<ReturnType<typeof runEpisode>> | undefined;
       let external: Awaited<ReturnType<typeof openClaw>> | undefined;
-      if (trial.arm === "adaptive" || trial.arm === "adaptive-v2" || trial.arm === "adaptive-v3"
+      if (trial.arm === "toolmode" || trial.arm === "toolmode-v2" || trial.arm === "toolmode-v3"
         || trial.arm === "lab-direct" || trial.arm === "lab-search" || trial.arm === "lab-code") {
         const adapter = new Ollama({ ...native.config, samplingSeed: trial.seed }, wire.url);
         episode = await runEpisode(adapter, trial.task, labStrategies[trial.arm], {
           seed: trial.seed, catalogSeed: trial.seed + 737, catalogSize: trial.catalogSize, latencyMs: 0,
           schemaMode: trial.schemaMode, signal, supportFile, userInstruction: instruction, routingInstruction,
-          adaptivePolicy: trial.arm === "adaptive-v3" ? "refined-shortlist" : trial.arm === "adaptive-v2" ? "shortlist" : undefined,
+          toolModePolicy: trial.arm === "toolmode-v3" ? "refined-shortlist" : trial.arm === "toolmode-v2" ? "shortlist" : undefined,
         });
       } else {
         external = await openClaw(runner, scratch, trial.id, trial.arm, trial, config, wire.url, signal, instruction, supportFile);

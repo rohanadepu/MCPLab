@@ -3,8 +3,8 @@
   "context": 32768,
   "maxOutput": 768,
   "arms": [
-    "adaptive",
-    "adaptive-v3",
+    "toolmode",
+    "toolmode-v3",
     "openclaw-search"
   ],
   "cases": [

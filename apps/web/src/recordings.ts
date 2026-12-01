@@ -1,10 +1,12 @@
-export const strategies = ["traditional", "search", "code", "adaptive"] as const;
+import { currentModeLabel } from "../../../src/lab/strategy-names";
+
+export const strategies = ["traditional", "search", "code", "toolmode"] as const;
 export type Strategy = typeof strategies[number];
 export const strategyNames = {
   traditional: "Traditional MCP",
   search: "Search-based MCP",
   code: "Code Mode",
-  adaptive: "Adaptive routing",
+  toolmode: "ToolMode",
 } satisfies Record<Strategy, string>;
 
 export const taskNames: Record<string, string> = {
@@ -71,7 +73,7 @@ export type Trace = {
   setupFailure?: string;
   episode: null | {
     instruction: string;
-    routing?: { strategy: Exclude<Strategy, "adaptive">; reason: string };
+    routing?: { strategy: Exclude<Strategy, "toolmode">; reason: string };
     submitted?: unknown;
     expected: unknown;
     failure?: string;
@@ -98,6 +100,19 @@ export async function loadRecording<T>(path: string, signal: AbortSignal): Promi
     throw new Error("Install a recording export to load this experiment.");
   }
   return response.json();
+}
+
+export async function loadRecordingIndex(signal: AbortSignal): Promise<Recording> {
+  type RecordedTrial = Omit<Trial, "strategy"> & { strategy: Strategy | "adaptive" };
+  const recording = await loadRecording<Omit<Recording, "trials"> & { trials?: RecordedTrial[] }>("summary.json", signal);
+  return {
+    ...recording,
+    label: currentModeLabel(recording.label),
+    trials: (recording.trials ?? []).map(row => ({
+      ...row,
+      strategy: row.strategy === "adaptive" ? "toolmode" : row.strategy,
+    })),
+  };
 }
 
 export function property(value: unknown, key: string) {

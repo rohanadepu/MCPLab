@@ -4,7 +4,7 @@
   "maxOutput": 768,
   "resetModelCache": true,
   "arms": [
-    "adaptive-v3",
+    "toolmode-v3",
     "lab-direct"
   ],
   "cases": [

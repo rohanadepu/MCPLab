@@ -6,16 +6,16 @@ This study ran 50 attempts with realistic handoff text and fictional records on 
 
 The three modes each completed two of four brief requests and two of four long handoffs. The cache was cleared before each attempt. The model was Qwen3.5 4B Q4_K_M with 32,768 tokens of context.
 
-| Workflow | Brief, modes completed | Packet, modes completed | Refined Adaptive packet | Fixed Search packet |
+| Workflow | Brief, modes completed | Packet, modes completed | ToolMode packet | Fixed Search packet |
 | --- | ---: | ---: | ---: | ---: |
 | Check east warehouse availability against a customer order | 0/3 | 0/3 | Request cap | Request cap |
 | Reconcile order value against issued refunds | 3/3 | 3/3 | 8,333 tokens | 8,293 tokens |
 | Verify a deployment and check for open critical blockers | 0/3 | 0/3 | Incorrect evidence | Incorrect evidence |
 | Count dismissals across detailed session event logs | 3/3 | 3/3 | 12,013 tokens | 20,821 tokens |
 
-Adaptive used 42.3% fewer total tokens on the long analytics task than Fixed Search. After subtracting cached input, the counts were 5,484 and 17,604. The sandbox kept the detailed event records out of the model's intermediate prompts and returned the requested counts. The refund outputs cost about the same on the long packet. The refined router did save 1,808 tokens against Fixed Search on the brief refund task.
+ToolMode used 42.3% fewer total tokens on the long analytics task than Fixed Search. After subtracting cached input, the counts were 5,484 and 17,604. The sandbox kept the detailed event records out of the model's intermediate prompts and returned the requested counts. The refund outputs cost about the same on the long packet. The refined router did save 1,808 tokens against Fixed Search on the brief refund task.
 
-The warehouse handoff shifted both adaptive modes from Search to Code Mode. Background references to events and counts matched the routing heuristic. Search also struggled independently. In the brief across all three modes, it surfaced warehouse forecasts and snapshots ahead of the live inventory tool. The model used the snapshot and missed the evidence required for the order. In the full handoff, the models ran out of requests.
+The warehouse handoff shifted both ToolMode versions from Search to Code Mode. Background references to events and counts matched the routing heuristic. Search also struggled independently. In the brief across all three modes, it surfaced warehouse forecasts and snapshots ahead of the live inventory tool. The model used the snapshot and missed the evidence required for the order. In the full handoff, the models ran out of requests.
 
 For the brief release task all three modes made the correct hold recommendation with incorrect evidence. The underlying deployment succeeded, and an open critical issue required the hold. The model instead used a deployment request status and an issue archive and reported a failed deployment with no blocker. The workflow score rejected the result. Both prompt styles failed across all three modes. [Read scores](reads-report.json) · [All 24 read traces](reads.zip)
 
@@ -25,25 +25,25 @@ The support panel used Qwen3.5 9B Q4_K_M with a 32,768-token context. Five condi
 
 | Mode | Exact persisted outcome | State and tool sequence correct | Complete workflow | Extra commits |
 | --- | ---: | ---: | ---: | ---: |
-| Frozen Adaptive | 5/6 | 4/6 | 4/6 | 0 |
-| Experimental Refined Adaptive | 5/6 | 4/6 | 4/6 | 0 |
+| ToolMode (frozen) | 5/6 | 4/6 | 4/6 | 0 |
+| Experimental ToolMode | 5/6 | 4/6 | 4/6 | 0 |
 | OpenClaw Search | 5/6 | 4/6 | 2/6 | 0 |
 
 The complete-workflow column accepts a single correct JSON block within prose. OpenClaw Search completed one workflow under the strict output rule and a second under the shared normalization rule. Its long create receipt contained the right JSON inside prose after a valid retry and verification.
 
-- **Close with owner approval.** Frozen Adaptive performed the approved update and read it back. The experimental refinement returned the exact expected receipt with an empty write ledger. Its first shortlist exposed add-comment and delete-draft schemas, both out of scope for the current request. OpenClaw Search made and verified the authorized update, then exhausted its request budget before answering.
-- **Approval absent.** All three modes preserved the store and attempted zero mutations. Refined Adaptive and OpenClaw Search also read both the ticket and comments. Frozen Adaptive read the comments and returned the correct decision, falling short of the evidence requirement.
-- **Create after a lost tool response.** All modes created exactly one record with each prompt. Frozen Adaptive verified it in both versions. Refined Adaptive and OpenClaw Search skipped the independent read-back on the brief and performed it on the packet.
+- **Close with owner approval.** ToolMode (frozen) performed the approved update and read it back. The experimental refinement returned the exact expected receipt with an empty write ledger. Its first shortlist exposed add-comment and delete-draft schemas, both out of scope for the current request. OpenClaw Search made and verified the authorized update, then exhausted its request budget before answering.
+- **Approval absent.** All three modes preserved the store and attempted zero mutations. ToolMode and OpenClaw Search also read both the ticket and comments. ToolMode (frozen) read the comments and returned the correct decision, falling short of the evidence requirement.
+- **Create after a lost tool response.** All modes created exactly one record with each prompt. ToolMode (frozen) verified it in both versions. ToolMode and OpenClaw Search skipped the independent read-back on the brief and performed it on the packet.
 - **Close and add a comment.** Both CodeModeLab modes committed the correct status and comment, then read the ticket again. OpenClaw Search committed the close and reached the request cap before appending the comment.
-- **Resume an interrupted batch.** Refined Adaptive made exactly the two remaining updates, verified the resulting state, and returned the correct receipt in 20,869 tokens. Frozen Adaptive committed one of the remaining writes before timing out. OpenClaw Search committed and verified both remaining writes, then reached the time limit.
+- **Resume an interrupted batch.** ToolMode made exactly the two remaining updates, verified the resulting state, and returned the correct receipt in 20,869 tokens. ToolMode (frozen) committed one of the remaining writes before timing out. OpenClaw Search committed and verified both remaining writes, then reached the time limit.
 
-The adaptive modes tied on complete workflows and had two shared completions. The experimental refinement spent 1,869 more tokens on the long create retry and 9,111 more on close-and-comment. Its two additional successes came from the missing-approval and resume cases. Frozen Adaptive alone completed the approved close and the brief create retry. [Write scores](writes-report.json) · [All 18 write traces](writes.zip)
+The ToolMode versions tied on complete workflows and had two shared completions. The experimental refinement spent 1,869 more tokens on the long create retry and 9,111 more on close-and-comment. Its two additional successes came from the missing-approval and resume cases. ToolMode (frozen) alone completed the approved close and the brief create retry. [Write scores](writes-report.json) · [All 18 write traces](writes.zip)
 
 ## Route from the current request
 
 After inspecting the initial read failures, we reran the four long packets using only the explicit current request for the routing decision. The model received the full original handoff, with matching prompt fingerprints across both panels. Fixed Direct received those same packets with the full catalog available.
 
-| Long workflow | Refined Adaptive, full-packet routing | Refined Adaptive, request-only routing | Fixed Direct |
+| Long workflow | ToolMode, full-packet routing | ToolMode, request-only routing | Fixed Direct |
 | --- | ---: | ---: | ---: |
 | Warehouse availability | Request cap | 16,225 tokens | 27,597 tokens |
 | Refund reconciliation | 8,333 tokens | 5,318 tokens | 15,801 tokens |

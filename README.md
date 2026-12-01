@@ -1,6 +1,6 @@
 # CodeModeLab
 
-CodeModeLab studies when small local models benefit from writing JavaScript to orchestrate Model Context Protocol (MCP) tools. The CLI compares traditional calling, progressive discovery, and sandboxed JavaScript over the same seeded APIs.
+CodeModeLab studies when small local models benefit from writing JavaScript to orchestrate Model Context Protocol (MCP) tools. The CLI compares traditional calling, progressive discovery, and sandboxed JavaScript over the same seeded APIs. ToolMode is the host-side router that chooses among those three approaches.
 
 The reference machine is an Apple M5 MacBook Air with 24 GB unified memory. The runner uses local Ollama inference and the official MCP TypeScript SDK over stdio. The project ships a local development pilot and replayable trial data.
 
@@ -81,9 +81,9 @@ The commerce and product analytics suite adds fourteen scenarios and a two-seed 
 
 The 9B checkpoint was tested against the 4B checkpoint on matched commerce and analytics cases. [Model-size retest](recordings/m5-9b-retest/README.md)
 
-## Adaptive strategy routing
+## ToolMode routing
 
-Run `pnpm lab route deployment-service-by-id` to choose an execution strategy locally. The decision is recorded before the first model call. [Router design and benchmarks](docs/adaptive-routing.md)
+Run `pnpm lab toolmode deployment-service-by-id` to choose an execution strategy locally. The decision is recorded before the first model call. [Router design and benchmarks](docs/toolmode.md)
 
 The cross-host comparison ran the same local checkpoint and MCP tasks in CodeModeLab and OpenClaw. [OpenClaw comparison](recordings/m5-openclaw-comparison/README.md)
 
@@ -99,4 +99,4 @@ The write stress study separates agent behavior from MCP transaction behavior wi
 
 Support writes now use a shared-store lock and a host check of persisted state and required tool evidence. [Verification and store behavior](docs/write-reliability.md) · [Matched retest](recordings/m5-write-reliability/README.md)
 
-The final holdout tested six fresh read workflows with a frozen router and reset model caches. Refined Adaptive and Fixed Search each completed 8 of 12 conditions. Refined Adaptive’s median total token use was 31.9% lower across the seven shared successes. [Final holdout method and evidence](recordings/m5-final-holdout/README.md)
+The final holdout tested six fresh read workflows with a frozen router and reset model caches. ToolMode and Fixed Search each completed 8 of 12 conditions. ToolMode’s median total token use was 31.9% lower across the seven shared successes. [Final holdout method and evidence](recordings/m5-final-holdout/README.md)

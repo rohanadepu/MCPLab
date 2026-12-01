@@ -6,9 +6,9 @@ The brief request states the authorized task and the expected fields. The packet
 
 | Panel | Matched conditions | Modes | MacBook trials |
 | --- | ---: | --- | ---: |
-| Reads | Four tasks, each brief and as a packet | Frozen Adaptive, Refined Adaptive, Fixed Search | 24 |
-| Writes | Six conditions across four workflow types | Frozen Adaptive, experimental Refined Adaptive, OpenClaw Search | 18 |
-| Routing control | Four full read packets | Refined Adaptive using the explicit request for routing, Fixed Direct | 8 |
+| Reads | Four tasks, each brief and as a packet | ToolMode (frozen), ToolMode, Fixed Search | 24 |
+| Writes | Six conditions across four workflow types | ToolMode (frozen), experimental ToolMode, OpenClaw Search | 18 |
+| Routing control | Four full read packets | ToolMode using the explicit request for routing, Fixed Direct | 8 |
 
 The read plans use Qwen3.5 4B Q4_K_M with the model cache cleared before each attempt. Writes use Qwen3.5 9B Q4_K_M with warm residency and rotated arm order. Both use a 32,768-token context, eight model requests, a 768-token response limit, and 90 seconds. The read and write panels use different checkpoints and are reported separately.
 

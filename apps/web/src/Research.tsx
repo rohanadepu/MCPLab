@@ -16,8 +16,8 @@ export function Architecture() {
       </article>
     )}</div>
     <section className="method-note">
-      <h2>Adaptive hybrid</h2>
-      <p>The adaptive router can reveal a short list of likely tools, keep Search available, or use Code Mode for large intermediate results. Benchmark panels show which route was selected.</p>
+      <h2>ToolMode</h2>
+      <p>ToolMode is CodeModeLab’s host-side router. It selects Direct, Search, or Code Mode before the first model request and can preload a short list of relevant tools. Benchmark panels show which route it selected.</p>
     </section>
   </div>;
 }
@@ -26,11 +26,11 @@ export function Findings() {
   return <article className="research-page findings">
     <div className="findings-lead">
       <h2>Read efficiency, workflow completion, and write reliability</h2>
-      <p>The MacBook studies cover direct MCP, progressive discovery, sandboxed JavaScript, and adaptive routing. The benchmark explorer keeps each study’s measurement conditions visible.</p>
+      <p>The MacBook studies cover direct MCP, progressive discovery, sandboxed JavaScript, and ToolMode routing. The benchmark explorer keeps each study’s measurement conditions visible.</p>
     </div>
     <section className="method-note">
       <h2>Read routing</h2>
-      <p>Refined Adaptive and Fixed Search both completed 8 of 12 conditions in the final holdout. On the seven conditions both completed, Refined Adaptive used 31.9% fewer total tokens and 29.5% fewer uncached input plus output tokens at the median.</p>
+      <p>ToolMode and Fixed Search both completed 8 of 12 conditions in the final holdout. On the seven conditions both completed, ToolMode used 31.9% fewer total tokens and 29.5% fewer uncached input plus output tokens at the median.</p>
       <a className="findings-link" href="#benchmarks?study=final-holdout">Explore the fresh read holdout ↗</a>
     </section>
     <section className="method-note">

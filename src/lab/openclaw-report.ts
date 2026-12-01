@@ -5,6 +5,7 @@ import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { parseAnswer, parseSingleJsonBlock } from "./final-answer.ts";
 import { comparisonArms } from "./openclaw-wire.ts";
+import { currentModeId, legacyToolModeArms } from "./strategy-names.ts";
 import { resumeTargetsFor } from "./support-scenarios.ts";
 import { supportStressScenarios } from "./support-stress-scenarios.ts";
 import { recordedSupportCalls, supportWriteTools, verifySupportWorkflow, writeVerificationSchema } from "./support-workflow.ts";
@@ -35,7 +36,7 @@ const requestUsage = z.object({
 });
 const trace = z.object({
   trial: z.object({ id: z.string(), group: z.number(), task: taskId, seed: z.number(),
-    catalogSize: z.number(), arm: z.enum(comparisonArms), schemaMode: z.string(),
+    catalogSize: z.number(), arm: z.enum([...comparisonArms, ...legacyToolModeArms]), schemaMode: z.string(),
     promptStyle: z.enum(workflowPromptStyles).optional() }),
   prompt: promptInfo.optional(),
   answerExact: z.boolean().optional(),
@@ -200,9 +201,11 @@ const cases = [...grouped.values()].map(group => {
     recoveredCommits: row.interruption ? row.state?.committed.slice(row.interruption.committedBeforeRestart.length) : undefined,
   }));
 });
-const comparators = arms.includes("adaptive") ? arms.filter(arm => arm !== "adaptive") : [];
+const routerArm = arms.find(arm => currentModeId(arm) === "toolmode");
+const comparators = routerArm ? arms.filter(arm => arm !== routerArm) : [];
+const routerFieldPrefix = routerArm === "adaptive" ? "adaptive" : "toolMode";
 const comparisons = Object.fromEntries(comparators.map(arm => {
-  const pairs: [Row, Row][] = cases.map(group => [group.find(row => row.trial.arm === "adaptive")!,
+  const pairs: [Row, Row][] = cases.map(group => [group.find(row => row.trial.arm === routerArm)!,
     group.find(row => row.trial.arm === arm)!]);
   const exact = pairs.filter(([lab, claw]) => lab.exact && claw.exact);
   const states = pairs.filter(([lab, claw]) => lab.state?.exact && claw.state?.exact);
@@ -212,26 +215,27 @@ const comparisons = Object.fromEntries(comparators.map(arm => {
   return [arm, {
     bothExact: exact.length,
     bothComplete: completed.length,
-    adaptiveOnlyComplete: pairs.filter(([lab, claw]) => completeWorkflow(lab) && !completeWorkflow(claw)).length,
+    [routerFieldPrefix + "OnlyComplete"]: pairs.filter(([lab, claw]) => completeWorkflow(lab) && !completeWorkflow(claw)).length,
     otherOnlyComplete: pairs.filter(([lab, claw]) => !completeWorkflow(lab) && completeWorkflow(claw)).length,
-    adaptiveMinusOtherTokensWhenBothComplete: pairedDelta(completed, "tokens"),
-    adaptiveMinusOtherElapsedMsWhenBothComplete: pairedDelta(completed, "elapsedMs"),
-    adaptiveMinusOtherModelMsWhenBothComplete: pairedDelta(completed, "modelRequestMs"),
+    [routerFieldPrefix + "MinusOtherTokensWhenBothComplete"]: pairedDelta(completed, "tokens"),
+    [routerFieldPrefix + "MinusOtherElapsedMsWhenBothComplete"]: pairedDelta(completed, "elapsedMs"),
+    [routerFieldPrefix + "MinusOtherModelMsWhenBothComplete"]: pairedDelta(completed, "modelRequestMs"),
     ...(pairs.some(([lab]) => lab.state) ? {
       bothStatesExact: states.length,
       bothExactAndWorkflowVerified: verified.length,
-      adaptiveMinusOtherTokensForVerifiedExactWorkflows: pairedDelta(verified, "tokens"),
-      adaptiveMinusOtherTokensWhenBothStatesExact: pairedDelta(states, "tokens"),
-      adaptiveMinusOtherElapsedMsWhenBothStatesExact: pairedDelta(states, "elapsedMs"),
+      [routerFieldPrefix + "MinusOtherTokensForVerifiedExactWorkflows"]: pairedDelta(verified, "tokens"),
+      [routerFieldPrefix + "MinusOtherTokensWhenBothStatesExact"]: pairedDelta(states, "tokens"),
+      [routerFieldPrefix + "MinusOtherElapsedMsWhenBothStatesExact"]: pairedDelta(states, "elapsedMs"),
     } : {}),
-    adaptiveMinusOtherTokens: pairedDelta(exact, "tokens"),
-    adaptiveMinusOtherElapsedMs: pairedDelta(exact, "elapsedMs"),
-    adaptiveMinusOtherModelMs: pairedDelta(exact, "modelRequestMs"),
+    [routerFieldPrefix + "MinusOtherTokens"]: pairedDelta(exact, "tokens"),
+    [routerFieldPrefix + "MinusOtherElapsedMs"]: pairedDelta(exact, "elapsedMs"),
+    [routerFieldPrefix + "MinusOtherModelMs"]: pairedDelta(exact, "modelRequestMs"),
     bothExactAllowingSingleEmbeddedJsonBlock: withFence.length,
-    adaptiveMinusOtherTokensAllowingSingleEmbeddedJsonBlock: pairedDelta(withFence, "tokens"),
+    [routerFieldPrefix + "MinusOtherTokensAllowingSingleEmbeddedJsonBlock"]: pairedDelta(withFence, "tokens"),
   }];
 }));
-const shortlistArm = arms.includes("adaptive-v3") ? "adaptive-v3" : arms.includes("adaptive-v2") ? "adaptive-v2" : undefined;
+const shortlistArm = arms.find(arm => currentModeId(arm) === "toolmode-v3")
+  ?? arms.find(arm => currentModeId(arm) === "toolmode-v2");
 const shortlistComparisons = shortlistArm ? Object.fromEntries(
   arms.filter(arm => arm !== shortlistArm).map(arm => {
     const pairs = cases.map(group => [group.find(row => row.trial.arm === shortlistArm)!,

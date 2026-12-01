@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { integer, labelModel, labelTask, loadRecording, milliseconds } from "./recordings";
+import { integer, labelModel, labelTask, loadRecordingIndex, milliseconds } from "./recordings";
 import type { Recording } from "./recordings";
 import type { BenchmarkCatalog, BenchmarkPanel, BenchmarkStudy, BenchmarkTrial, ModelPanel, ProbePanel } from "./benchmarkTypes";
 import "./benchmarks.css";
 
 const modes: Record<string, { name: string; color: string }> = {
-  "adaptive-v3": { name: "Refined Adaptive", color: "#c4f58a" },
-  "adaptive-v2": { name: "First shortlist", color: "#e8bf83" },
-  adaptive: { name: "Frozen Adaptive", color: "#82aefc" },
+  "toolmode-v3": { name: "ToolMode", color: "#c4f58a" },
+  "toolmode-v2": { name: "ToolMode (first shortlist)", color: "#e8bf83" },
+  toolmode: { name: "ToolMode (frozen)", color: "#82aefc" },
   search: { name: "Fixed Search", color: "#6edacb" },
   traditional: { name: "Fixed Direct", color: "#a7a9ef" },
   code: { name: "Fixed Code Mode", color: "#e7bf83" },
@@ -110,7 +110,7 @@ function EfficiencyChart({ rows, ids }: { rows: BenchmarkTrial[]; ids: string[] 
   const [metric, setMetric] = useState<Metric>("tokens");
   const [selectedReference, setReference] = useState("");
   const reference = ids.includes(selectedReference) ? selectedReference
-    : ["search", "adaptive", "openclaw-search"].find(id => ids.includes(id)) ?? ids[0];
+    : ["search", "toolmode", "openclaw-search"].find(id => ids.includes(id)) ?? ids[0];
   const paired = ids.length > 1;
   const results = (paired ? ids.filter(id => id !== reference) : ids).map(id => {
     const samples = paired ? efficiencyPairs(rows, id, reference, metric) : rows.flatMap(row =>
@@ -306,7 +306,8 @@ function replayStudy(recording: Recording): BenchmarkStudy {
 
 const hashOptions = () => {
   const params = new URLSearchParams(location.hash.split("?")[1]);
-  return { studyId: params.get("study") ?? "", panelId: params.get("panel") ?? "" };
+  const studyId = (params.get("study") ?? "").replace(/^adaptive-(?=pilot$|controls$)/, "toolmode-");
+  return { studyId, panelId: params.get("panel") ?? "" };
 };
 
 export function Benchmarks() {
@@ -327,7 +328,7 @@ export function Benchmarks() {
         if (data.version !== 1 || !data.studies?.length) throw new Error("The benchmark catalog is empty.");
         return data;
       }),
-      loadRecording<Recording>("summary.json", controller.signal),
+      loadRecordingIndex(controller.signal),
     ]).then(([result, replay]) => {
       if (controller.signal.aborted) return;
       if (result.status === "rejected") {

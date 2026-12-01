@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "label": "M5 Adaptive routing with lean input-only schemas",
+  "label": "M5 ToolMode with lean input-only schemas",
   "models": [
     "qwen3.5:4b-q4_K_M"
   ],
@@ -8,7 +8,7 @@
     "traditional",
     "search",
     "code",
-    "adaptive"
+    "toolmode"
   ],
   "tasks": [
     "issue-status-by-id"

@@ -3,7 +3,7 @@
   "context": 16384,
   "maxOutput": 768,
   "arms": [
-    "adaptive",
+    "toolmode",
     "lab-search",
     "lab-code",
     "openclaw-direct",

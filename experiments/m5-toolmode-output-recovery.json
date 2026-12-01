@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "label": "M5 Adaptive token cutoff replay",
+  "label": "M5 ToolMode oversized log rollup retest",
   "models": [
     "qwen3.5:4b-q4_K_M"
   ],
@@ -8,14 +8,13 @@
     "traditional",
     "search",
     "code",
-    "adaptive"
+    "toolmode"
   ],
   "tasks": [
-    "deployment-service-by-id",
-    "release-commit-diff"
+    "event-rollup-verbose"
   ],
   "catalogSizes": [
-    10
+    25
   ],
   "seeds": [
     103

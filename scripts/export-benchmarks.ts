@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { z } from "zod";
 import { tasks } from "../src/lab/tasks.ts";
 import type { TaskId } from "../src/lab/tasks.ts";
+import { currentModeId } from "../src/lab/strategy-names.ts";
 import type { BenchmarkCatalog, BenchmarkPanel, BenchmarkStudy, BenchmarkTrial, ModelPanel, ProbePanel } from "../apps/web/src/benchmarkTypes.ts";
 
 type Entry = [file: string, title: string, about: string];
@@ -34,7 +35,7 @@ const studies: StudySpec[] = [
     ["breadth-report.json", "New read conditions", "Twenty read conditions comparing the frozen router, the first shortlist, and Fixed Search."],
     ["refined-report.json", "Refined read replay", "The refined router on the same breadth conditions in a later pass. Open the first pass for its matched baselines."],
     ["cache-report.json", "Prompt-cache control", "The same lookup across three seeds with the model cache cleared before every trial."],
-    ["ablation-report.json", "Execution ablation", "Lookup, large catalog discovery, and verbose aggregation across the fixed and adaptive modes."],
+    ["ablation-report.json", "Execution ablation", "Lookup, large catalog discovery, and verbose aggregation across ToolMode and the fixed modes."],
     ["writes-report.json", "Write panel", "Support recovery with the frozen router, the first shortlist, and Fixed Search."],
     ["refined-writes-report.json", "Refined write replay", "The refined router replaying the four write conditions."],
   ] },
@@ -61,10 +62,10 @@ const studies: StudySpec[] = [
     ["context.zip", "Context control", "Matched comparisons at different context limits."],
     ["checkpoint.zip", "Checkpoint comparison", "Cross-checkpoint comparisons on the same fixture conditions."],
   ] },
-  { id: "adaptive-pilot", folder: "m5-adaptive-smoke", title: "Adaptive routing pilot", category: "Read", legacy: true, panels: [
-    ["traces.zip", "Four-way smoke panel", "The first Adaptive comparison against Direct, Search, and Code Mode."],
+  { id: "toolmode-pilot", folder: "m5-adaptive-smoke", title: "ToolMode pilot", category: "Read", legacy: true, panels: [
+    ["traces.zip", "Four-way smoke panel", "The first ToolMode comparison against Direct, Search, and Code Mode."],
   ] },
-  { id: "adaptive-controls", folder: "m5-adaptive-refined", title: "Early routing controls", category: "Read", legacy: true, panels: [
+  { id: "toolmode-controls", folder: "m5-adaptive-refined", title: "Early ToolMode controls", category: "Read", legacy: true, panels: [
     ["token-cutoff.zip", "Schema token allowance", "Replayed tasks after changing the upfront schema allowance."],
     ["output-recovery.zip", "Output recovery", "Sandbox result reduction and retry behavior."],
     ["lean-catalog.zip", "Lean schemas", "Input-only schemas on a matched lookup."],
@@ -143,7 +144,7 @@ async function modelPanel(spec: StudySpec, [file, title, description]: Entry): P
     const trials = data.trials.map((row): BenchmarkTrial => {
       const metrics = row.metrics?.measured;
       return {
-        id: row.id, pair: row.pairId, task: row.taskId, title: row.taskTitle ?? titleOf(row.taskId), mode: row.strategy,
+        id: row.id, pair: row.pairId, task: row.taskId, title: row.taskTitle ?? titleOf(row.taskId), mode: currentModeId(row.strategy),
         model: row.model, catalog: row.catalogSize, seed: row.seed, condition: row.phase === "cold" ? "Cold start" : "Warm",
         complete: row.exact, outcome: row.exact ? "exact" : row.outcome === "submitted" ? "incorrect_answer" : row.outcome,
         tokens: metrics?.totalTokens ?? null,
@@ -158,7 +159,7 @@ async function modelPanel(spec: StudySpec, [file, title, description]: Entry): P
   const data = report.parse(await json(path));
   const trials = data.cases.flatMap(group => group.map((row): BenchmarkTrial => ({
     id: row.trial.id, pair: String(row.trial.group), task: row.trial.task, title: titleOf(row.trial.task),
-    mode: row.trial.arm.replace(/^lab-/, "").replace(/^direct$/, "traditional"), model: data.model.name,
+    mode: currentModeId(row.trial.arm).replace(/^lab-/, "").replace(/^direct$/, "traditional"), model: data.model.name,
     catalog: row.trial.catalogSize, seed: row.trial.seed,
     condition: row.trial.promptStyle === "packet" ? "Long handoff" : row.trial.promptStyle === "brief" ? "Brief" : undefined,
     complete: row.completeWorkflow ?? ((row.fencedExact ?? row.exact) && (row.state ? row.writeWorkflowVerified === true : row.grounded === true)),

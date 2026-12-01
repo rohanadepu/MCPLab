@@ -12,6 +12,7 @@ import { Ollama } from "../model/ollama.ts";
 import { runEpisode, schemaModes, strategies } from "./experiment.ts";
 import type { Strategy } from "./experiment.ts";
 import { fixedStrategies } from "./routing.ts";
+import { currentModeId, currentModeLabel } from "./strategy-names.ts";
 import { measure, summarize } from "./measurement.ts";
 import type { TrialSummary } from "./measurement.ts";
 import { tasks } from "./tasks.ts";
@@ -21,7 +22,7 @@ const unseeded = z.number().int().min(0).max(2 ** 32 - 1);
 const taskId = z.custom<TaskId>(value => typeof value === "string" && Object.hasOwn(tasks, value));
 const pilotConfig = z.strictObject({
   version: z.literal(1),
-  label: z.string().min(1),
+  label: z.string().min(1).transform(currentModeLabel),
   models: z.array(z.string().min(1)).min(1),
   tasks: z.array(taskId).min(1),
   catalogSizes: z.array(z.custom<CatalogSize>(size => typeof size === "number" && isCatalogSize(size))).min(1),
@@ -33,7 +34,7 @@ const pilotConfig = z.strictObject({
   schemaMode: z.enum(schemaModes),
   coldStartTask: taskId.optional(),
   progressGuard: z.boolean().optional(),
-  strategies: z.array(z.enum(strategies)).min(2).max(strategies.length).optional(),
+  strategies: z.array(z.string().transform(currentModeId).pipe(z.enum(strategies))).min(2).max(strategies.length).optional(),
 });
 
 type PilotConfig = z.infer<typeof pilotConfig>;
@@ -46,16 +47,16 @@ const permutations: Strategy[][] = [
   ["traditional", "code", "search"], ["code", "search", "traditional"], ["search", "traditional", "code"],
 ];
 
-const adaptiveOrders: Strategy[][] = [
-  ["traditional", "search", "adaptive", "code"], ["search", "code", "traditional", "adaptive"],
-  ["code", "adaptive", "search", "traditional"], ["adaptive", "traditional", "code", "search"],
+const toolModeOrders: Strategy[][] = [
+  ["traditional", "search", "toolmode", "code"], ["search", "code", "traditional", "toolmode"],
+  ["code", "toolmode", "search", "traditional"], ["toolmode", "traditional", "code", "search"],
 ];
 
 export function createTrialPlan(config: PilotConfig): Trial[] {
   const plan: Trial[] = [];
   let pairNumber = 0;
   const selected = new Set(config.strategies ?? fixedStrategies);
-  const orders = selected.has("adaptive") ? adaptiveOrders : permutations;
+  const orders = selected.has("toolmode") ? toolModeOrders : permutations;
   const validOrders = orders.map(order => order.filter(strategy => selected.has(strategy)));
   const distinctOrders = [...new Map(validOrders.map(order => [order.join(","), order])).values()];
   for (const model of config.models) {

@@ -161,9 +161,9 @@ export function Replay({ recording }: { recording: Recording }) {
   const [selection, setSelection] = useState(defaultPair?.pairId);
   const [setupOpen, setSetupOpen] = useState(false);
   const [left, setLeft] = useState<Strategy>(
-    options.includes("adaptive") ? "adaptive" : options[0] ?? "search",
+    options.includes("toolmode") ? "toolmode" : options[0] ?? "search",
   );
-  const [right, setRight] = useState<Strategy>(options.includes("adaptive") && options.includes("search") ? "search"
+  const [right, setRight] = useState<Strategy>(options.includes("toolmode") && options.includes("search") ? "search"
     : options.includes("code") ? "code" : options[1] ?? options[0] ?? "code");
   const [position, setPosition] = useState<number | null>(null);
   const playhead = useRef(0);

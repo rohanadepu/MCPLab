@@ -4,8 +4,8 @@
   "maxOutput": 768,
   "resetModelCache": true,
   "arms": [
-    "adaptive-v3",
-    "adaptive",
+    "toolmode-v3",
+    "toolmode",
     "lab-search"
   ],
   "cases": [

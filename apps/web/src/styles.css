@@ -13,7 +13,7 @@
   --code: #ccf68c;
   --traditional: #adafff;
   --search: #77dfca;
-  --adaptive: #f5c88e;
+  --toolmode: #f5c88e;
   --error: #f4ae8f;
   --mono: "SF Mono", ui-monospace, "Cascadia Mono", monospace;
   font-synthesis: none;
@@ -34,7 +34,7 @@ code, time, pre, .eyebrow { font-family: var(--mono); }
 .traditional { --strategy: var(--traditional); }
 .search { --strategy: var(--search); }
 .code { --strategy: var(--code); }
-.adaptive { --strategy: var(--adaptive); }
+.toolmode { --strategy: var(--toolmode); }
 .skip-link { position: fixed; left: 1rem; top: -5rem; padding: .6rem 1rem; color: #121810; background: var(--code); z-index: 5; }
 .skip-link:focus { top: 1rem; }
 .top { border-bottom: 1px solid var(--line); }
@@ -91,7 +91,7 @@ select:hover { border-color: #676e82; }
 .lane-strategy select { border: 0; background: transparent; padding: .22rem 1.1rem .22rem .1rem; font-weight: 680; font-size: .94rem; letter-spacing: -.02em; }
 .lane-strategy::after { right: .18rem; bottom: .68rem; }
 .route-decision { padding: .65rem .95rem; border-bottom: 1px solid var(--line); font-size: .82rem; }
-.route-decision strong { color: var(--adaptive); margin-right: .3rem; }
+.route-decision strong { color: var(--toolmode); margin-right: .3rem; }
 .result { color: var(--muted); padding: .19rem .42rem; border: 1px solid var(--line); border-radius: 4px; font-size: .78rem; white-space: nowrap; }
 .success { color: var(--code); background: #252e21; border-color: #3e5037; }
 .failure { color: var(--error); background: #2b2526; border-color: #493536; }

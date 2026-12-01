@@ -26,14 +26,14 @@ import { chooseShortlistStrategy } from "./routing-shortlist.ts";
 import { RepeatedEvidence } from "./repeated-evidence.ts";
 import type { TaskId } from "./tasks.ts";
 
-export const strategies = [...fixedStrategies, "adaptive"] as const;
+export const strategies = [...fixedStrategies, "toolmode"] as const;
 export type Strategy = typeof strategies[number];
 export const schemaModes = ["input-output", "input-only"] as const;
 export type SchemaMode = typeof schemaModes[number];
 type EpisodeOptions = {
   seed: number; latencyMs: number; catalogSize?: CatalogSize;
   catalogSeed?: number; schemaMode?: SchemaMode; progressGuard?: boolean; signal?: AbortSignal; supportFile?: string;
-  adaptivePolicy?: "shortlist" | "refined-shortlist" | "refined-read-only";
+  toolModePolicy?: "shortlist" | "refined-shortlist" | "refined-read-only";
   userInstruction?: string;
   routingInstruction?: string;
 };
@@ -86,14 +86,14 @@ function errorText(error: unknown) {
 export async function runEpisode(
   model: ModelAdapter, taskId: TaskId, requestedStrategy: Strategy,
   { seed, latencyMs, catalogSize = 10, catalogSeed = seed, schemaMode = "input-output",
-    progressGuard = false, signal: cancellation, supportFile, adaptivePolicy, userInstruction, routingInstruction }: EpisodeOptions,
+    progressGuard = false, signal: cancellation, supportFile, toolModePolicy, userInstruction, routingInstruction }: EpisodeOptions,
 ) {
   const task = tasks[taskId];
   const requestInstruction = userInstruction ?? task.instruction;
   const routingText = routingInstruction ?? requestInstruction;
   let ownedSupport: string | undefined;
   let startingLedgerLength: number | undefined;
-  let strategy: FixedStrategy | undefined = requestedStrategy === "adaptive" ? undefined : requestedStrategy;
+  let strategy: FixedStrategy | undefined = requestedStrategy === "toolmode" ? undefined : requestedStrategy;
   let routing: (ReturnType<typeof chooseStrategy> & { initiallyRevealed?: string[] }) | undefined;
   const origin = performance.now();
   const events: Event[] = [];
@@ -272,13 +272,13 @@ export async function runEpisode(
       routing = await observe("routing", "select_strategy", { context, maxOutput }, async () => {
         const schemas = catalog.map(tool => definition(tool.name, describeTool(tool, schemaMode), tool.inputSchema));
         const catalogSchemaBytes = Buffer.byteLength(JSON.stringify(schemas));
-        if (adaptivePolicy && (adaptivePolicy !== "refined-read-only"
+        if (toolModePolicy && (toolModePolicy !== "refined-read-only"
           || catalog.every(tool => tool.annotations?.readOnlyHint === true))) {
           const schemaBytes = new Map(schemas.map(tool => [
             tool.function.name, Buffer.byteLength(JSON.stringify(tool)),
           ]));
           return chooseShortlistStrategy(routingText, catalog, schemaBytes, catalogSchemaBytes, context, maxOutput,
-            adaptivePolicy !== "shortlist");
+            toolModePolicy !== "shortlist");
         }
         return chooseStrategy(routingText, catalogSchemaBytes, context, maxOutput);
       });
