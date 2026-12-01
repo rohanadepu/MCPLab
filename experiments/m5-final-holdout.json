@@ -1,0 +1,97 @@
+{
+  "checkpoint": "qwen3.5:4b-q4_K_M",
+  "context": 32768,
+  "maxOutput": 768,
+  "resetModelCache": true,
+  "arms": [
+    "adaptive-v3",
+    "adaptive",
+    "lab-search"
+  ],
+  "cases": [
+    {
+      "task": "final-account-shipment",
+      "catalogSize": 10,
+      "seed": 317,
+      "schemaMode": "input-only",
+      "promptStyle": "brief"
+    },
+    {
+      "task": "final-lamp-allocation",
+      "catalogSize": 25,
+      "seed": 317,
+      "schemaMode": "input-output",
+      "promptStyle": "brief"
+    },
+    {
+      "task": "final-refund-reconciliation",
+      "catalogSize": 10,
+      "seed": 317,
+      "schemaMode": "input-output",
+      "promptStyle": "brief"
+    },
+    {
+      "task": "final-product-checkin",
+      "catalogSize": 25,
+      "seed": 317,
+      "schemaMode": "input-output",
+      "promptStyle": "brief"
+    },
+    {
+      "task": "final-release-customer-brief",
+      "catalogSize": 100,
+      "seed": 317,
+      "schemaMode": "input-output",
+      "promptStyle": "brief"
+    },
+    {
+      "task": "final-incident-review",
+      "catalogSize": 25,
+      "seed": 317,
+      "schemaMode": "input-output",
+      "promptStyle": "brief"
+    },
+    {
+      "task": "final-account-shipment",
+      "catalogSize": 10,
+      "seed": 864,
+      "schemaMode": "input-only",
+      "promptStyle": "brief"
+    },
+    {
+      "task": "final-lamp-allocation",
+      "catalogSize": 25,
+      "seed": 864,
+      "schemaMode": "input-output",
+      "promptStyle": "brief"
+    },
+    {
+      "task": "final-refund-reconciliation",
+      "catalogSize": 10,
+      "seed": 864,
+      "schemaMode": "input-output",
+      "promptStyle": "brief"
+    },
+    {
+      "task": "final-product-checkin",
+      "catalogSize": 25,
+      "seed": 864,
+      "schemaMode": "input-output",
+      "promptStyle": "brief"
+    },
+    {
+      "task": "final-release-customer-brief",
+      "catalogSize": 100,
+      "seed": 864,
+      "schemaMode": "input-output",
+      "promptStyle": "brief"
+    },
+    {
+      "task": "final-incident-review",
+      "catalogSize": 25,
+      "seed": 864,
+      "schemaMode": "input-output",
+      "promptStyle": "brief"
+    }
+  ]
+}

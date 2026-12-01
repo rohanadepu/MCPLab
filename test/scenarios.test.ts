@@ -7,6 +7,7 @@ import { z } from "zod";
 import { holdoutScenarios } from "../src/lab/holdout-scenarios.ts";
 import { routerScenarios } from "../src/lab/router-scenarios.ts";
 import { workflowScenarios } from "../src/lab/workflow-scenarios.ts";
+import { finalHoldoutScenarios } from "../src/lab/final-holdout-scenarios.ts";
 import { evaluate, tasks } from "../src/lab/tasks.ts";
 import type { TaskId } from "../src/lab/tasks.ts";
 import { createTrialPlan } from "../src/lab/pilot.ts";
@@ -87,7 +88,7 @@ test("the development plan covers its scenario set and counterbalances both stra
   assert.equal(quick.length, 16);
   assert.deepEqual(quick.slice(0, 4).map(row => row.strategy), ["search", "code", "code", "search"]);
   const full = createTrialPlan(await read("full"));
-  const heldOut = { ...holdoutScenarios, ...routerScenarios, ...workflowScenarios };
+  const heldOut = { ...holdoutScenarios, ...routerScenarios, ...workflowScenarios, ...finalHoldoutScenarios };
   const operations = Object.entries(tasks).filter(([name, definition]) =>
     !definition.toolset && !Object.hasOwn(heldOut, name)).map(([name]) => name);
   assert.equal(full.length, operations.length * 8);

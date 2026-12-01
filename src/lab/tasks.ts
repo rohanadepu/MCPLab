@@ -5,6 +5,7 @@ import { task } from "./task-definition.ts";
 import { holdoutScenarios } from "./holdout-scenarios.ts";
 import { routerScenarios } from "./router-scenarios.ts";
 import { workflowScenarios } from "./workflow-scenarios.ts";
+import { finalHoldoutScenarios } from "./final-holdout-scenarios.ts";
 import { supportScenarios } from "./support-scenarios.ts";
 import { businessScenarios } from "./business-scenarios.ts";
 import { scenarios } from "./scenarios.ts";
@@ -122,6 +123,7 @@ export const tasks = {
   ...holdoutScenarios,
   ...routerScenarios,
   ...workflowScenarios,
+  ...finalHoldoutScenarios,
 } as const;
 
 export type TaskId = keyof typeof tasks;
