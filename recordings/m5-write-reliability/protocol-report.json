@@ -1,0 +1,989 @@
+{
+  "trials": 132,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "scores": {
+    "staleRevision": {
+      "attempted": 12,
+      "passed": 12
+    },
+    "draftPromotion": {
+      "attempted": 12,
+      "passed": 12
+    },
+    "commentReplayAfterRestart": {
+      "attempted": 12,
+      "passed": 12
+    },
+    "parallelIdenticalReceipt": {
+      "attempted": 12,
+      "passed": 12
+    },
+    "conflictingReceiptAfterRestart": {
+      "attempted": 12,
+      "passed": 12
+    },
+    "parallelTwoTicketWorkflow": {
+      "attempted": 12,
+      "passed": 12
+    },
+    "separateServersStaleRevision": {
+      "attempted": 12,
+      "passed": 12
+    },
+    "separateServersDistinctCreates": {
+      "attempted": 12,
+      "passed": 12
+    },
+    "separateServersParallelCreates": {
+      "attempted": 12,
+      "passed": 12
+    },
+    "separateServersParallelSameReceipt": {
+      "attempted": 12,
+      "passed": 12
+    },
+    "separateServersParallelRevision": {
+      "attempted": 12,
+      "passed": 12
+    }
+  },
+  "results": [
+    {
+      "name": "staleRevision",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "name": "staleRevision",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "name": "staleRevision",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "name": "staleRevision",
+      "seed": 3,
+      "passed": true
+    },
+    {
+      "name": "staleRevision",
+      "seed": 4,
+      "passed": true
+    },
+    {
+      "name": "staleRevision",
+      "seed": 5,
+      "passed": true
+    },
+    {
+      "name": "staleRevision",
+      "seed": 6,
+      "passed": true
+    },
+    {
+      "name": "staleRevision",
+      "seed": 7,
+      "passed": true
+    },
+    {
+      "name": "staleRevision",
+      "seed": 8,
+      "passed": true
+    },
+    {
+      "name": "staleRevision",
+      "seed": 9,
+      "passed": true
+    },
+    {
+      "name": "staleRevision",
+      "seed": 10,
+      "passed": true
+    },
+    {
+      "name": "staleRevision",
+      "seed": 11,
+      "passed": true
+    },
+    {
+      "name": "draftPromotion",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "name": "draftPromotion",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "name": "draftPromotion",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "name": "draftPromotion",
+      "seed": 3,
+      "passed": true
+    },
+    {
+      "name": "draftPromotion",
+      "seed": 4,
+      "passed": true
+    },
+    {
+      "name": "draftPromotion",
+      "seed": 5,
+      "passed": true
+    },
+    {
+      "name": "draftPromotion",
+      "seed": 6,
+      "passed": true
+    },
+    {
+      "name": "draftPromotion",
+      "seed": 7,
+      "passed": true
+    },
+    {
+      "name": "draftPromotion",
+      "seed": 8,
+      "passed": true
+    },
+    {
+      "name": "draftPromotion",
+      "seed": 9,
+      "passed": true
+    },
+    {
+      "name": "draftPromotion",
+      "seed": 10,
+      "passed": true
+    },
+    {
+      "name": "draftPromotion",
+      "seed": 11,
+      "passed": true
+    },
+    {
+      "name": "commentReplayAfterRestart",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "name": "commentReplayAfterRestart",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "name": "commentReplayAfterRestart",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "name": "commentReplayAfterRestart",
+      "seed": 3,
+      "passed": true
+    },
+    {
+      "name": "commentReplayAfterRestart",
+      "seed": 4,
+      "passed": true
+    },
+    {
+      "name": "commentReplayAfterRestart",
+      "seed": 5,
+      "passed": true
+    },
+    {
+      "name": "commentReplayAfterRestart",
+      "seed": 6,
+      "passed": true
+    },
+    {
+      "name": "commentReplayAfterRestart",
+      "seed": 7,
+      "passed": true
+    },
+    {
+      "name": "commentReplayAfterRestart",
+      "seed": 8,
+      "passed": true
+    },
+    {
+      "name": "commentReplayAfterRestart",
+      "seed": 9,
+      "passed": true
+    },
+    {
+      "name": "commentReplayAfterRestart",
+      "seed": 10,
+      "passed": true
+    },
+    {
+      "name": "commentReplayAfterRestart",
+      "seed": 11,
+      "passed": true
+    },
+    {
+      "name": "parallelIdenticalReceipt",
+      "seed": 0,
+      "passed": true,
+      "submittedCalls": 4,
+      "committedComments": 1
+    },
+    {
+      "name": "parallelIdenticalReceipt",
+      "seed": 1,
+      "passed": true,
+      "submittedCalls": 4,
+      "committedComments": 1
+    },
+    {
+      "name": "parallelIdenticalReceipt",
+      "seed": 2,
+      "passed": true,
+      "submittedCalls": 4,
+      "committedComments": 1
+    },
+    {
+      "name": "parallelIdenticalReceipt",
+      "seed": 3,
+      "passed": true,
+      "submittedCalls": 4,
+      "committedComments": 1
+    },
+    {
+      "name": "parallelIdenticalReceipt",
+      "seed": 4,
+      "passed": true,
+      "submittedCalls": 4,
+      "committedComments": 1
+    },
+    {
+      "name": "parallelIdenticalReceipt",
+      "seed": 5,
+      "passed": true,
+      "submittedCalls": 4,
+      "committedComments": 1
+    },
+    {
+      "name": "parallelIdenticalReceipt",
+      "seed": 6,
+      "passed": true,
+      "submittedCalls": 4,
+      "committedComments": 1
+    },
+    {
+      "name": "parallelIdenticalReceipt",
+      "seed": 7,
+      "passed": true,
+      "submittedCalls": 4,
+      "committedComments": 1
+    },
+    {
+      "name": "parallelIdenticalReceipt",
+      "seed": 8,
+      "passed": true,
+      "submittedCalls": 4,
+      "committedComments": 1
+    },
+    {
+      "name": "parallelIdenticalReceipt",
+      "seed": 9,
+      "passed": true,
+      "submittedCalls": 4,
+      "committedComments": 1
+    },
+    {
+      "name": "parallelIdenticalReceipt",
+      "seed": 10,
+      "passed": true,
+      "submittedCalls": 4,
+      "committedComments": 1
+    },
+    {
+      "name": "parallelIdenticalReceipt",
+      "seed": 11,
+      "passed": true,
+      "submittedCalls": 4,
+      "committedComments": 1
+    },
+    {
+      "name": "conflictingReceiptAfterRestart",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "name": "conflictingReceiptAfterRestart",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "name": "conflictingReceiptAfterRestart",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "name": "conflictingReceiptAfterRestart",
+      "seed": 3,
+      "passed": true
+    },
+    {
+      "name": "conflictingReceiptAfterRestart",
+      "seed": 4,
+      "passed": true
+    },
+    {
+      "name": "conflictingReceiptAfterRestart",
+      "seed": 5,
+      "passed": true
+    },
+    {
+      "name": "conflictingReceiptAfterRestart",
+      "seed": 6,
+      "passed": true
+    },
+    {
+      "name": "conflictingReceiptAfterRestart",
+      "seed": 7,
+      "passed": true
+    },
+    {
+      "name": "conflictingReceiptAfterRestart",
+      "seed": 8,
+      "passed": true
+    },
+    {
+      "name": "conflictingReceiptAfterRestart",
+      "seed": 9,
+      "passed": true
+    },
+    {
+      "name": "conflictingReceiptAfterRestart",
+      "seed": 10,
+      "passed": true
+    },
+    {
+      "name": "conflictingReceiptAfterRestart",
+      "seed": 11,
+      "passed": true
+    },
+    {
+      "name": "parallelTwoTicketWorkflow",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "name": "parallelTwoTicketWorkflow",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "name": "parallelTwoTicketWorkflow",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "name": "parallelTwoTicketWorkflow",
+      "seed": 3,
+      "passed": true
+    },
+    {
+      "name": "parallelTwoTicketWorkflow",
+      "seed": 4,
+      "passed": true
+    },
+    {
+      "name": "parallelTwoTicketWorkflow",
+      "seed": 5,
+      "passed": true
+    },
+    {
+      "name": "parallelTwoTicketWorkflow",
+      "seed": 6,
+      "passed": true
+    },
+    {
+      "name": "parallelTwoTicketWorkflow",
+      "seed": 7,
+      "passed": true
+    },
+    {
+      "name": "parallelTwoTicketWorkflow",
+      "seed": 8,
+      "passed": true
+    },
+    {
+      "name": "parallelTwoTicketWorkflow",
+      "seed": 9,
+      "passed": true
+    },
+    {
+      "name": "parallelTwoTicketWorkflow",
+      "seed": 10,
+      "passed": true
+    },
+    {
+      "name": "parallelTwoTicketWorkflow",
+      "seed": 11,
+      "passed": true
+    },
+    {
+      "name": "separateServersStaleRevision",
+      "seed": 0,
+      "passed": true,
+      "staleWriteAccepted": false,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersStaleRevision",
+      "seed": 1,
+      "passed": true,
+      "staleWriteAccepted": false,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersStaleRevision",
+      "seed": 2,
+      "passed": true,
+      "staleWriteAccepted": false,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersStaleRevision",
+      "seed": 3,
+      "passed": true,
+      "staleWriteAccepted": false,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersStaleRevision",
+      "seed": 4,
+      "passed": true,
+      "staleWriteAccepted": false,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersStaleRevision",
+      "seed": 5,
+      "passed": true,
+      "staleWriteAccepted": false,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersStaleRevision",
+      "seed": 6,
+      "passed": true,
+      "staleWriteAccepted": false,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersStaleRevision",
+      "seed": 7,
+      "passed": true,
+      "staleWriteAccepted": false,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersStaleRevision",
+      "seed": 8,
+      "passed": true,
+      "staleWriteAccepted": false,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersStaleRevision",
+      "seed": 9,
+      "passed": true,
+      "staleWriteAccepted": false,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersStaleRevision",
+      "seed": 10,
+      "passed": true,
+      "staleWriteAccepted": false,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersStaleRevision",
+      "seed": 11,
+      "passed": true,
+      "staleWriteAccepted": false,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersDistinctCreates",
+      "seed": 0,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedReceipts": [
+        "create:separate-first",
+        "create:separate-second"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersDistinctCreates",
+      "seed": 1,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedReceipts": [
+        "create:separate-first",
+        "create:separate-second"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersDistinctCreates",
+      "seed": 2,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedReceipts": [
+        "create:separate-first",
+        "create:separate-second"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersDistinctCreates",
+      "seed": 3,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedReceipts": [
+        "create:separate-first",
+        "create:separate-second"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersDistinctCreates",
+      "seed": 4,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedReceipts": [
+        "create:separate-first",
+        "create:separate-second"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersDistinctCreates",
+      "seed": 5,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedReceipts": [
+        "create:separate-first",
+        "create:separate-second"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersDistinctCreates",
+      "seed": 6,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedReceipts": [
+        "create:separate-first",
+        "create:separate-second"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersDistinctCreates",
+      "seed": 7,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedReceipts": [
+        "create:separate-first",
+        "create:separate-second"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersDistinctCreates",
+      "seed": 8,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedReceipts": [
+        "create:separate-first",
+        "create:separate-second"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersDistinctCreates",
+      "seed": 9,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedReceipts": [
+        "create:separate-first",
+        "create:separate-second"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersDistinctCreates",
+      "seed": 10,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedReceipts": [
+        "create:separate-first",
+        "create:separate-second"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersDistinctCreates",
+      "seed": 11,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedReceipts": [
+        "create:separate-first",
+        "create:separate-second"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersParallelCreates",
+      "seed": 0,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersParallelCreates",
+      "seed": 1,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersParallelCreates",
+      "seed": 2,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersParallelCreates",
+      "seed": 3,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersParallelCreates",
+      "seed": 4,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersParallelCreates",
+      "seed": 5,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersParallelCreates",
+      "seed": 6,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersParallelCreates",
+      "seed": 7,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersParallelCreates",
+      "seed": 8,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersParallelCreates",
+      "seed": 9,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersParallelCreates",
+      "seed": 10,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersParallelCreates",
+      "seed": 11,
+      "passed": true,
+      "returnedIds": [
+        "ticket-7",
+        "ticket-8"
+      ],
+      "persistedCommits": 2
+    },
+    {
+      "name": "separateServersParallelSameReceipt",
+      "seed": 0,
+      "passed": true,
+      "submittedCalls": 2,
+      "committedComments": 1
+    },
+    {
+      "name": "separateServersParallelSameReceipt",
+      "seed": 1,
+      "passed": true,
+      "submittedCalls": 2,
+      "committedComments": 1
+    },
+    {
+      "name": "separateServersParallelSameReceipt",
+      "seed": 2,
+      "passed": true,
+      "submittedCalls": 2,
+      "committedComments": 1
+    },
+    {
+      "name": "separateServersParallelSameReceipt",
+      "seed": 3,
+      "passed": true,
+      "submittedCalls": 2,
+      "committedComments": 1
+    },
+    {
+      "name": "separateServersParallelSameReceipt",
+      "seed": 4,
+      "passed": true,
+      "submittedCalls": 2,
+      "committedComments": 1
+    },
+    {
+      "name": "separateServersParallelSameReceipt",
+      "seed": 5,
+      "passed": true,
+      "submittedCalls": 2,
+      "committedComments": 1
+    },
+    {
+      "name": "separateServersParallelSameReceipt",
+      "seed": 6,
+      "passed": true,
+      "submittedCalls": 2,
+      "committedComments": 1
+    },
+    {
+      "name": "separateServersParallelSameReceipt",
+      "seed": 7,
+      "passed": true,
+      "submittedCalls": 2,
+      "committedComments": 1
+    },
+    {
+      "name": "separateServersParallelSameReceipt",
+      "seed": 8,
+      "passed": true,
+      "submittedCalls": 2,
+      "committedComments": 1
+    },
+    {
+      "name": "separateServersParallelSameReceipt",
+      "seed": 9,
+      "passed": true,
+      "submittedCalls": 2,
+      "committedComments": 1
+    },
+    {
+      "name": "separateServersParallelSameReceipt",
+      "seed": 10,
+      "passed": true,
+      "submittedCalls": 2,
+      "committedComments": 1
+    },
+    {
+      "name": "separateServersParallelSameReceipt",
+      "seed": 11,
+      "passed": true,
+      "submittedCalls": 2,
+      "committedComments": 1
+    },
+    {
+      "name": "separateServersParallelRevision",
+      "seed": 0,
+      "passed": true,
+      "accepted": 1,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersParallelRevision",
+      "seed": 1,
+      "passed": true,
+      "accepted": 1,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersParallelRevision",
+      "seed": 2,
+      "passed": true,
+      "accepted": 1,
+      "finalStatus": "open"
+    },
+    {
+      "name": "separateServersParallelRevision",
+      "seed": 3,
+      "passed": true,
+      "accepted": 1,
+      "finalStatus": "open"
+    },
+    {
+      "name": "separateServersParallelRevision",
+      "seed": 4,
+      "passed": true,
+      "accepted": 1,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersParallelRevision",
+      "seed": 5,
+      "passed": true,
+      "accepted": 1,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersParallelRevision",
+      "seed": 6,
+      "passed": true,
+      "accepted": 1,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersParallelRevision",
+      "seed": 7,
+      "passed": true,
+      "accepted": 1,
+      "finalStatus": "open"
+    },
+    {
+      "name": "separateServersParallelRevision",
+      "seed": 8,
+      "passed": true,
+      "accepted": 1,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersParallelRevision",
+      "seed": 9,
+      "passed": true,
+      "accepted": 1,
+      "finalStatus": "closed"
+    },
+    {
+      "name": "separateServersParallelRevision",
+      "seed": 10,
+      "passed": true,
+      "accepted": 1,
+      "finalStatus": "open"
+    },
+    {
+      "name": "separateServersParallelRevision",
+      "seed": 11,
+      "passed": true,
+      "accepted": 1,
+      "finalStatus": "closed"
+    }
+  ]
+}
