@@ -7,7 +7,7 @@ import { connectDomain } from "../src/mcp/client.ts";
 import { initialSupportState, persistSupportState, readSupportState, ticket } from "../src/mcp/support-state.ts";
 import { checkSupportState, supportFixture } from "../src/lab/support-scenarios.ts";
 import { runEpisode } from "../src/lab/experiment.ts";
-import type { ModelAdapter } from "../src/model/ollama.ts";
+import type { ModelAdapter, ToolCall } from "../src/model/ollama.ts";
 
 test("the conditional close audit distinguishes persisted approval and an unauthorized write", async t => {
   const directory = await mkdtemp(join(tmpdir(), "codemodelab-support-approval-"));
@@ -91,4 +91,39 @@ test("claiming a successful write fails when the resulting state is unchanged", 
   assert.equal(episode.answerExact, true);
   assert.equal(episode.state?.exact, false);
   assert.equal(episode.exact, false);
+  assert.equal(episode.outcome, "write_unverified");
+  assert.deepEqual(episode.writeVerification, { status: "state_mismatch", changesSinceStart: [] });
+  assert.equal(episode.submitted, undefined);
+  assert.deepEqual(episode.rawCandidate, { id: "ticket-4", deleted: true });
+});
+
+test("a committed delete requires a later verification read of the correct queue", async t => {
+  const seed = 17;
+  const id = { ticketId: "ticket-4" };
+  const read = { name: "get_ticket", arguments: id };
+  const remove = { name: "delete_draft_ticket", arguments: { ...id, expectedRevision: initialSupportState(seed).tickets[3].revision } };
+  const verify = { name: "list_tickets", arguments: { queue: "ops", status: "draft" } };
+  const submit = { name: "submit_answer", arguments: { id: "ticket-4", deleted: true } };
+  const cases = [
+    ["missing read-back", [[read], [remove], [submit]], false],
+    ["overlapping read-back", [[read], [remove, verify], [submit]], false],
+    ["wrong queue", [[read], [remove], [{ ...verify, arguments: { queue: "quality", status: "draft" } }], [submit]], false],
+    ["sequential read-back", [[read], [remove], [verify], [submit]], true],
+  ] satisfies [string, ToolCall["function"][][], boolean][];
+  for (const [name, turns, verified] of cases) {
+    await t.test(name, async () => {
+      const model: ModelAdapter = {
+        config: { model: "test", context: 16_384, maxOutput: 768, samplingSeed: seed, keepAlive: 0 },
+        async chat() {
+          return { message: { content: "", tool_calls: turns.shift()!.map(call => ({ function: call })) } };
+        },
+      };
+      const episode = await runEpisode(model, "support-delete-draft", "traditional", { seed, latencyMs: 10 });
+      assert.equal(episode.state?.exact, true);
+      assert.equal(episode.writeVerification?.status, verified ? "verified" : "verification_missing");
+      assert.equal(episode.exact, verified);
+      assert.deepEqual(episode.submitted, verified ? submit.arguments : undefined);
+      assert.deepEqual(episode.writeVerification?.changesSinceStart, [{ operation: "delete_draft_ticket", ticketId: "ticket-4" }]);
+    });
+  }
 });

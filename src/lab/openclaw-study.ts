@@ -221,9 +221,10 @@ try {
       const judged = episode ?? evaluate(trial.task, trial.seed, external?.submitted);
       const state = episode?.state ?? (supportFile ? checkSupportState(trial.task, trial.seed, readSupportState(supportFile)) : undefined);
       const answerExact = (episode?.answerExact ?? judged.exact) && (episode !== undefined || external?.modelCompleted === true);
-      const exact = answerExact && state?.exact !== false;
-      const outcome = exact ? "exact" : signal.aborted ? "timeout" : answerExact && state && !state.exact ? "incorrect_state" : episode
+      const exact = episode?.exact ?? (answerExact && state?.exact !== false);
+      const outcome = exact ? "exact" : signal.aborted ? "timeout" : episode
         ? episode.outcome === "submitted" ? "incorrect_answer" : episode.outcome
+        : answerExact && state && !state.exact ? "incorrect_state"
         : capture.block ? "turn_budget"
           : capture.requests.some(request => /context length|available context|context window|too many tokens/i.test(request.error ?? "")) ? "context_overflow"
           : external?.modelCompleted ? judged.formatValid ? "incorrect_answer" : "unstructured_answer" : "runner_error";
@@ -232,7 +233,7 @@ try {
         : external?.calls.filter(call => call.ok).map(call => call.name) ?? [];
       const grounded = tasks[trial.task].requiredTools.every(name => successfulTools.includes(name));
       const result = { trial, exact, answerExact, formatValid: judged.formatValid, state, grounded, outcome, expected: judged.expected,
-        prompt: promptManifest?.[trial.group - 1],
+        prompt: promptManifest?.[trial.group - 1], writeVerification: episode?.writeVerification,
         submitted: episode?.submitted ?? external?.submitted, route: episode?.routing,
         elapsedMs: performance.now() - started, ...wireTotals(capture.requests),
         toolCalls: episode?.toolAttempts ?? external?.calls.filter(call => call.ok === undefined).length,

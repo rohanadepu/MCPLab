@@ -1,4 +1,7 @@
-import { readFileSync, renameSync, writeFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { z } from "zod";
 
 export const ticketId = z.string().regex(/^ticket-[1-9][0-9]*$/).describe("Exact ticket ID");
@@ -38,6 +41,40 @@ export function readSupportState(file: string): SupportState {
 }
 
 export function persistSupportState(file: string, state: SupportState) {
-  writeFileSync(file + ".tmp", JSON.stringify(state) + "\n");
-  renameSync(file + ".tmp", file);
+  withSupportWriteLock(file, path => replaceSupportState(path, state));
+}
+
+function withSupportWriteLock<T>(file: string, write: (path: string) => T): T {
+  let path: string;
+  try {
+    path = realpathSync(file);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    path = join(realpathSync(dirname(file)), basename(file));
+  }
+  // SQLite owns the cross-process lock and releases it if the writer exits.
+  using lock = new DatabaseSync(path + ".lock.sqlite", { timeout: 5_000 });
+  lock.exec("BEGIN IMMEDIATE");
+  return write(path);
+}
+
+function replaceSupportState(file: string, state: SupportState) {
+  const temporary = file + "." + randomUUID() + ".tmp";
+  try {
+    writeFileSync(temporary, JSON.stringify(state) + "\n", { flag: "wx", mode: 0o600, flush: true });
+    renameSync(temporary, file);
+  } finally {
+    rmSync(temporary, { force: true });
+  }
+}
+
+export function transactSupportState<T>(
+  file: string, operate: (state: SupportState) => { state: SupportState; result: T },
+) {
+  return withSupportWriteLock(file, path => {
+    const current = readSupportState(path);
+    const { state, result } = operate(current);
+    if (state !== current) replaceSupportState(path, state);
+    return result;
+  });
 }

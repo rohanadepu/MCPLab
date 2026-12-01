@@ -79,8 +79,9 @@ try {
       await mkdir(dirname(output), { recursive: true });
       await writeFile(output, JSON.stringify(record, null, 2) + "\n", { flag: "wx" });
     }
-    console.log(JSON.stringify(episodes.map(({ strategy, outcome, exact, toolAttempts, failure, events, routing }) => ({
-      strategy, routing, outcome, exact, toolAttempts, failure, modelCalls: events.filter(event => event.kind === "model").length,
+    console.log(JSON.stringify(episodes.map(({ strategy, outcome, exact, toolAttempts, failure, events, routing, writeVerification }) => ({
+      strategy, routing, outcome, exact, toolAttempts, failure, writeVerification,
+      modelCalls: events.filter(event => event.kind === "model").length,
     })), null, 2));
     if (episodes.some(episode => !episode.exact)) process.exitCode = 1;
   }

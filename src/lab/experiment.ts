@@ -10,6 +10,8 @@ import { toolsets } from "../mcp/domain-tools.ts";
 import { readSupportState } from "../mcp/support-state.ts";
 import { prepareSupportTrial } from "./prepare-support-trial.ts";
 import { checkSupportState } from "./support-scenarios.ts";
+import { recordedSupportCalls, verifySupportWorkflow } from "./support-workflow.ts";
+import type { writeVerificationSchema } from "./support-workflow.ts";
 import { datasetVersion, evaluationDate } from "../mcp/fixtures.ts";
 import { OllamaRequestError } from "../model/ollama.ts";
 import type { Message, ModelAdapter, ModelTool } from "../model/ollama.ts";
@@ -90,6 +92,7 @@ export async function runEpisode(
   const requestInstruction = userInstruction ?? task.instruction;
   const routingText = routingInstruction ?? requestInstruction;
   let ownedSupport: string | undefined;
+  let startingLedgerLength: number | undefined;
   let strategy: FixedStrategy | undefined = requestedStrategy === "adaptive" ? undefined : requestedStrategy;
   let routing: (ReturnType<typeof chooseStrategy> & { initiallyRevealed?: string[] }) | undefined;
   const origin = performance.now();
@@ -244,6 +247,9 @@ export async function runEpisode(
       supportFile = join(ownedSupport, "tickets.json");
       await prepareSupportTrial(supportFile, taskId, seed);
     }
+    if (task.toolset === "support" && supportFile) {
+      startingLedgerLength = readSupportState(supportFile).changes.length;
+    }
     for (const domain of toolsets[task.toolset ?? "operations"]) {
       await observe("mcp", "tools/list", { domain }, async () => {
         const client = await connectDomain(domain, seed, latencyMs, catalogSize, task.fault, signal, task.fixture, supportFile);
@@ -392,8 +398,31 @@ export async function runEpisode(
   }
 
   const answer = evaluate(taskId, seed, submitted);
-  const state = task.toolset === "support" && supportFile
-    ? checkSupportState(taskId, seed, readSupportState(supportFile)) : undefined;
+  let state: ReturnType<typeof checkSupportState> | undefined;
+  let writeVerification: z.infer<typeof writeVerificationSchema> | undefined;
+  if (task.toolset === "support") {
+    try {
+      if (supportFile) state = checkSupportState(taskId, seed, readSupportState(supportFile));
+    } catch (error) {
+      failure ??= "Could not read persisted ticket state. " + errorText(error);
+    }
+    const status = !state ? "state_unavailable" : !state.exact ? "state_mismatch"
+      : verifySupportWorkflow(taskId, seed, recordedSupportCalls(events, true), true) ? "verified" : "verification_missing";
+    writeVerification = {
+      status,
+      changesSinceStart: startingLedgerLength === undefined ? undefined : state?.committed.slice(startingLedgerLength),
+    };
+    if (outcome === "submitted" && status !== "verified") {
+      outcome = "write_unverified";
+      failure ??= status === "state_mismatch" ? "The persisted ticket state differs from the requested outcome."
+        : status === "verification_missing" ? "The required write and verification sequence is incomplete."
+        : "The persisted ticket state could not be verified.";
+    } else if (outcome === "submitted" && !answer.exact) {
+      outcome = "incorrect_answer";
+      failure = "The submitted reply does not match the verified outcome.";
+    }
+    if (outcome !== "submitted") submitted = undefined;
+  }
   if (ownedSupport) await rm(ownedSupport, { recursive: true, force: true });
   return {
     taskId, title: task.title, family: task.family, instruction: requestInstruction, level: task.level, fixture: task.fixture,
@@ -401,7 +430,7 @@ export async function runEpisode(
     strategy: requestedStrategy, routing, seed, latencyMs, datasetVersion, evaluationDate, toolset: task.toolset ?? "operations",
     catalogSize, loadedCatalogSize: catalog.length, catalogSeed, catalogOrderSha256, schemaMode, progressGuard,
     outcome, failure, timeoutStage, submitted, rawCandidate, answerFormat, ...answer,
-    ...(state ? { answerExact: answer.exact, state, exact: answer.exact && state.exact } : {}),
+    ...(writeVerification ? { answerExact: answer.exact, state, writeVerification, exact: outcome === "submitted" } : {}),
     budget, toolAttempts, durationMs: performance.now() - origin, events,
   };
 }

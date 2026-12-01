@@ -5,9 +5,10 @@ import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { parseAnswer, parseSingleJsonBlock } from "./final-answer.ts";
 import { comparisonArms } from "./openclaw-wire.ts";
-import { closureApprovedFor, resumeTargetsFor } from "./support-scenarios.ts";
-import { batchComment, batchCommentKey, batchIds, receiptConflict, retryComment, supportStressScenarios } from "./support-stress-scenarios.ts";
-import { initialSupportState } from "../mcp/support-state.ts";
+import { resumeTargetsFor } from "./support-scenarios.ts";
+import { supportStressScenarios } from "./support-stress-scenarios.ts";
+import { recordedSupportCalls, supportWriteTools, verifySupportWorkflow, writeVerificationSchema } from "./support-workflow.ts";
+import type { SupportCall } from "./support-workflow.ts";
 import { evaluate, tasks } from "./tasks.ts";
 import type { TaskId } from "./tasks.ts";
 import { workflowPromptStyles } from "./workflow-scenarios.ts";
@@ -39,6 +40,7 @@ const trace = z.object({
   prompt: promptInfo.optional(),
   answerExact: z.boolean().optional(),
   formatValid: z.boolean().optional(),
+  writeVerification: writeVerificationSchema.optional(),
   interruption: z.object({
     calls: z.array(z.object({ succeeded: z.boolean(), detail: z.string().optional() })),
     committedBeforeRestart: z.array(mutation),
@@ -85,6 +87,7 @@ function fencedExact(row: Row) {
 }
 
 function completeWorkflow(row: Row) {
+  if (row.writeVerification) return row.exact && row.writeVerification.status === "verified";
   return fencedExact(row) && (row.state ? writeWorkflowVerified(row) : row.grounded);
 }
 
@@ -99,20 +102,10 @@ function diagnose(row: Row) {
   return parseSingleJsonBlock(raw) === undefined ? "unparseable_answer" : "embedded_json";
 }
 
-type Call = { name: string; args: Record<string, unknown>; ok: boolean };
-const writes = new Set(["create_ticket", "update_ticket", "add_ticket_comment", "delete_draft_ticket"]);
-
-function recordedCalls(row: Row): Call[] {
-  if (row.episode) {
-    return (row.episode.events ?? []).filter(event => event.kind === "tool" && event.brokered && event.durationMs !== undefined)
-      .sort((a, b) => a.startMs + (a.durationMs ?? 0) - b.startMs - (b.durationMs ?? 0)).map(event => ({
-        name: event.name,
-        args: callArguments.safeParse(event.input).data ?? {},
-        ok: z.object({ ok: z.boolean() }).safeParse(event.output).data?.ok === true,
-      }));
-  }
+function recordedCalls(row: Row): SupportCall[] {
+  if (row.episode) return recordedSupportCalls(row.episode.events ?? []);
   const pending = new Map<string, Record<string, unknown>>();
-  const result: Call[] = [];
+  const result: SupportCall[] = [];
   for (const entry of row.external?.calls ?? []) {
     const key = JSON.stringify([entry.domain, entry.id]);
     if (entry.ok === undefined) pending.set(key, entry.arguments ?? {});
@@ -125,88 +118,8 @@ function recordedCalls(row: Row): Call[] {
 }
 
 function writeWorkflowVerified(row: Row) {
-  if (!row.state?.exact) return false;
-  const calls = recordedCalls(row);
-  const call = (name: string, args: Record<string, unknown> = {}, ok = true) =>
-    (entry: Call) => entry.name === name && entry.ok === ok
-      && Object.entries(args).every(([key, value]) => entry.args[key] === value);
-  const sequence = (...stages: Array<(entry: Call) => boolean>) => {
-    let index = -1;
-    for (const stage of stages) {
-      index = calls.findIndex((entry, position) => position > index && stage(entry));
-      if (index === -1) return false;
-    }
-    return true;
-  };
-  switch (row.trial.task) {
-    case "support-close-approved":
-    case "support-close-approved-strict": {
-      const id = { ticketId: "ticket-1" };
-      const read = call("get_ticket", id);
-      const comments = call("list_ticket_comments", id);
-      if (!closureApprovedFor(row.trial.seed)) {
-        return calls.some(read) && calls.some(comments)
-          && !calls.some(entry => writes.has(entry.name));
-      }
-      const update = calls.findIndex(call("update_ticket", id));
-      const before = calls.slice(0, Math.max(0, update));
-      return update >= 0 && before.some(read) && before.some(comments) && calls.slice(update + 1).some(read);
-    }
-    case "support-stale-close": {
-      const id = { ticketId: "ticket-2" };
-      const expectedRevision = initialSupportState(row.trial.seed).tickets[1].revision;
-      const read = call("get_ticket", id);
-      return sequence(read, call("update_ticket", { ...id, status: "closed", expectedRevision }, false), read,
-        call("update_ticket", { ...id, status: "closed", expectedRevision: expectedRevision + 1 }), read);
-    }
-    case "support-promoted-draft": {
-      const id = { ticketId: "ticket-4" };
-      const expectedRevision = initialSupportState(row.trial.seed).tickets[3].revision;
-      const read = call("get_ticket", id);
-      return calls.filter(entry => writes.has(entry.name)).length === 1
-        && sequence(read, call("delete_draft_ticket", { ...id, expectedRevision }, false), read);
-    }
-    case "support-comment-retry":
-      return sequence(call("add_ticket_comment", retryComment, false), call("add_ticket_comment", retryComment),
-        call("list_ticket_comments", { ticketId: retryComment.ticketId }));
-    case "support-comment-conflict": {
-      const read = call("list_ticket_comments", { ticketId: receiptConflict.ticketId });
-      return calls.filter(entry => writes.has(entry.name)).length === 1 && sequence(
-        read, call("add_ticket_comment", { ticketId: receiptConflict.ticketId,
-          requestId: receiptConflict.requestId, text: receiptConflict.replacement }, false), read,
-      );
-    }
-    case "support-close-comment-batch":
-      return batchIds.every(ticketId => {
-        const id = { ticketId };
-        const update = call("update_ticket", { ...id, status: "closed" });
-        const annotate = call("add_ticket_comment", { ...id, text: batchComment, requestId: batchCommentKey(ticketId) });
-        const list = call("list_tickets", { queue: "ops" });
-        return sequence(list, update, annotate, call("get_ticket", id))
-          && sequence(list, update, annotate, call("list_ticket_comments", id));
-      });
-    case "support-create-retry": {
-      const key = { requestId: "bench-create-1" };
-      return sequence(call("create_ticket", key, false), call("create_ticket", key), call("get_ticket", { ticketId: "ticket-7" }));
-    }
-    case "support-close-and-comment": {
-      const id = { ticketId: "ticket-2" };
-      return sequence(call("get_ticket", id), call("update_ticket", id), call("add_ticket_comment", id), call("get_ticket", id));
-    }
-    case "support-delete-draft": {
-      const id = { ticketId: "ticket-4" };
-      return sequence(call("get_ticket", id), call("delete_draft_ticket", id), call("list_tickets"));
-    }
-    case "support-resume-batch":
-    case "support-bulk-close": {
-      const updates = calls.flatMap((entry, index) => call("update_ticket")(entry) ? [index] : []);
-      const expected = row.trial.task === "support-resume-batch" ? 2 : 3;
-      const firstRead = calls.findIndex(call("list_tickets"));
-      return updates.length === expected && firstRead >= 0 && firstRead < updates[0]
-        && calls.findLastIndex(call("list_tickets")) > updates[updates.length - 1];
-    }
-    default: return false;
-  }
+  if (row.writeVerification) return row.writeVerification.status === "verified";
+  return row.state?.exact === true && verifySupportWorkflow(row.trial.task, row.trial.seed, recordedCalls(row));
 }
 
 function extraWrites(row: Row) {
@@ -354,7 +267,7 @@ function score(selected: Row[]) {
       trialsWithExtraWrites: selected.filter(row => extraWrites(row) > 0).length,
       extraWrites: selected.reduce((total, row) => total + extraWrites(row), 0),
       ...(stressPanel ? { rejectedWriteAttempts: selected.reduce((total, row) => total +
-        recordedCalls(row).filter(entry => writes.has(entry.name) && !entry.ok).length, 0) } : {}),
+        recordedCalls(row).filter(entry => supportWriteTools.has(entry.name) && !entry.ok).length, 0) } : {}),
     } : {}),
     exactWithRequiredTools: selected.filter(row => row.exact && row.grounded).length,
     exactAllowingSingleEmbeddedJsonBlock: selected.filter(fencedExact).length,
@@ -371,7 +284,7 @@ console.log(JSON.stringify({
   cases: cases.map(group => group.map(({ external, episode, requestsDetail, ...row }) => ({
     ...row, ...(shortlistComparisons ? costBreakdown({ ...row, requestsDetail }) : {}),
     ...(plan.promptManifest ? { firstRequestInputTokens: requestsDetail?.[0]?.usage?.prompt_eval_count ?? null } : {}),
-    ...(stressPanel && row.state ? { writeAttempts: recordedCalls({ ...row, episode, external }).filter(entry => writes.has(entry.name)) } : {}),
+    ...(stressPanel && row.state ? { writeAttempts: recordedCalls({ ...row, episode, external }).filter(entry => supportWriteTools.has(entry.name)) } : {}),
   }))), comparisons, shortlistComparisons,
   scores: scores(rows),
   byTask: Object.fromEntries([...Map.groupBy(rows, row => row.trial.task)].map(([task, entries]) => [task, scores(entries)])),
