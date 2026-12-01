@@ -1,0 +1,1987 @@
+{
+  "host": {
+    "cpu": "Apple M5",
+    "totalMemoryBytes": 25769803776,
+    "arch": "arm64",
+    "node": "v24.22.3"
+  },
+  "revision": "cb4d6c1d36c4e1a571f6085ed84d455a1769b4fc",
+  "routingPolicySha256": "cef116e4bc735266abb54e7381ff48fb73e98c2a38ab8570d937aaf2c250b778",
+  "shortlistPolicySha256": "d093e0713533af05ce80caae2f5b13b6e4c2eb0f8cb4dcf7bf1a6a453e0f7de3",
+  "shortlistArm": "adaptive-v3",
+  "model": {
+    "runtime": "ollama",
+    "version": "0.40.19",
+    "name": "qwen3.5:4b-q4_K_M",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "size": 3324173934,
+    "details": {
+      "parameter_size": "4.2B",
+      "quantization_level": "Q4_K_M"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "config": {
+      "model": "qwen3.5:4b-q4_K_M",
+      "context": 32768,
+      "maxOutput": 768,
+      "samplingSeed": 0,
+      "keepAlive": "15m",
+      "temperature": 0,
+      "think": false,
+      "truncate": false
+    }
+  },
+  "openClawVersion": "OpenClaw 2026.11.12 (d8f98b6)",
+  "config": {
+    "checkpoint": "qwen3.5:4b-q4_K_M",
+    "context": 32768,
+    "maxOutput": 768,
+    "resetModelCache": true,
+    "arms": [
+      "adaptive-v3",
+      "adaptive",
+      "lab-search"
+    ],
+    "cases": [
+      {
+        "task": "final-account-shipment",
+        "catalogSize": 10,
+        "seed": 317,
+        "schemaMode": "input-only",
+        "promptStyle": "brief"
+      },
+      {
+        "task": "final-lamp-allocation",
+        "catalogSize": 25,
+        "seed": 317,
+        "schemaMode": "input-output",
+        "promptStyle": "brief"
+      },
+      {
+        "task": "final-refund-reconciliation",
+        "catalogSize": 10,
+        "seed": 317,
+        "schemaMode": "input-output",
+        "promptStyle": "brief"
+      },
+      {
+        "task": "final-product-checkin",
+        "catalogSize": 25,
+        "seed": 317,
+        "schemaMode": "input-output",
+        "promptStyle": "brief"
+      },
+      {
+        "task": "final-release-customer-brief",
+        "catalogSize": 100,
+        "seed": 317,
+        "schemaMode": "input-output",
+        "promptStyle": "brief"
+      },
+      {
+        "task": "final-incident-review",
+        "catalogSize": 25,
+        "seed": 317,
+        "schemaMode": "input-output",
+        "promptStyle": "brief"
+      },
+      {
+        "task": "final-account-shipment",
+        "catalogSize": 10,
+        "seed": 864,
+        "schemaMode": "input-only",
+        "promptStyle": "brief"
+      },
+      {
+        "task": "final-lamp-allocation",
+        "catalogSize": 25,
+        "seed": 864,
+        "schemaMode": "input-output",
+        "promptStyle": "brief"
+      },
+      {
+        "task": "final-refund-reconciliation",
+        "catalogSize": 10,
+        "seed": 864,
+        "schemaMode": "input-output",
+        "promptStyle": "brief"
+      },
+      {
+        "task": "final-product-checkin",
+        "catalogSize": 25,
+        "seed": 864,
+        "schemaMode": "input-output",
+        "promptStyle": "brief"
+      },
+      {
+        "task": "final-release-customer-brief",
+        "catalogSize": 100,
+        "seed": 864,
+        "schemaMode": "input-output",
+        "promptStyle": "brief"
+      },
+      {
+        "task": "final-incident-review",
+        "catalogSize": 25,
+        "seed": 864,
+        "schemaMode": "input-output",
+        "promptStyle": "brief"
+      }
+    ]
+  },
+  "cases": [
+    [
+      {
+        "trial": {
+          "id": "trial-01",
+          "group": 1,
+          "task": "final-account-shipment",
+          "seed": 317,
+          "catalogSize": 10,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-only",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 263,
+          "words": 42,
+          "sha256": "ce9a4bf383c650f3e86bf49774e41485bef45f5084d9a1ca5b68523e1efecad2"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 2428,
+        "observedTokens": 2428,
+        "elapsedMs": 6323.456333,
+        "modelRequestMs": 5891.559249999998,
+        "requests": 2,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "get_customer",
+            "list_orders"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 2258,
+        "outputTokens": 170,
+        "cachedInputTokens": 1014,
+        "uncachedInputPlusOutput": 1414,
+        "firstRequestToolCount": 4,
+        "firstRequestInputTokens": 1018
+      },
+      {
+        "trial": {
+          "id": "trial-02",
+          "group": 1,
+          "task": "final-account-shipment",
+          "seed": 317,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-only",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 263,
+          "words": 42,
+          "sha256": "ce9a4bf383c650f3e86bf49774e41485bef45f5084d9a1ca5b68523e1efecad2"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 6975,
+        "observedTokens": 6975,
+        "elapsedMs": 10935.911374999998,
+        "modelRequestMs": 10528.694333,
+        "requests": 3,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "traditional"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 6683,
+        "outputTokens": 292,
+        "cachedInputTokens": 4278,
+        "uncachedInputPlusOutput": 2697,
+        "firstRequestToolCount": 11,
+        "firstRequestInputTokens": 2083
+      },
+      {
+        "trial": {
+          "id": "trial-03",
+          "group": 1,
+          "task": "final-account-shipment",
+          "seed": 317,
+          "catalogSize": 10,
+          "arm": "lab-search",
+          "schemaMode": "input-only",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 263,
+          "words": 42,
+          "sha256": "ce9a4bf383c650f3e86bf49774e41485bef45f5084d9a1ca5b68523e1efecad2"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 3732,
+        "observedTokens": 3732,
+        "elapsedMs": 8127.371458999998,
+        "modelRequestMs": 7716.1031250000015,
+        "requests": 3,
+        "toolCalls": 2,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 3527,
+        "outputTokens": 205,
+        "cachedInputTokens": 1491,
+        "uncachedInputPlusOutput": 2241,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 709
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-04",
+          "group": 2,
+          "task": "final-lamp-allocation",
+          "seed": 317,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 304,
+          "words": 45,
+          "sha256": "8e62639b5e49f20087cdb7bf08038677e160d3620d8a15e1d676c6164e3b651c"
+        },
+        "answerExact": false,
+        "formatValid": true,
+        "exact": false,
+        "grounded": false,
+        "outcome": "incorrect_answer",
+        "tokens": 10463,
+        "observedTokens": 10463,
+        "elapsedMs": 16493.030749999998,
+        "modelRequestMs": 16073.130790999992,
+        "requests": 5,
+        "toolCalls": 4,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": 10079,
+        "outputTokens": 384,
+        "cachedInputTokens": 4796,
+        "uncachedInputPlusOutput": 5667,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 629
+      },
+      {
+        "trial": {
+          "id": "trial-05",
+          "group": 2,
+          "task": "final-lamp-allocation",
+          "seed": 317,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 304,
+          "words": 45,
+          "sha256": "8e62639b5e49f20087cdb7bf08038677e160d3620d8a15e1d676c6164e3b651c"
+        },
+        "answerExact": false,
+        "formatValid": true,
+        "exact": false,
+        "grounded": false,
+        "outcome": "incorrect_answer",
+        "tokens": 10463,
+        "observedTokens": 10463,
+        "elapsedMs": 16672.594375,
+        "modelRequestMs": 16261.276876000004,
+        "requests": 5,
+        "toolCalls": 4,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": 10079,
+        "outputTokens": 384,
+        "cachedInputTokens": 4796,
+        "uncachedInputPlusOutput": 5667,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 629
+      },
+      {
+        "trial": {
+          "id": "trial-06",
+          "group": 2,
+          "task": "final-lamp-allocation",
+          "seed": 317,
+          "catalogSize": 25,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 304,
+          "words": 45,
+          "sha256": "8e62639b5e49f20087cdb7bf08038677e160d3620d8a15e1d676c6164e3b651c"
+        },
+        "answerExact": false,
+        "formatValid": true,
+        "exact": false,
+        "grounded": false,
+        "outcome": "incorrect_answer",
+        "tokens": 11141,
+        "observedTokens": 11141,
+        "elapsedMs": 17533.642167000005,
+        "modelRequestMs": 17119.43191700001,
+        "requests": 5,
+        "toolCalls": 4,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "forecast_warehouse_inventory_billing_us_east"
+          ]
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": 10757,
+        "outputTokens": 384,
+        "cachedInputTokens": 4578,
+        "uncachedInputPlusOutput": 6563,
+        "firstRequestToolCount": 3,
+        "firstRequestInputTokens": 1275
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-07",
+          "group": 3,
+          "task": "final-refund-reconciliation",
+          "seed": 317,
+          "catalogSize": 10,
+          "arm": "lab-search",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 313,
+          "words": 49,
+          "sha256": "8e981a2f1b92315abb022d5db35d89d164b863e25a79fbc5387d12194f011d4e"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4778,
+        "observedTokens": 4778,
+        "elapsedMs": 10866.254165999999,
+        "modelRequestMs": 10449.086959000007,
+        "requests": 3,
+        "toolCalls": 2,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 4498,
+        "outputTokens": 280,
+        "cachedInputTokens": 1977,
+        "uncachedInputPlusOutput": 2801,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 652
+      },
+      {
+        "trial": {
+          "id": "trial-08",
+          "group": 3,
+          "task": "final-refund-reconciliation",
+          "seed": 317,
+          "catalogSize": 10,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 313,
+          "words": 49,
+          "sha256": "8e981a2f1b92315abb022d5db35d89d164b863e25a79fbc5387d12194f011d4e"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 2262,
+        "observedTokens": 2262,
+        "elapsedMs": 8039.420417000001,
+        "modelRequestMs": 7614.4595839999965,
+        "requests": 2,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "list_order_refunds"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 2028,
+        "outputTokens": 234,
+        "cachedInputTokens": 928,
+        "uncachedInputPlusOutput": 1334,
+        "firstRequestToolCount": 3,
+        "firstRequestInputTokens": 932
+      },
+      {
+        "trial": {
+          "id": "trial-09",
+          "group": 3,
+          "task": "final-refund-reconciliation",
+          "seed": 317,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 313,
+          "words": 49,
+          "sha256": "8e981a2f1b92315abb022d5db35d89d164b863e25a79fbc5387d12194f011d4e"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 4778,
+        "observedTokens": 4778,
+        "elapsedMs": 11395.808249999987,
+        "modelRequestMs": 10964.922834000012,
+        "requests": 3,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 4498,
+        "outputTokens": 280,
+        "cachedInputTokens": 1837,
+        "uncachedInputPlusOutput": 2941,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 652
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-10",
+          "group": 4,
+          "task": "final-product-checkin",
+          "seed": 317,
+          "catalogSize": 25,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 286,
+          "words": 44,
+          "sha256": "bb89b93e7a3d5a0e7c46a5a3b9e69219710410eef26a5fdd8b90fe87b5091940"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 11067,
+        "observedTokens": 11067,
+        "elapsedMs": 12571.723249999995,
+        "modelRequestMs": 12131.447333000004,
+        "requests": 5,
+        "toolCalls": 3,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "get_cohort_metrics"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 10808,
+        "outputTokens": 259,
+        "cachedInputTokens": 6813,
+        "uncachedInputPlusOutput": 4254,
+        "firstRequestToolCount": 3,
+        "firstRequestInputTokens": 1484
+      },
+      {
+        "trial": {
+          "id": "trial-11",
+          "group": 4,
+          "task": "final-product-checkin",
+          "seed": 317,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 286,
+          "words": 44,
+          "sha256": "bb89b93e7a3d5a0e7c46a5a3b9e69219710410eef26a5fdd8b90fe87b5091940"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 16256,
+        "observedTokens": 16256,
+        "elapsedMs": 20530.880833000003,
+        "modelRequestMs": 20080.90737400003,
+        "requests": 7,
+        "toolCalls": 4,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 15766,
+        "outputTokens": 490,
+        "cachedInputTokens": 10226,
+        "uncachedInputPlusOutput": 6030,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 626
+      },
+      {
+        "trial": {
+          "id": "trial-12",
+          "group": 4,
+          "task": "final-product-checkin",
+          "seed": 317,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 286,
+          "words": 44,
+          "sha256": "bb89b93e7a3d5a0e7c46a5a3b9e69219710410eef26a5fdd8b90fe87b5091940"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 16256,
+        "observedTokens": 16256,
+        "elapsedMs": 20856.166957999987,
+        "modelRequestMs": 20419.483498000016,
+        "requests": 7,
+        "toolCalls": 4,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 15766,
+        "outputTokens": 490,
+        "cachedInputTokens": 10226,
+        "uncachedInputPlusOutput": 6030,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 626
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-13",
+          "group": 5,
+          "task": "final-release-customer-brief",
+          "seed": 317,
+          "catalogSize": 100,
+          "arm": "adaptive",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 339,
+          "words": 50,
+          "sha256": "7936ad101b2da78ed0a2b5d476409a2cea6cc29962f57f1f8314f2e93fbe62d1"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 10237,
+        "observedTokens": 10237,
+        "elapsedMs": 12294.908250000008,
+        "modelRequestMs": 11841.28016600007,
+        "requests": 5,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 10035,
+        "outputTokens": 202,
+        "cachedInputTokens": 4770,
+        "uncachedInputPlusOutput": 5467,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 578
+      },
+      {
+        "trial": {
+          "id": "trial-14",
+          "group": 5,
+          "task": "final-release-customer-brief",
+          "seed": 317,
+          "catalogSize": 100,
+          "arm": "lab-search",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 339,
+          "words": 50,
+          "sha256": "7936ad101b2da78ed0a2b5d476409a2cea6cc29962f57f1f8314f2e93fbe62d1"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 10237,
+        "observedTokens": 10237,
+        "elapsedMs": 12576.32358300002,
+        "modelRequestMs": 12110.59695800001,
+        "requests": 5,
+        "toolCalls": 2,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 10035,
+        "outputTokens": 202,
+        "cachedInputTokens": 4770,
+        "uncachedInputPlusOutput": 5467,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 578
+      },
+      {
+        "trial": {
+          "id": "trial-15",
+          "group": 5,
+          "task": "final-release-customer-brief",
+          "seed": 317,
+          "catalogSize": 100,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 339,
+          "words": 50,
+          "sha256": "7936ad101b2da78ed0a2b5d476409a2cea6cc29962f57f1f8314f2e93fbe62d1"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 10237,
+        "observedTokens": 10237,
+        "elapsedMs": 12709.638750000013,
+        "modelRequestMs": 12254.747208999994,
+        "requests": 5,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 10035,
+        "outputTokens": 202,
+        "cachedInputTokens": 4770,
+        "uncachedInputPlusOutput": 5467,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 578
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-16",
+          "group": 6,
+          "task": "final-incident-review",
+          "seed": 317,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 336,
+          "words": 47,
+          "sha256": "c468ba69ccce0c81a6cdb9cfad03b20fd12d4110d4a9cce7603b775a5ab3e382"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 21270,
+        "observedTokens": 21270,
+        "elapsedMs": 51398.49645799998,
+        "modelRequestMs": 50953.617624999984,
+        "requests": 3,
+        "toolCalls": 2,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 20588,
+        "outputTokens": 682,
+        "cachedInputTokens": 2331,
+        "uncachedInputPlusOutput": 18939,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 641
+      },
+      {
+        "trial": {
+          "id": "trial-17",
+          "group": 6,
+          "task": "final-incident-review",
+          "seed": 317,
+          "catalogSize": 25,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 336,
+          "words": 47,
+          "sha256": "c468ba69ccce0c81a6cdb9cfad03b20fd12d4110d4a9cce7603b775a5ab3e382"
+        },
+        "answerExact": false,
+        "formatValid": true,
+        "exact": false,
+        "grounded": true,
+        "outcome": "incorrect_answer",
+        "tokens": 9885,
+        "observedTokens": 9885,
+        "elapsedMs": 13792.741457999975,
+        "modelRequestMs": 13190.82783299993,
+        "requests": 5,
+        "toolCalls": 3,
+        "route": {
+          "strategy": "code"
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": 9595,
+        "outputTokens": 290,
+        "cachedInputTokens": 6697,
+        "uncachedInputPlusOutput": 3188,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 673
+      },
+      {
+        "trial": {
+          "id": "trial-18",
+          "group": 6,
+          "task": "final-incident-review",
+          "seed": 317,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 336,
+          "words": 47,
+          "sha256": "c468ba69ccce0c81a6cdb9cfad03b20fd12d4110d4a9cce7603b775a5ab3e382"
+        },
+        "answerExact": false,
+        "formatValid": true,
+        "exact": false,
+        "grounded": true,
+        "outcome": "incorrect_answer",
+        "tokens": 9885,
+        "observedTokens": 9885,
+        "elapsedMs": 14062.732833000016,
+        "modelRequestMs": 13462.940872000006,
+        "requests": 5,
+        "toolCalls": 3,
+        "route": {
+          "strategy": "code"
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": 9595,
+        "outputTokens": 290,
+        "cachedInputTokens": 6697,
+        "uncachedInputPlusOutput": 3188,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 673
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-19",
+          "group": 7,
+          "task": "final-account-shipment",
+          "seed": 864,
+          "catalogSize": 10,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-only",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 263,
+          "words": 42,
+          "sha256": "ce9a4bf383c650f3e86bf49774e41485bef45f5084d9a1ca5b68523e1efecad2"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 2396,
+        "observedTokens": 2396,
+        "elapsedMs": 7629.548624999996,
+        "modelRequestMs": 7217.201583000016,
+        "requests": 2,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "get_customer",
+            "list_orders"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 2226,
+        "outputTokens": 170,
+        "cachedInputTokens": 1014,
+        "uncachedInputPlusOutput": 1382,
+        "firstRequestToolCount": 4,
+        "firstRequestInputTokens": 1018
+      },
+      {
+        "trial": {
+          "id": "trial-20",
+          "group": 7,
+          "task": "final-account-shipment",
+          "seed": 864,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-only",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 263,
+          "words": 42,
+          "sha256": "ce9a4bf383c650f3e86bf49774e41485bef45f5084d9a1ca5b68523e1efecad2"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 6963,
+        "observedTokens": 6963,
+        "elapsedMs": 14795.875791000028,
+        "modelRequestMs": 14377.436291999999,
+        "requests": 3,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "traditional"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 6640,
+        "outputTokens": 323,
+        "cachedInputTokens": 4275,
+        "uncachedInputPlusOutput": 2688,
+        "firstRequestToolCount": 11,
+        "firstRequestInputTokens": 2083
+      },
+      {
+        "trial": {
+          "id": "trial-21",
+          "group": 7,
+          "task": "final-account-shipment",
+          "seed": 864,
+          "catalogSize": 10,
+          "arm": "lab-search",
+          "schemaMode": "input-only",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 263,
+          "words": 42,
+          "sha256": "ce9a4bf383c650f3e86bf49774e41485bef45f5084d9a1ca5b68523e1efecad2"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 5071,
+        "observedTokens": 5071,
+        "elapsedMs": 10369.275499999989,
+        "modelRequestMs": 9955.402792000037,
+        "requests": 4,
+        "toolCalls": 2,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 4867,
+        "outputTokens": 204,
+        "cachedInputTokens": 2851,
+        "uncachedInputPlusOutput": 2220,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 709
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-22",
+          "group": 8,
+          "task": "final-lamp-allocation",
+          "seed": 864,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 304,
+          "words": 45,
+          "sha256": "8e62639b5e49f20087cdb7bf08038677e160d3620d8a15e1d676c6164e3b651c"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": false,
+        "outcome": "turn_budget",
+        "tokens": 17630,
+        "observedTokens": 17630,
+        "elapsedMs": 16569.983000000007,
+        "modelRequestMs": 16149.348460000125,
+        "requests": 8,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": 17304,
+        "outputTokens": 326,
+        "cachedInputTokens": 14101,
+        "uncachedInputPlusOutput": 3529,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 629
+      },
+      {
+        "trial": {
+          "id": "trial-23",
+          "group": 8,
+          "task": "final-lamp-allocation",
+          "seed": 864,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 304,
+          "words": 45,
+          "sha256": "8e62639b5e49f20087cdb7bf08038677e160d3620d8a15e1d676c6164e3b651c"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": false,
+        "outcome": "turn_budget",
+        "tokens": 17630,
+        "observedTokens": 17630,
+        "elapsedMs": 17717.91633400001,
+        "modelRequestMs": 17284.067542999983,
+        "requests": 8,
+        "toolCalls": 2,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": 17304,
+        "outputTokens": 326,
+        "cachedInputTokens": 14101,
+        "uncachedInputPlusOutput": 3529,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 629
+      },
+      {
+        "trial": {
+          "id": "trial-24",
+          "group": 8,
+          "task": "final-lamp-allocation",
+          "seed": 864,
+          "catalogSize": 25,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 304,
+          "words": 45,
+          "sha256": "8e62639b5e49f20087cdb7bf08038677e160d3620d8a15e1d676c6164e3b651c"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": false,
+        "outcome": "turn_budget",
+        "tokens": 19684,
+        "observedTokens": 19684,
+        "elapsedMs": 31620.383250000014,
+        "modelRequestMs": 31210.13945700007,
+        "requests": 8,
+        "toolCalls": 3,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "forecast_warehouse_inventory_billing_us_east"
+          ]
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": 19084,
+        "outputTokens": 600,
+        "cachedInputTokens": 13328,
+        "uncachedInputPlusOutput": 6356,
+        "firstRequestToolCount": 3,
+        "firstRequestInputTokens": 1275
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-25",
+          "group": 9,
+          "task": "final-refund-reconciliation",
+          "seed": 864,
+          "catalogSize": 10,
+          "arm": "lab-search",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 313,
+          "words": 49,
+          "sha256": "8e981a2f1b92315abb022d5db35d89d164b863e25a79fbc5387d12194f011d4e"
+        },
+        "answerExact": false,
+        "formatValid": true,
+        "exact": false,
+        "grounded": true,
+        "outcome": "incorrect_answer",
+        "tokens": 4697,
+        "observedTokens": 4697,
+        "elapsedMs": 11844.175833999994,
+        "modelRequestMs": 11420.498124999984,
+        "requests": 3,
+        "toolCalls": 2,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": 4498,
+        "outputTokens": 199,
+        "cachedInputTokens": 1977,
+        "uncachedInputPlusOutput": 2720,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 652
+      },
+      {
+        "trial": {
+          "id": "trial-26",
+          "group": 9,
+          "task": "final-refund-reconciliation",
+          "seed": 864,
+          "catalogSize": 10,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 313,
+          "words": 49,
+          "sha256": "8e981a2f1b92315abb022d5db35d89d164b863e25a79fbc5387d12194f011d4e"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 2262,
+        "observedTokens": 2262,
+        "elapsedMs": 10724.505166999996,
+        "modelRequestMs": 10303.81833400001,
+        "requests": 2,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "list_order_refunds"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 2028,
+        "outputTokens": 234,
+        "cachedInputTokens": 928,
+        "uncachedInputPlusOutput": 1334,
+        "firstRequestToolCount": 3,
+        "firstRequestInputTokens": 932
+      },
+      {
+        "trial": {
+          "id": "trial-27",
+          "group": 9,
+          "task": "final-refund-reconciliation",
+          "seed": 864,
+          "catalogSize": 10,
+          "arm": "adaptive",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 313,
+          "words": 49,
+          "sha256": "8e981a2f1b92315abb022d5db35d89d164b863e25a79fbc5387d12194f011d4e"
+        },
+        "answerExact": false,
+        "formatValid": true,
+        "exact": false,
+        "grounded": true,
+        "outcome": "incorrect_answer",
+        "tokens": 4697,
+        "observedTokens": 4697,
+        "elapsedMs": 11837.128625000012,
+        "modelRequestMs": 11423.547710000072,
+        "requests": 3,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": 4498,
+        "outputTokens": 199,
+        "cachedInputTokens": 1977,
+        "uncachedInputPlusOutput": 2720,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 652
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-28",
+          "group": 10,
+          "task": "final-product-checkin",
+          "seed": 864,
+          "catalogSize": 25,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 286,
+          "words": 44,
+          "sha256": "bb89b93e7a3d5a0e7c46a5a3b9e69219710410eef26a5fdd8b90fe87b5091940"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 11067,
+        "observedTokens": 11067,
+        "elapsedMs": 16513.17958300002,
+        "modelRequestMs": 16092.440208000015,
+        "requests": 5,
+        "toolCalls": 3,
+        "route": {
+          "strategy": "search",
+          "initiallyRevealed": [
+            "get_cohort_metrics"
+          ]
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 10808,
+        "outputTokens": 259,
+        "cachedInputTokens": 6813,
+        "uncachedInputPlusOutput": 4254,
+        "firstRequestToolCount": 3,
+        "firstRequestInputTokens": 1484
+      },
+      {
+        "trial": {
+          "id": "trial-29",
+          "group": 10,
+          "task": "final-product-checkin",
+          "seed": 864,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 286,
+          "words": 44,
+          "sha256": "bb89b93e7a3d5a0e7c46a5a3b9e69219710410eef26a5fdd8b90fe87b5091940"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 16256,
+        "observedTokens": 16256,
+        "elapsedMs": 26251.675457999983,
+        "modelRequestMs": 25808.062499999884,
+        "requests": 7,
+        "toolCalls": 4,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 15766,
+        "outputTokens": 490,
+        "cachedInputTokens": 11759,
+        "uncachedInputPlusOutput": 4497,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 626
+      },
+      {
+        "trial": {
+          "id": "trial-30",
+          "group": 10,
+          "task": "final-product-checkin",
+          "seed": 864,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 286,
+          "words": 44,
+          "sha256": "bb89b93e7a3d5a0e7c46a5a3b9e69219710410eef26a5fdd8b90fe87b5091940"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 16256,
+        "observedTokens": 16256,
+        "elapsedMs": 24470.335250000004,
+        "modelRequestMs": 24053.914542000042,
+        "requests": 7,
+        "toolCalls": 4,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 15766,
+        "outputTokens": 490,
+        "cachedInputTokens": 11759,
+        "uncachedInputPlusOutput": 4497,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 626
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-31",
+          "group": 11,
+          "task": "final-release-customer-brief",
+          "seed": 864,
+          "catalogSize": 100,
+          "arm": "adaptive",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 339,
+          "words": 50,
+          "sha256": "7936ad101b2da78ed0a2b5d476409a2cea6cc29962f57f1f8314f2e93fbe62d1"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 10241,
+        "observedTokens": 10241,
+        "elapsedMs": 15527.312792000012,
+        "modelRequestMs": 15083.050543000048,
+        "requests": 5,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 10039,
+        "outputTokens": 202,
+        "cachedInputTokens": 4772,
+        "uncachedInputPlusOutput": 5469,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 578
+      },
+      {
+        "trial": {
+          "id": "trial-32",
+          "group": 11,
+          "task": "final-release-customer-brief",
+          "seed": 864,
+          "catalogSize": 100,
+          "arm": "lab-search",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 339,
+          "words": 50,
+          "sha256": "7936ad101b2da78ed0a2b5d476409a2cea6cc29962f57f1f8314f2e93fbe62d1"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 10241,
+        "observedTokens": 10241,
+        "elapsedMs": 15013.84029100003,
+        "modelRequestMs": 14574.231249999895,
+        "requests": 5,
+        "toolCalls": 2,
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 10039,
+        "outputTokens": 202,
+        "cachedInputTokens": 4772,
+        "uncachedInputPlusOutput": 5469,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 578
+      },
+      {
+        "trial": {
+          "id": "trial-33",
+          "group": 11,
+          "task": "final-release-customer-brief",
+          "seed": 864,
+          "catalogSize": 100,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 339,
+          "words": 50,
+          "sha256": "7936ad101b2da78ed0a2b5d476409a2cea6cc29962f57f1f8314f2e93fbe62d1"
+        },
+        "answerExact": true,
+        "formatValid": true,
+        "exact": true,
+        "grounded": true,
+        "outcome": "exact",
+        "tokens": 10241,
+        "observedTokens": 10241,
+        "elapsedMs": 15257.26441599999,
+        "modelRequestMs": 14814.517624999862,
+        "requests": 5,
+        "toolCalls": 2,
+        "route": {
+          "strategy": "search"
+        },
+        "fencedExact": true,
+        "normalizedAnswerExact": true,
+        "completeWorkflow": true,
+        "inputTokens": 10039,
+        "outputTokens": 202,
+        "cachedInputTokens": 4772,
+        "uncachedInputPlusOutput": 5469,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 578
+      }
+    ],
+    [
+      {
+        "trial": {
+          "id": "trial-34",
+          "group": 12,
+          "task": "final-incident-review",
+          "seed": 864,
+          "catalogSize": 25,
+          "arm": "lab-search",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 336,
+          "words": 47,
+          "sha256": "c468ba69ccce0c81a6cdb9cfad03b20fd12d4110d4a9cce7603b775a5ab3e382"
+        },
+        "answerExact": false,
+        "formatValid": false,
+        "exact": false,
+        "grounded": true,
+        "outcome": "output_limit",
+        "tokens": 21467,
+        "observedTokens": 21467,
+        "elapsedMs": 66305.99050000007,
+        "modelRequestMs": 65783.22824900004,
+        "requests": 3,
+        "toolCalls": 2,
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": 20590,
+        "outputTokens": 877,
+        "cachedInputTokens": 2331,
+        "uncachedInputPlusOutput": 19136,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 641
+      },
+      {
+        "trial": {
+          "id": "trial-35",
+          "group": 12,
+          "task": "final-incident-review",
+          "seed": 864,
+          "catalogSize": 25,
+          "arm": "adaptive-v3",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 336,
+          "words": 47,
+          "sha256": "c468ba69ccce0c81a6cdb9cfad03b20fd12d4110d4a9cce7603b775a5ab3e382"
+        },
+        "answerExact": false,
+        "formatValid": true,
+        "exact": false,
+        "grounded": true,
+        "outcome": "incorrect_answer",
+        "tokens": 10017,
+        "observedTokens": 10017,
+        "elapsedMs": 15111.132541000028,
+        "modelRequestMs": 14516.538291000063,
+        "requests": 5,
+        "toolCalls": 3,
+        "route": {
+          "strategy": "code"
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": 9727,
+        "outputTokens": 290,
+        "cachedInputTokens": 6796,
+        "uncachedInputPlusOutput": 3221,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 673
+      },
+      {
+        "trial": {
+          "id": "trial-36",
+          "group": 12,
+          "task": "final-incident-review",
+          "seed": 864,
+          "catalogSize": 25,
+          "arm": "adaptive",
+          "schemaMode": "input-output",
+          "promptStyle": "brief"
+        },
+        "prompt": {
+          "bytes": 336,
+          "words": 47,
+          "sha256": "c468ba69ccce0c81a6cdb9cfad03b20fd12d4110d4a9cce7603b775a5ab3e382"
+        },
+        "answerExact": false,
+        "formatValid": true,
+        "exact": false,
+        "grounded": true,
+        "outcome": "incorrect_answer",
+        "tokens": 10017,
+        "observedTokens": 10017,
+        "elapsedMs": 15593.232500000042,
+        "modelRequestMs": 15000.658750999952,
+        "requests": 5,
+        "toolCalls": 3,
+        "route": {
+          "strategy": "code"
+        },
+        "fencedExact": false,
+        "normalizedAnswerExact": false,
+        "completeWorkflow": false,
+        "inputTokens": 9727,
+        "outputTokens": 290,
+        "cachedInputTokens": 6796,
+        "uncachedInputPlusOutput": 3221,
+        "firstRequestToolCount": 2,
+        "firstRequestInputTokens": 673
+      }
+    ]
+  ],
+  "comparisons": {
+    "adaptive-v3": {
+      "bothExact": 7,
+      "bothComplete": 7,
+      "adaptiveOnlyComplete": 0,
+      "otherOnlyComplete": 1,
+      "adaptiveMinusOtherTokensWhenBothComplete": {
+        "n": 7,
+        "median": 4547
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothComplete": {
+        "n": 7,
+        "median": 4612.455041999998
+      },
+      "adaptiveMinusOtherModelMsWhenBothComplete": {
+        "n": 7,
+        "median": 4637.135083000001
+      },
+      "adaptiveMinusOtherTokens": {
+        "n": 7,
+        "median": 4547
+      },
+      "adaptiveMinusOtherElapsedMs": {
+        "n": 7,
+        "median": 4612.455041999998
+      },
+      "adaptiveMinusOtherModelMs": {
+        "n": 7,
+        "median": 4637.135083000001
+      },
+      "bothExactAllowingSingleEmbeddedJsonBlock": 7,
+      "adaptiveMinusOtherTokensAllowingSingleEmbeddedJsonBlock": {
+        "n": 7,
+        "median": 4547
+      }
+    },
+    "lab-search": {
+      "bothExact": 7,
+      "bothComplete": 7,
+      "adaptiveOnlyComplete": 0,
+      "otherOnlyComplete": 1,
+      "adaptiveMinusOtherTokensWhenBothComplete": {
+        "n": 7,
+        "median": 0
+      },
+      "adaptiveMinusOtherElapsedMsWhenBothComplete": {
+        "n": 7,
+        "median": 529.5540839999885
+      },
+      "adaptiveMinusOtherModelMsWhenBothComplete": {
+        "n": 7,
+        "median": 515.8358750000043
+      },
+      "adaptiveMinusOtherTokens": {
+        "n": 7,
+        "median": 0
+      },
+      "adaptiveMinusOtherElapsedMs": {
+        "n": 7,
+        "median": 529.5540839999885
+      },
+      "adaptiveMinusOtherModelMs": {
+        "n": 7,
+        "median": 515.8358750000043
+      },
+      "bothExactAllowingSingleEmbeddedJsonBlock": 7,
+      "adaptiveMinusOtherTokensAllowingSingleEmbeddedJsonBlock": {
+        "n": 7,
+        "median": 0
+      }
+    }
+  },
+  "shortlistComparisons": {
+    "adaptive": {
+      "bothComplete": 7,
+      "shortlistOnlyComplete": 1,
+      "comparatorOnlyComplete": 0,
+      "bothExactState": 0,
+      "shortlistMinusComparatorTokens": {
+        "n": 7,
+        "median": -4547
+      },
+      "shortlistMinusComparatorPercentTokens": {
+        "n": 7,
+        "median": -31.920521653543307
+      },
+      "shortlistMinusComparatorUncachedInputPlusOutput": {
+        "n": 7,
+        "median": -1283
+      },
+      "shortlistMinusComparatorPercentUncachedInputPlusOutput": {
+        "n": 7,
+        "median": -29.45273631840796
+      },
+      "shortlistMinusComparatorElapsedMs": {
+        "n": 7,
+        "median": -4612.455041999998
+      },
+      "shortlistMinusComparatorRequests": {
+        "n": 7,
+        "median": -1
+      }
+    },
+    "lab-search": {
+      "bothComplete": 7,
+      "shortlistOnlyComplete": 1,
+      "comparatorOnlyComplete": 1,
+      "bothExactState": 0,
+      "shortlistMinusComparatorTokens": {
+        "n": 7,
+        "median": -2516
+      },
+      "shortlistMinusComparatorPercentTokens": {
+        "n": 7,
+        "median": -31.920521653543307
+      },
+      "shortlistMinusComparatorUncachedInputPlusOutput": {
+        "n": 7,
+        "median": -827
+      },
+      "shortlistMinusComparatorPercentUncachedInputPlusOutput": {
+        "n": 7,
+        "median": -29.45273631840796
+      },
+      "shortlistMinusComparatorElapsedMs": {
+        "n": 7,
+        "median": -2739.726874999993
+      },
+      "shortlistMinusComparatorRequests": {
+        "n": 7,
+        "median": -1
+      }
+    }
+  },
+  "scores": {
+    "adaptive-v3": {
+      "attempts": 12,
+      "exact": 8,
+      "exactAnswer": 8,
+      "normalizedAnswerExact": 8,
+      "schemaValidResponse": 11,
+      "completeWorkflow": 8,
+      "exactWithRequiredTools": 8,
+      "exactAllowingSingleEmbeddedJsonBlock": 8
+    },
+    "adaptive": {
+      "attempts": 12,
+      "exact": 7,
+      "exactAnswer": 7,
+      "normalizedAnswerExact": 7,
+      "schemaValidResponse": 11,
+      "completeWorkflow": 7,
+      "exactWithRequiredTools": 7,
+      "exactAllowingSingleEmbeddedJsonBlock": 7
+    },
+    "lab-search": {
+      "attempts": 12,
+      "exact": 8,
+      "exactAnswer": 8,
+      "normalizedAnswerExact": 8,
+      "schemaValidResponse": 10,
+      "completeWorkflow": 8,
+      "exactWithRequiredTools": 8,
+      "exactAllowingSingleEmbeddedJsonBlock": 8
+    }
+  },
+  "byTask": {
+    "final-account-shipment": {
+      "adaptive-v3": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      },
+      "adaptive": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      },
+      "lab-search": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      }
+    },
+    "final-lamp-allocation": {
+      "adaptive-v3": {
+        "attempts": 2,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      },
+      "adaptive": {
+        "attempts": 2,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      },
+      "lab-search": {
+        "attempts": 2,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      }
+    },
+    "final-refund-reconciliation": {
+      "adaptive-v3": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      },
+      "adaptive": {
+        "attempts": 2,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      },
+      "lab-search": {
+        "attempts": 2,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      }
+    },
+    "final-product-checkin": {
+      "adaptive-v3": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      },
+      "adaptive": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      },
+      "lab-search": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      }
+    },
+    "final-release-customer-brief": {
+      "adaptive-v3": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      },
+      "adaptive": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      },
+      "lab-search": {
+        "attempts": 2,
+        "exact": 2,
+        "exactAnswer": 2,
+        "normalizedAnswerExact": 2,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 2,
+        "exactWithRequiredTools": 2,
+        "exactAllowingSingleEmbeddedJsonBlock": 2
+      }
+    },
+    "final-incident-review": {
+      "adaptive-v3": {
+        "attempts": 2,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      },
+      "adaptive": {
+        "attempts": 2,
+        "exact": 0,
+        "exactAnswer": 0,
+        "normalizedAnswerExact": 0,
+        "schemaValidResponse": 2,
+        "completeWorkflow": 0,
+        "exactWithRequiredTools": 0,
+        "exactAllowingSingleEmbeddedJsonBlock": 0
+      },
+      "lab-search": {
+        "attempts": 2,
+        "exact": 1,
+        "exactAnswer": 1,
+        "normalizedAnswerExact": 1,
+        "schemaValidResponse": 1,
+        "completeWorkflow": 1,
+        "exactWithRequiredTools": 1,
+        "exactAllowingSingleEmbeddedJsonBlock": 1
+      }
+    }
+  },
+  "byPromptStyle": {
+    "brief": {
+      "adaptive-v3": {
+        "attempts": 12,
+        "exact": 8,
+        "exactAnswer": 8,
+        "normalizedAnswerExact": 8,
+        "schemaValidResponse": 11,
+        "completeWorkflow": 8,
+        "exactWithRequiredTools": 8,
+        "exactAllowingSingleEmbeddedJsonBlock": 8
+      },
+      "adaptive": {
+        "attempts": 12,
+        "exact": 7,
+        "exactAnswer": 7,
+        "normalizedAnswerExact": 7,
+        "schemaValidResponse": 11,
+        "completeWorkflow": 7,
+        "exactWithRequiredTools": 7,
+        "exactAllowingSingleEmbeddedJsonBlock": 7
+      },
+      "lab-search": {
+        "attempts": 12,
+        "exact": 8,
+        "exactAnswer": 8,
+        "normalizedAnswerExact": 8,
+        "schemaValidResponse": 10,
+        "completeWorkflow": 8,
+        "exactWithRequiredTools": 8,
+        "exactAllowingSingleEmbeddedJsonBlock": 8
+      }
+    }
+  }
+}
