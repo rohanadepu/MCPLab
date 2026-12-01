@@ -13,6 +13,7 @@
     "test": "node --test test/*.test.ts",
     "lab": "node src/cli.ts",
     "web:recording": "node scripts/export-recording.ts",
+    "web:benchmarks": "node scripts/export-benchmarks.ts",
     "web:dev": "pnpm --filter @codemodelab/web dev",
     "web:build": "pnpm --filter @codemodelab/web build"
   },

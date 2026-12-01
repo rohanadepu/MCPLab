@@ -55,11 +55,12 @@ Export a pilot once it has recorded trials, then start the frontend. Re-export t
 
 ```sh
 pnpm web:recording results/m5-pilot
+pnpm web:benchmarks
 pnpm web:dev --host 127.0.0.1
 pnpm web:build
 ```
 
-The frontend loads the exported trial index and fetches each selected trace on demand. Use its side-by-side replay to inspect generated code, nested MCP calls, and the submitted answer. The benchmark explorer filters recorded results by task, checkpoint, strategy, catalog size, and residency.
+The frontend loads the exported trial index and fetches each selected trace on demand. Use its side-by-side replay to inspect generated code, nested MCP calls, and the submitted answer. The Benchmarks view opens on the final read holdout and includes the archived model comparisons, write workflows, and storage probes. It plots completion and paired differences in cost, shows failure and write-verification outcomes, and links each panel to its evidence. Use `pnpm web:benchmarks` to regenerate the checked-in catalog from the source reports and trace archives after adding a study. This requires the system `unzip` command.
 
 The static production build is in `apps/web/dist`. Serve that directory over HTTP to replay the recordings. It only needs static assets and never connects to Ollama.
 
@@ -97,3 +98,5 @@ The workflow study uses longer handoff packets for dispatch, finance, releases, 
 The write stress study separates agent behavior from MCP transaction behavior with version conflicts, idempotent replay, protected records, and shared-file probes. [Write stress protocol](docs/write-stress.md) · [Results and traces](recordings/m5-write-stress/README.md)
 
 Support writes now use a shared-store lock and a host check of persisted state and required tool evidence. [Verification and store behavior](docs/write-reliability.md) · [Matched retest](recordings/m5-write-reliability/README.md)
+
+The final holdout tested six fresh read workflows with a frozen router and reset model caches. Refined Adaptive and Fixed Search each completed 8 of 12 conditions. Refined Adaptive’s median total token use was 31.9% lower across the seven shared successes. [Final holdout method and evidence](recordings/m5-final-holdout/README.md)
