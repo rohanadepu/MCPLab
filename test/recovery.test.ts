@@ -171,7 +171,7 @@ test("an oversized sandbox result can be reduced without rerunning the identical
     const next = commands[step++] ?? call("submit_answer", JSON.parse(last).value);
     return { message: { content: "", tool_calls: [next] } };
   } };
-  const run = await runEpisode(adapter, "event-rollup-verbose", "toolmode", { seed: 103, latencyMs: 0, catalogSize: 25 });
+  const run = await runEpisode(adapter, "event-rollup-verbose", "mcp-dispatch", { seed: 103, latencyMs: 0, catalogSize: 25 });
   assert.equal(run.routing?.strategy, "code");
   assert.equal(run.exact, true);
   assert.equal(run.toolAttempts, 5);

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "label": "M5 ToolMode token cutoff replay",
+  "label": "M5 MCP Dispatch with lean input-only schemas",
   "models": [
     "qwen3.5:4b-q4_K_M"
   ],
@@ -8,21 +8,20 @@
     "traditional",
     "search",
     "code",
-    "toolmode"
+    "mcp-dispatch"
   ],
   "tasks": [
-    "deployment-service-by-id",
-    "release-commit-diff"
+    "issue-status-by-id"
   ],
   "catalogSizes": [
     10
   ],
   "seeds": [
-    103
+    42
   ],
   "repetitions": 1,
   "context": 16384,
   "maxOutput": 768,
   "latencyMs": 0,
-  "schemaMode": "input-output"
+  "schemaMode": "input-only"
 }

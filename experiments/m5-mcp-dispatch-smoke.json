@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "label": "M5 ToolMode and three fixed strategy baselines",
+  "label": "M5 MCP Dispatch and three fixed strategy baselines",
   "models": ["qwen3.5:4b-q4_K_M"],
-  "strategies": ["traditional", "search", "code", "toolmode"],
+  "strategies": ["traditional", "search", "code", "mcp-dispatch"],
   "tasks": ["deployment-service-by-id", "release-commit-diff", "event-rollup-verbose"],
   "catalogSizes": [10, 25],
   "seeds": [103],

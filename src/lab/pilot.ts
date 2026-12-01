@@ -47,16 +47,16 @@ const permutations: Strategy[][] = [
   ["traditional", "code", "search"], ["code", "search", "traditional"], ["search", "traditional", "code"],
 ];
 
-const toolModeOrders: Strategy[][] = [
-  ["traditional", "search", "toolmode", "code"], ["search", "code", "traditional", "toolmode"],
-  ["code", "toolmode", "search", "traditional"], ["toolmode", "traditional", "code", "search"],
+const dispatchOrders: Strategy[][] = [
+  ["traditional", "search", "mcp-dispatch", "code"], ["search", "code", "traditional", "mcp-dispatch"],
+  ["code", "mcp-dispatch", "search", "traditional"], ["mcp-dispatch", "traditional", "code", "search"],
 ];
 
 export function createTrialPlan(config: PilotConfig): Trial[] {
   const plan: Trial[] = [];
   let pairNumber = 0;
   const selected = new Set(config.strategies ?? fixedStrategies);
-  const orders = selected.has("toolmode") ? toolModeOrders : permutations;
+  const orders = selected.has("mcp-dispatch") ? dispatchOrders : permutations;
   const validOrders = orders.map(order => order.filter(strategy => selected.has(strategy)));
   const distinctOrders = [...new Map(validOrders.map(order => [order.join(","), order])).values()];
   for (const model of config.models) {

@@ -2,7 +2,7 @@
   "checkpoint": "qwen3.5:9b-q4_K_M",
   "context": 16384,
   "maxOutput": 768,
-  "arms": ["toolmode", "lab-code", "openclaw-direct", "openclaw-search", "openclaw-code"],
+  "arms": ["mcp-dispatch", "lab-code", "openclaw-direct", "openclaw-search", "openclaw-code"],
   "cases": [
     { "task": "support-create-retry", "catalogSize": 10, "seed": 7, "schemaMode": "input-only" },
     { "task": "support-close-and-comment", "catalogSize": 10, "seed": 42, "schemaMode": "input-output" },

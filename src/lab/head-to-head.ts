@@ -180,8 +180,8 @@ export async function routingReport(directory: string) {
   }
   const matched = [...groups.values()].filter(allStrategies);
   const selected = Object.fromEntries(fixedStrategies.map(strategy =>
-    [strategy, matched.filter(group => group.toolmode.episode?.routing?.strategy === strategy).length]));
-  const routingTimes = matched.flatMap(group => group.toolmode.metrics?.measured.routingMs ?? []);
+    [strategy, matched.filter(group => group["mcp-dispatch"].episode?.routing?.strategy === strategy).length]));
+  const routingTimes = matched.flatMap(group => group["mcp-dispatch"].metrics?.measured.routingMs ?? []);
   return {
     formatVersion: 1, plannedTrials: planned, recordedTrials: recorded,
     matchedGroups: matched.length, incompleteGroups: groups.size - matched.length, selected,
@@ -189,14 +189,14 @@ export async function routingReport(directory: string) {
     exact: Object.fromEntries(strategies.map(strategy =>
       [strategy, matched.filter(group => group[strategy].episode?.exact).length])),
     comparisons: Object.fromEntries(fixedStrategies.map(strategy => {
-      const pairs = matched.filter(group => group.toolmode.episode?.exact && group[strategy].episode?.exact);
+      const pairs = matched.filter(group => group["mcp-dispatch"].episode?.exact && group[strategy].episode?.exact);
       return [strategy, { bothExact: pairs.length,
-        toolModeMinusFixedWhenBothExact: pairedCosts(pairs.map(group => [group.toolmode, group[strategy]])),
+        mcpDispatchMinusFixedWhenBothExact: pairedCosts(pairs.map(group => [group["mcp-dispatch"], group[strategy]])),
       }];
     })),
     matches: matched.map(group => ({
-      ...group.toolmode.trial,
-      route: group.toolmode.episode?.routing,
+      ...group["mcp-dispatch"].trial,
+      route: group["mcp-dispatch"].episode?.routing,
       outcomes: Object.fromEntries(strategies.map(strategy => [strategy, {
         trial: group[strategy].trial.id, outcome: outcome(group[strategy]),
         tokens: group[strategy].metrics?.measured.totalTokens ?? null,

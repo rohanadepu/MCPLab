@@ -1,6 +1,6 @@
 # MCP write stress testing
 
-The stress study separates model behavior from the support fixture's transaction behavior. The model panels use Qwen3.5 9B Q4_K_M on the MacBook with 32,768 tokens of context, a 768-token response ceiling, eight model requests, and a 90-second attempt limit. Each attempt gets its own store. The three arms are ToolMode (frozen), experimental ToolMode, and OpenClaw Search.
+The stress study separates model behavior from the support fixture's transaction behavior. The model panels use Qwen3.5 9B Q4_K_M on the MacBook with 32,768 tokens of context, a 768-token response ceiling, eight model requests, and a 90-second attempt limit. Each attempt gets its own store. The three arms are MCP Dispatch (frozen), experimental MCP Dispatch, and OpenClaw Search.
 
 | Panel | Conditions | Attempts |
 | --- | --- | ---: |

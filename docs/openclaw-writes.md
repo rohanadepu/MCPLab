@@ -1,6 +1,6 @@
 # CodeModeLab and OpenClaw write workflows
 
-This MacBook plan extends the [cross-host benchmark](openclaw-comparison.md) with the complete synthetic support-ticket toolset. Both hosts receive read and mutation authority within a fresh per-trial ticket store. The catalog includes lookup, listing, activity, comments, creation, versioned status changes, and deletion of drafts. The largest case adds read-only distractors. OpenClaw sees every permitted MCP schema in its direct arm, and the separate Search and QuickJS Code Mode arms use the same server. CodeModeLab runs ToolMode and forced Code Mode. [OpenClaw tool policy](https://docs.openclaw.ai/gateway/config-tools/tool-policy) · [MCP approval modes](https://docs.openclaw.ai/cli/mcp/registry)
+This MacBook plan extends the [cross-host benchmark](openclaw-comparison.md) with the complete synthetic support-ticket toolset. Both hosts receive read and mutation authority within a fresh per-trial ticket store. The catalog includes lookup, listing, activity, comments, creation, versioned status changes, and deletion of drafts. The largest case adds read-only distractors. OpenClaw sees every permitted MCP schema in its direct arm, and the separate Search and QuickJS Code Mode arms use the same server. CodeModeLab runs MCP Dispatch and forced Code Mode. [OpenClaw tool policy](https://docs.openclaw.ai/gateway/config-tools/tool-policy) · [MCP approval modes](https://docs.openclaw.ai/cli/mcp/registry)
 
 | Workflow | Expected committed state |
 | --- | --- |

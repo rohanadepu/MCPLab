@@ -6,7 +6,7 @@ import type { BenchmarkCatalog, BenchmarkPanel, BenchmarkStudy, BenchmarkTrial, 
 import { color, groupBy, measurement, median, metricLabels, modeInfo, orderedModes, unique } from "./benchmarkDisplay";
 import type { Metric } from "./benchmarkDisplay";
 import { BenchmarkOverview } from "./BenchmarkOverview";
-import { ToolModeDisclosure } from "./ToolModeGuide";
+import { DispatchDisclosure } from "./DispatchGuide";
 import "./benchmarks.css";
 
 const outcomeNames: Record<string, string> = {
@@ -73,7 +73,7 @@ function EfficiencyChart({ rows, ids }: { rows: BenchmarkTrial[]; ids: string[] 
   const [metric, setMetric] = useState<Metric>("tokens");
   const [selectedReference, setReference] = useState("");
   const reference = ids.includes(selectedReference) ? selectedReference
-    : ["search", "toolmode", "openclaw-search"].find(id => ids.includes(id)) ?? ids[0];
+    : ["search", "mcp-dispatch", "openclaw-search"].find(id => ids.includes(id)) ?? ids[0];
   const paired = ids.length > 1;
   const results = (paired ? ids.filter(id => id !== reference) : ids).map(id => {
     const samples = paired ? efficiencyPairs(rows, id, reference, metric) : rows.flatMap(row =>
@@ -217,7 +217,7 @@ function ModelDashboard({ panel }: { panel: ModelPanel }) {
       </select></label>}
       <div className="bench-cache"><small>Cache setup</small><span>{panel.cache}</span></div>
     </div>
-    {ids.some(id => id === "toolmode" || id.startsWith("toolmode-")) && <ToolModeDisclosure />}
+    {ids.some(id => id === "mcp-dispatch" || id.startsWith("mcp-dispatch-")) && <DispatchDisclosure />}
     {rows.length ? <>
       <div className="bench-card-grid">
         <CompletionChart rows={rows} ids={ids} label={panel.measure === "answer" ? "Exact answers" : "Workflow completion"} />
@@ -287,7 +287,7 @@ function addLocalReplay(catalog: BenchmarkCatalog, recording: Recording) {
 
 const hashOptions = () => {
   const params = new URLSearchParams(location.hash.split("?")[1]);
-  const studyId = (params.get("study") ?? "").replace(/^adaptive-(?=pilot$|controls$)/, "toolmode-");
+  const studyId = (params.get("study") ?? "").replace(/^(?:adaptive|toolmode)-(?=pilot$|controls$)/, "mcp-dispatch-");
   return { studyId, panelId: params.get("panel") ?? "" };
 };
 
@@ -303,7 +303,7 @@ export function Benchmarks() {
     const controller = new AbortController();
     const url = new URL("benchmarks/catalog.json", new URL(import.meta.env.BASE_URL, document.baseURI));
     Promise.allSettled([
-      fetch(url, { signal: controller.signal }).then(async response => {
+      fetch(url, { signal: controller.signal, cache: "no-cache" }).then(async response => {
         if (!response.ok) throw new Error("Benchmark data could not load.");
         const data = await response.json() as BenchmarkCatalog;
         if (data.version !== 1 || !data.studies?.length) throw new Error("The benchmark catalog is empty.");

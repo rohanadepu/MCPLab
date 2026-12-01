@@ -1,8 +1,8 @@
 # Final read holdout on the M5 MacBook
 
-The refined ToolMode router and Fixed Search each completed **8 of 12** conditions. ToolMode (frozen) completed **7 of 12**. Across the **7 matched conditions both ToolMode and Fixed Search completed**, ToolMode used a median **31.9% fewer total tokens**, **29.5% fewer uncached input plus output tokens**, and took **2.74 seconds less**. Each method completed one condition the other missed.
+The refined MCP Dispatch router and Fixed Search each completed **8 of 12** conditions. MCP Dispatch (frozen) completed **7 of 12**. Across the **7 matched conditions both MCP Dispatch and Fixed Search completed**, MCP Dispatch used a median **31.9% fewer total tokens**, **29.5% fewer uncached input plus output tokens**, and took **2.74 seconds less**. Each method completed one condition the other missed.
 
-| Held-out workflow | Catalog | ToolMode | ToolMode (frozen) | Fixed Search |
+| Held-out workflow | Catalog | MCP Dispatch | MCP Dispatch (frozen) | Fixed Search |
 | --- | ---: | ---: | ---: | ---: |
 | Account shipment | 10 | 2/2 | 2/2 | 2/2 |
 | Stock allocation | 25 | 0/2 | 0/2 | 0/2 |

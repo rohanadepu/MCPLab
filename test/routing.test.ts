@@ -17,7 +17,7 @@ test("routing uses catalog cost, context, and the instruction", () => {
   assert.equal(chooseStrategy("Read the first event.", 6_000, 16_384, 768).strategy, "traditional");
 });
 
-test("ToolMode episodes use the selected tool interface on real MCP servers", async t => {
+test("MCP Dispatch episodes use the selected tool interface on real MCP servers", async t => {
   const lookup = { name: "get_deployment", arguments: { id: "dep-1-3" } };
   const status = { name: "submit_answer", arguments: { status: "failed" } };
   const cases = [
@@ -52,9 +52,9 @@ test("ToolMode episodes use the selected tool interface on real MCP servers", as
           return { message: { content: "", tool_calls: [{ function: call }] } };
         },
       };
-      const episode = await runEpisode(model, item.task, "toolmode", { seed: 7, latencyMs: 0, catalogSize: item.catalog, schemaMode: item.mode === "traditional" ? "input-only" : "input-output" });
+      const episode = await runEpisode(model, item.task, "mcp-dispatch", { seed: 7, latencyMs: 0, catalogSize: item.catalog, schemaMode: item.mode === "traditional" ? "input-only" : "input-output" });
       assert.equal(episode.routing?.strategy, item.mode);
-      assert.equal(episode.strategy, "toolmode");
+      assert.equal(episode.strategy, "mcp-dispatch");
       assert.equal(episode.exact, true, episode.failure);
       assert.equal(episode.events.filter(event => event.kind === "routing").length, 1);
       assert.equal(episode.events.filter(event => event.kind === "model").length, item.calls.length);
@@ -63,8 +63,8 @@ test("ToolMode episodes use the selected tool interface on real MCP servers", as
   }
 });
 
-test("the ToolMode pilot includes four arms and balances their positions", async () => {
-  const config = JSON.parse(await readFile(new URL("../experiments/m5-toolmode-smoke.json", import.meta.url), "utf8"));
+test("the MCP Dispatch pilot includes four arms and balances their positions", async () => {
+  const config = JSON.parse(await readFile(new URL("../experiments/m5-mcp-dispatch-smoke.json", import.meta.url), "utf8"));
   const plan = createTrialPlan(config);
   assert.equal(plan.length, 24);
   for (let index = 0; index < plan.length; index += 4) {
@@ -91,8 +91,8 @@ test("the shortlist exposes selective native tools and retains search on the fir
       return { message: { content: "", tool_calls: [{ function: calls.shift()! }] } };
     },
   };
-  const episode = await runEpisode(model, "holdout-release-identification", "toolmode", {
-    seed: 19, latencyMs: 0, catalogSize: 10, schemaMode: "input-only", toolModePolicy: "shortlist",
+  const episode = await runEpisode(model, "holdout-release-identification", "mcp-dispatch", {
+    seed: 19, latencyMs: 0, catalogSize: 10, schemaMode: "input-only", dispatchPolicy: "shortlist",
   });
   assert.equal(episode.exact, true);
   assert.ok(exposures[0].includes("get_latest_release"));
@@ -115,8 +115,8 @@ test("the refined shortlist favors the exact lookup over its broad listing", asy
       return { message: { content: "", tool_calls: [{ function: call }] } };
     },
   };
-  const episode = await runEpisode(model, "router-tracker-title", "toolmode", {
-    seed: 306, latencyMs: 0, catalogSize: 25, schemaMode: "input-only", toolModePolicy: "refined-shortlist",
+  const episode = await runEpisode(model, "router-tracker-title", "mcp-dispatch", {
+    seed: 306, latencyMs: 0, catalogSize: 25, schemaMode: "input-only", dispatchPolicy: "refined-shortlist",
   });
   assert.equal(episode.exact, true, episode.failure);
   assert.deepEqual(episode.routing?.initiallyRevealed, ["get_issue"]);
@@ -130,8 +130,8 @@ test("the normal route keeps the frozen policy on a catalog with write tools", a
     },
   };
   const options = { seed: 19, latencyMs: 0, catalogSize: 10 } as const;
-  const previous = await runEpisode(model, "support-create-retry", "toolmode", options);
-  const current = await runEpisode(model, "support-create-retry", "toolmode", { ...options, toolModePolicy: "refined-read-only" });
+  const previous = await runEpisode(model, "support-create-retry", "mcp-dispatch", options);
+  const current = await runEpisode(model, "support-create-retry", "mcp-dispatch", { ...options, dispatchPolicy: "refined-read-only" });
   assert.deepEqual(current.routing, previous.routing);
   const tools = (episode: typeof current) => Reflect.get(episode.events.find(event => event.kind === "model")!.input as object, "tools");
   assert.deepEqual(tools(current), tools(previous));

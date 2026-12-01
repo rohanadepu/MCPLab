@@ -4,8 +4,8 @@ This retest runs all 30 original stress trials with the same cases, seeds, check
 
 | Mode across both panels | Complete before | Complete after | Exact persisted state after |
 | --- | ---: | ---: | ---: |
-| ToolMode (frozen) | 6/10 | 6/10 | 7/10 |
-| Experimental ToolMode | 7/10 | 7/10 | 9/10 |
+| MCP Dispatch (frozen) | 6/10 | 6/10 | 7/10 |
+| Experimental MCP Dispatch | 7/10 | 7/10 | 9/10 |
 | OpenClaw Search | 6/10 | 6/10 | 9/10 |
 
 The three false close claims repeated. The live gate rejected all three for a state mismatch and one additional batch claim for missing workflow evidence. Every rejected claim stayed in the model trace and was withheld from the submitted answer. The retest recorded zero extra commits. The completed-workflow counts stayed at their previous levels.
@@ -14,17 +14,17 @@ The three false close claims repeated. The live gate rejected all three for a st
 
 | Mode | Complete before | Complete after | Exact persisted state after |
 | --- | ---: | ---: | ---: |
-| ToolMode (frozen) | 2/4 | 2/4 | 3/4 |
-| Experimental ToolMode | 3/4 | 3/4 | 4/4 |
+| MCP Dispatch (frozen) | 2/4 | 2/4 | 3/4 |
+| Experimental MCP Dispatch | 3/4 | 3/4 | 4/4 |
 | OpenClaw Search | 2/4 | 3/4 | 4/4 |
 
-The original false close repeated in ToolMode (frozen). The candidate said ticket-2 was closed and the store still showed it open. CodeModeLab emitted `write_unverified`, recorded `state_mismatch`, and withheld the candidate from the submitted answer. Both CodeModeLab modes retained their previous completed fault workflows. OpenClaw completed the conflicting receipt check on this run after previously hitting the request cap. [Fault scores](faults-report.json) · [12 fault traces](faults.zip)
+The original false close repeated in MCP Dispatch (frozen). The candidate said ticket-2 was closed and the store still showed it open. CodeModeLab emitted `write_unverified`, recorded `state_mismatch`, and withheld the candidate from the submitted answer. Both CodeModeLab modes retained their previous completed fault workflows. OpenClaw completed the conflicting receipt check on this run after previously hitting the request cap. [Fault scores](faults-report.json) · [12 fault traces](faults.zip)
 
 ## Larger workflows
 
 Both CodeModeLab modes again attempted to report a closed ticket after only reading it in the long stale-revision handoff. The host reported `write_unverified` with an empty list of new ledger changes in each case.
 
-Experimental ToolMode committed both ticket closures and both comments in the two-ticket batch. It read back the records and issued a receipt. The host recognized all four ledger changes and flagged `verification_missing` because the model skipped the required initial operations listing. In the 100-tool restart, both CodeModeLab modes completed and verified exactly the remaining two closes. Their live verification excluded the two setup commits from changes since the start of the attempt.
+Experimental MCP Dispatch committed both ticket closures and both comments in the two-ticket batch. It read back the records and issued a receipt. The host recognized all four ledger changes and flagged `verification_missing` because the model skipped the required initial operations listing. In the 100-tool restart, both CodeModeLab modes completed and verified exactly the remaining two closes. Their live verification excluded the two setup commits from changes since the start of the attempt.
 
 OpenClaw's complete-workflow count stayed at six. It gained the conflicting receipt case and lost the long stale-revision case after skipping the final verification read. Its restart left the correct state and evidence and produced two JSON blocks, which the shared final-answer rule rejected. [Workflow scores](workflows-report.json) · [18 workflow traces](workflows.zip)
 
@@ -32,7 +32,7 @@ OpenClaw's complete-workflow count stayed at six. It gained the conflicting rece
 
 All 132 direct MCP probes passed. The original 24 shared-file cases now reject stale revisions and preserve both independent creates. The 36 new simultaneous checks cover distinct creates, duplicate comment receipts, and two updates with the same revision across independent servers. Both servers read the same committed snapshot afterward. All 72 original single-server probes passed again.
 
-The repository's 51 tests passed, including the killed-writer test and the missing, overlapping, wrong-queue, and sequential verification reads. The regular `pnpm lab toolmode` CLI also recovered from a lost comment response, returned one verified comment commit, and exited successfully. [All 132 direct probe results](protocol-report.json)
+The repository's 51 tests passed, including the killed-writer test and the missing, overlapping, wrong-queue, and sequential verification reads. The regular `pnpm lab mcp-dispatch` CLI also recovered from a lost comment response, returned one verified comment commit, and exited successfully. [All 132 direct probe results](protocol-report.json)
 
 ## Replay
 

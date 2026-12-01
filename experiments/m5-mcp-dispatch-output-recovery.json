@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "label": "M5 ToolMode with lean input-only schemas",
+  "label": "M5 MCP Dispatch oversized log rollup retest",
   "models": [
     "qwen3.5:4b-q4_K_M"
   ],
@@ -8,20 +8,20 @@
     "traditional",
     "search",
     "code",
-    "toolmode"
+    "mcp-dispatch"
   ],
   "tasks": [
-    "issue-status-by-id"
+    "event-rollup-verbose"
   ],
   "catalogSizes": [
-    10
+    25
   ],
   "seeds": [
-    42
+    103
   ],
   "repetitions": 1,
   "context": 16384,
   "maxOutput": 768,
   "latencyMs": 0,
-  "schemaMode": "input-only"
+  "schemaMode": "input-output"
 }

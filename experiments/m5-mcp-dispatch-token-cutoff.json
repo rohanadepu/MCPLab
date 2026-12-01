@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "label": "M5 ToolMode oversized log rollup retest",
+  "label": "M5 MCP Dispatch token cutoff replay",
   "models": [
     "qwen3.5:4b-q4_K_M"
   ],
@@ -8,13 +8,14 @@
     "traditional",
     "search",
     "code",
-    "toolmode"
+    "mcp-dispatch"
   ],
   "tasks": [
-    "event-rollup-verbose"
+    "deployment-service-by-id",
+    "release-commit-diff"
   ],
   "catalogSizes": [
-    25
+    10
   ],
   "seeds": [
     103

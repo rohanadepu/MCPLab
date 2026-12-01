@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import { toolModeArms } from "./strategy-names.ts";
+import { dispatchArms } from "./strategy-names.ts";
 
 const controls = new Set(["submit_answer", "search_tools", "execute_js", "tool_search", "tool_describe", "dispatch_action"]);
 const metadataPaths = new Set(["/api/tags", "/api/show", "/api/version", "/api/ps"]);
@@ -13,7 +13,7 @@ type Request = {
   bytes: number; catalogNames: string[]; requestOptions: unknown; status?: number;
   ms?: number; usage?: Usage; error?: string;
 };
-export const comparisonArms = [...toolModeArms, "lab-direct", "lab-search", "lab-code",
+export const comparisonArms = [...dispatchArms, "lab-direct", "lab-search", "lab-code",
   "openclaw-direct", "openclaw-search", "openclaw-code"] as const;
 export type WireTrial = {
   seed: number; arm: typeof comparisonArms[number];

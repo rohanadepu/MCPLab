@@ -1,6 +1,6 @@
 # CodeModeLab
 
-CodeModeLab studies when small local models benefit from writing JavaScript to orchestrate Model Context Protocol (MCP) tools. The CLI compares traditional calling, progressive discovery, and sandboxed JavaScript over the same seeded APIs. ToolMode is the host-side router that chooses among those three approaches.
+CodeModeLab studies when small local models benefit from writing JavaScript to orchestrate Model Context Protocol (MCP) tools. The CLI compares traditional calling, progressive discovery, and sandboxed JavaScript over the same seeded APIs. MCP Dispatch is the host-side router that chooses among those three approaches.
 
 The reference machine is an Apple M5 MacBook Air with 24 GB unified memory. The runner uses local Ollama inference and the official MCP TypeScript SDK over stdio. The project ships a local development pilot and replayable trial data.
 
@@ -60,7 +60,7 @@ pnpm web:dev --host 127.0.0.1
 pnpm web:build
 ```
 
-The frontend fetches each replay trace on demand. Replay opens with ToolMode and ToolMode (frozen) on the same held-out case. Search-based MCP is also available in the 36-trial holdout. Select **Local pilot recording** to inspect a pilot exported with `pnpm web:recording`. The development and build commands generate the holdout replays from the published trace archive.
+The frontend fetches each replay trace on demand. Replay opens with MCP Dispatch and MCP Dispatch (frozen) on the same held-out case. Search-based MCP is also available in the 36-trial holdout. Select **Local pilot recording** to inspect a pilot exported with `pnpm web:recording`. The development and build commands generate the holdout replays from the published trace archive.
 
 Benchmarks opens on the performance map, with a point for each execution method and model checkpoint. Choose the axes, study and methods, then turn on matching to compare methods on conditions they share. Matched costs use medians on cases every selected method completed. The study panels contain case-level results, write verification, and protocol probes. Run `pnpm web:benchmarks` to regenerate the checked-in catalog after adding a study. The replay and benchmark export commands use the system `unzip` command.
 
@@ -83,9 +83,9 @@ The commerce and product analytics suite adds fourteen scenarios and a two-seed 
 
 The 9B checkpoint was tested against the 4B checkpoint on matched commerce and analytics cases. [Model-size retest](recordings/m5-9b-retest/README.md)
 
-## ToolMode routing
+## MCP Dispatch routing
 
-Run `pnpm lab toolmode deployment-service-by-id` to choose an execution strategy locally. The decision is recorded before the first model call. [Router design and benchmarks](docs/toolmode.md)
+Run `pnpm lab mcp-dispatch deployment-service-by-id` to choose an execution strategy locally. The decision is recorded before the first model call. [Router design and benchmarks](docs/mcp-dispatch.md)
 
 The cross-host comparison ran the same local checkpoint and MCP tasks in CodeModeLab and OpenClaw. [OpenClaw comparison](recordings/m5-openclaw-comparison/README.md)
 
@@ -101,4 +101,4 @@ The write stress study separates agent behavior from MCP transaction behavior wi
 
 Support writes now use a shared-store lock and a host check of persisted state and required tool evidence. [Verification and store behavior](docs/write-reliability.md) · [Matched retest](recordings/m5-write-reliability/README.md)
 
-The final holdout tested six fresh read workflows with a frozen router and reset model caches. ToolMode and Fixed Search each completed 8 of 12 conditions. ToolMode’s median total token use was 31.9% lower across the seven shared successes. [Final holdout method and evidence](recordings/m5-final-holdout/README.md)
+The final holdout tested six fresh read workflows with a frozen router and reset model caches. MCP Dispatch and Fixed Search each completed 8 of 12 conditions. MCP Dispatch’s median total token use was 31.9% lower across the seven shared successes. [Final holdout method and evidence](recordings/m5-final-holdout/README.md)

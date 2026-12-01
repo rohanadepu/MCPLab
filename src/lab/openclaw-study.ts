@@ -42,17 +42,17 @@ type Case = z.infer<typeof planSchema>["cases"][number];
 type Arm = WireTrial["arm"];
 type OpenClawArm = Extract<Arm, `openclaw-${string}`>;
 const labStrategies = {
-  toolmode: "toolmode",
-  "toolmode-v2": "toolmode",
-  "toolmode-v3": "toolmode",
+  "mcp-dispatch": "mcp-dispatch",
+  "mcp-dispatch-v2": "mcp-dispatch",
+  "mcp-dispatch-v3": "mcp-dispatch",
   "lab-direct": "traditional",
   "lab-search": "search",
   "lab-code": "code",
 } as const;
 const orders: Arm[][] = [
-  ["toolmode", "openclaw-search", "openclaw-code"],
-  ["openclaw-search", "openclaw-code", "toolmode"],
-  ["openclaw-code", "toolmode", "openclaw-search"],
+  ["mcp-dispatch", "openclaw-search", "openclaw-code"],
+  ["openclaw-search", "openclaw-code", "mcp-dispatch"],
+  ["openclaw-code", "mcp-dispatch", "openclaw-search"],
 ];
 const stateEnv = (state: string, config?: string) => ({
   PATH: dirname(process.execPath) + ":/usr/bin:/bin",
@@ -166,7 +166,7 @@ const trials = config.cases.flatMap((scenario, index) => {
     id: "trial-" + String(index * order.length + position + 1).padStart(2, "0") }));
 });
 const routingPolicySha256 = createHash("sha256").update(await readFile(new URL("./routing.ts", import.meta.url))).digest("hex");
-const shortlistPolicySha256 = config.arms?.some(arm => arm === "toolmode-v2" || arm === "toolmode-v3")
+const shortlistPolicySha256 = config.arms?.some(arm => arm === "mcp-dispatch-v2" || arm === "mcp-dispatch-v3")
   ? createHash("sha256").update(await readFile(new URL("./routing-shortlist.ts", import.meta.url))).digest("hex") : undefined;
 await save(join(output, "plan.json"), { host, revision, routingPolicySha256, shortlistPolicySha256, model, openClawVersion, config, trials, promptManifest,
   wallMs: 90_000, maxModelRequests: 8 });
@@ -198,13 +198,13 @@ try {
     try {
       let episode: Awaited<ReturnType<typeof runEpisode>> | undefined;
       let external: Awaited<ReturnType<typeof openClaw>> | undefined;
-      if (trial.arm === "toolmode" || trial.arm === "toolmode-v2" || trial.arm === "toolmode-v3"
+      if (trial.arm === "mcp-dispatch" || trial.arm === "mcp-dispatch-v2" || trial.arm === "mcp-dispatch-v3"
         || trial.arm === "lab-direct" || trial.arm === "lab-search" || trial.arm === "lab-code") {
         const adapter = new Ollama({ ...native.config, samplingSeed: trial.seed }, wire.url);
         episode = await runEpisode(adapter, trial.task, labStrategies[trial.arm], {
           seed: trial.seed, catalogSeed: trial.seed + 737, catalogSize: trial.catalogSize, latencyMs: 0,
           schemaMode: trial.schemaMode, signal, supportFile, userInstruction: instruction, routingInstruction,
-          toolModePolicy: trial.arm === "toolmode-v3" ? "refined-shortlist" : trial.arm === "toolmode-v2" ? "shortlist" : undefined,
+          dispatchPolicy: trial.arm === "mcp-dispatch-v3" ? "refined-shortlist" : trial.arm === "mcp-dispatch-v2" ? "shortlist" : undefined,
         });
       } else {
         external = await openClaw(runner, scratch, trial.id, trial.arm, trial, config, wire.url, signal, instruction, supportFile);

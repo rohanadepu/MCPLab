@@ -3,7 +3,7 @@
   "context": 16384,
   "maxOutput": 768,
   "arms": [
-    "toolmode",
+    "mcp-dispatch",
     "lab-search",
     "lab-code",
     "openclaw-direct",

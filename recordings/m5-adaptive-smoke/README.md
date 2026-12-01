@@ -1,19 +1,19 @@
-# First ToolMode benchmark
+# First MCP Dispatch benchmark
 
-The host chose one of three execution modes before the first inference request. The 24 live attempts used Qwen3.5 4B Q4_K_M on the 24 GB M5 MacBook Air, seed 103, a 16K context, and 10- and 25-tool catalogs. The trials matched the instruction, tool order, fixture, checkpoint, answer schema, and budgets across all four arms. [Router rules and prior work](../../docs/toolmode.md)
+The host chose one of three execution modes before the first inference request. The 24 live attempts used Qwen3.5 4B Q4_K_M on the 24 GB M5 MacBook Air, seed 103, a 16K context, and 10- and 25-tool catalogs. The trials matched the instruction, tool order, fixture, checkpoint, answer schema, and budgets across all four arms. [Router rules and prior work](../../docs/mcp-dispatch.md)
 
-| Strategy | Exact among 6 cases | Median ToolMode minus baseline tokens on jointly exact cases |
+| Strategy | Exact among 6 cases | Median MCP Dispatch minus baseline tokens on jointly exact cases |
 | --- | ---: | ---: |
 | Traditional MCP | 4 | −6,724 over 4 pairs |
 | Search-based MCP | 4 | +997 over 4 pairs |
 | Code Mode | 5 | 0 over 5 pairs |
-| ToolMode | 5 | — |
+| MCP Dispatch | 5 | — |
 
 The router selected each mode twice. It used direct calls for the two 10-tool lookup and release tasks, Search for those tasks at 25 tools, and Code Mode for both verbose rollups. It made no model request and its longest recorded selection took about 0.20 ms, including schema serialization. The selected engine and fixed arm returned equal outcomes and reported tokens in all six cases.
 
-Direct calls used one fewer model turn on the two 10-tool tasks. Search still used 1,994 and 4,835 fewer tokens because direct calls carried every schema on each turn. At 25 tools the ToolMode Search route saved 13,448 tokens on the deployment lookup and 24,658 on the release comparison relative to Traditional MCP.
+Direct calls used one fewer model turn on the two 10-tool tasks. Search still used 1,994 and 4,835 fewer tokens because direct calls carried every schema on each turn. At 25 tools the MCP Dispatch Search route saved 13,448 tokens on the deployment lookup and 24,658 on the release comparison relative to Traditional MCP.
 
-The 10-tool verbose rollup succeeded through Code Mode. At 25 tools both ToolMode and fixed Code Mode repeatedly exceeded the guest output byte cap and exhausted their turns. Both Traditional MCP and Search hit the model context limit in both verbose cases. Failed attempts count in the accuracy totals. Token deltas use only pairs with two exact answers and complete runtime usage.
+The 10-tool verbose rollup succeeded through Code Mode. At 25 tools both MCP Dispatch and fixed Code Mode repeatedly exceeded the guest output byte cap and exhausted their turns. Both Traditional MCP and Search hit the model context limit in both verbose cases. Failed attempts count in the accuracy totals. Token deltas use only pairs with two exact answers and complete runtime usage.
 
 ## Follow-up evidence
 
@@ -26,8 +26,8 @@ The router's preliminary schema threshold fits the available context, and the tw
 The archive contains all traces, the frozen plan and both comparison reports. Check out the original router revision to repeat the first policy. [Original benchmark code](https://github.com/rohanadepu/CodeModeLab/commit/29ffdc3ff88d6bc357d86ebdfd3f8119c7f534bc) [Trace archive](traces.zip) · [Routing report](report.json) · [Checksum](SHA256SUMS)
 
 ```sh
-unzip recordings/m5-adaptive-smoke/traces.zip -d results/published-toolmode
-pnpm lab routing-report results/published-toolmode
-pnpm web:recording results/published-toolmode
+unzip recordings/m5-adaptive-smoke/traces.zip -d results/published-mcp-dispatch
+pnpm lab routing-report results/published-mcp-dispatch
+pnpm web:recording results/published-mcp-dispatch
 pnpm web:dev --host 127.0.0.1
 ```

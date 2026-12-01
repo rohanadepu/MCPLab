@@ -3,7 +3,7 @@ import { color, groupBy, measurement, median, metricLabels, modeInfo, orderedMod
 import type { Metric } from "./benchmarkDisplay";
 import type { BenchmarkStudy, BenchmarkTrial } from "./benchmarkTypes";
 import { integer, labelModel } from "./recordings";
-import { ToolModeDisclosure } from "./ToolModeGuide";
+import { DispatchDisclosure } from "./DispatchGuide";
 import "./benchmarkOverview.css";
 
 const axisLabels = { ...metricLabels, completion: "Completion rate" } as const;
@@ -158,12 +158,12 @@ export function BenchmarkOverview({ studies }: { studies: BenchmarkStudy[] }) {
         </button>;
       })}
     </div>
-    <ToolModeDisclosure />
+    <DispatchDisclosure />
     <div className="overview-matching">
       <label><input type="checkbox" checked={matching} disabled={shown.length < 2}
         onChange={event => setMatch(event.target.checked)} /> Match conditions across selected methods</label>
-      {modes.includes("toolmode-v3") && modes.includes("search") && <button className="bench-action" type="button"
-        onClick={() => compareToSearch("toolmode-v3")}>ToolMode vs Search</button>}
+      {modes.includes("mcp-dispatch-v3") && modes.includes("search") && <button className="bench-action" type="button"
+        onClick={() => compareToSearch("mcp-dispatch-v3")}>MCP Dispatch vs Search</button>}
       {modes.includes("traditional") && modes.includes("search") && <button className="bench-action" type="button"
         onClick={() => compareToSearch("traditional")}>Traditional vs Search</button>}
       {hidden.length > 0 && <button className="bench-action" type="button"

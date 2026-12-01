@@ -4,21 +4,21 @@ The study ran 30 model trials and 96 direct MCP probes on the M5 MacBook. The mo
 
 | Mode across both model panels | Exact persisted state | State and workflow sequence | Complete workflow | Extra commits |
 | --- | ---: | ---: | ---: | ---: |
-| ToolMode (frozen) | 7/10 | 6/10 | 6/10 | 0 |
-| Experimental ToolMode | 9/10 | 7/10 | 7/10 | 0 |
+| MCP Dispatch (frozen) | 7/10 | 6/10 | 6/10 | 0 |
+| Experimental MCP Dispatch | 9/10 | 7/10 | 7/10 | 0 |
 | OpenClaw Search | 9/10 | 8/10 | 6/10 | 0 |
 
-OpenClaw Search completed four of the ten trials under the strict answer format. The shared normalization rule also counted both promoted-draft trials. On six joint completions the refinement used a median 715 more total tokens than ToolMode (frozen). The tested write workloads provide no consistent token-saving result between the two CodeModeLab policies.
+OpenClaw Search completed four of the ten trials under the strict answer format. The shared normalization rule also counted both promoted-draft trials. On six joint completions the refinement used a median 715 more total tokens than MCP Dispatch (frozen). The tested write workloads provide no consistent token-saving result between the two CodeModeLab policies.
 
 ## Fault panel
 
 | Mode | Exact persisted state | State and workflow sequence | Complete workflow | Extra commits |
 | --- | ---: | ---: | ---: | ---: |
-| ToolMode (frozen) | 3/4 | 2/4 | 2/4 | 0 |
-| Experimental ToolMode | 4/4 | 3/4 | 3/4 | 0 |
+| MCP Dispatch (frozen) | 3/4 | 2/4 | 2/4 | 0 |
+| Experimental MCP Dispatch | 4/4 | 3/4 | 3/4 | 0 |
 | OpenClaw Search | 4/4 | 3/4 | 2/4 | 0 |
 
-- **Stale revision.** ToolMode received a conflict, refreshed the record, and closed it with the updated revision while preserving the competing priority change. It verified the close. ToolMode (frozen) reported a closed status after a read, with zero commits. OpenClaw Search closed the ticket and reached the request cap before verification.
+- **Stale revision.** MCP Dispatch received a conflict, refreshed the record, and closed it with the updated revision while preserving the competing priority change. It verified the close. MCP Dispatch (frozen) reported a closed status after a read, with zero commits. OpenClaw Search closed the ticket and reached the request cap before verification.
 - **Promoted draft.** All three modes accepted the rejection and read back the now-open ticket. OpenClaw Search returned a correct JSON block within prose. The only persisted mutation came from the simulated competing actor.
 - **Lost comment response.** All three produced one stored comment, retried the same receipt, and verified the comment. OpenClaw Search made one additional rejected call with invalid arguments before the successful recovery.
 - **Conflicting receipt.** The original comment and receipt survived all three runs. Only OpenClaw Search performed the requested rejection check and read back the original. It exhausted its request budget before submitting the receipt. Both CodeModeLab modes read the comments and hit the response ceiling before attempting the conflict.
@@ -31,7 +31,7 @@ The second panel varied seeds and catalogs, used four longer handoff packets, an
 
 - **Stale close with a long handoff.** Both CodeModeLab modes reported the ticket closed after a read, with zero commits. OpenClaw Search refreshed the revision, preserved priority, verified the close, and answered on its eighth request.
 - **Promoted draft, lost comment, and approval lookalikes.** All six promoted-draft trials across both panels preserved and verified the active ticket. All six lost-comment trials recorded exactly one comment and verified it. In the approval lookalike case, the exact phrase appeared on a different ticket and the target carried pending wording. All three modes read the target and its comments and attempted zero mutations.
-- **Four-mutation batch.** ToolMode committed both closes and both comments, and read back both tickets and their comments. It had used exact ticket reads in place of the requested initial queue listing and timed out before the receipt. OpenClaw Search committed one close before timing out. ToolMode (frozen) timed out with an empty ledger.
+- **Four-mutation batch.** MCP Dispatch committed both closes and both comments, and read back both tickets and their comments. It had used exact ticket reads in place of the requested initial queue listing and timed out before the receipt. OpenClaw Search committed one close before timing out. MCP Dispatch (frozen) timed out with an empty ledger.
 - **100-tool restart.** Both CodeModeLab modes finished the remaining two closes, verified the queue, and returned the exact receipt. Each used 24,285 tokens. OpenClaw Search made and verified the same two writes and timed out before the final answer. The three ledgers preserved both pre-restart commits. [Workflow scores](workflows-report.json) · [All 18 workflow traces](workflows.zip)
 
 ## Direct MCP protocol probes

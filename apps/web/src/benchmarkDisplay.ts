@@ -2,12 +2,12 @@ import type { CSSProperties } from "react";
 import { integer, milliseconds } from "./recordings";
 
 const modes: Record<string, { name: string; color: string }> = {
-  "toolmode-v3": { name: "ToolMode", color: "#c4f58a" },
-  toolmode: { name: "ToolMode (frozen)", color: "#82aefc" },
+  "mcp-dispatch-v3": { name: "MCP Dispatch", color: "#c4f58a" },
+  "mcp-dispatch": { name: "MCP Dispatch (frozen)", color: "#82aefc" },
   search: { name: "Search-based MCP", color: "#6edacb" },
   traditional: { name: "Traditional MCP", color: "#afa6f7" },
   code: { name: "Code Mode", color: "#efab71" },
-  "toolmode-v2": { name: "ToolMode (first shortlist)", color: "#e9d07c" },
+  "mcp-dispatch-v2": { name: "MCP Dispatch (first shortlist)", color: "#e9d07c" },
   "openclaw-search": { name: "OpenClaw Search", color: "#ee9adf" },
   "openclaw-direct": { name: "OpenClaw Direct", color: "#f49aa0" },
   "openclaw-code": { name: "OpenClaw Code", color: "#a7c5dd" },

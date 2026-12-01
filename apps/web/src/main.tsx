@@ -6,7 +6,8 @@ import { Benchmarks } from "./Benchmarks";
 import { Replay } from "./Replay";
 import { loadRecordingIndex, replaySources } from "./recordings";
 import type { Recording, ReplaySource } from "./recordings";
-import { toolModeGuideUrl } from "./ToolModeGuide";
+import { dispatchGuideUrl } from "./DispatchGuide";
+import { currentModeId } from "../../../src/lab/strategy-names";
 import "./styles.css";
 
 const views = {
@@ -26,6 +27,7 @@ function App() {
   const [hash, setHash] = useState(() => location.hash);
   const view = activeView(hash);
   const params = new URLSearchParams(hash.split("?")[1]);
+  const section = currentModeId(params.get("section") ?? "");
   const selected = params.get("recording");
   const source: ReplaySource = selected === "local" || selected === "holdout" ? selected
     : document.documentElement.dataset.replayDefault === "local" ? "local" : "holdout";
@@ -81,14 +83,14 @@ function App() {
           {recording && <div className="recording-label"><small>{source === "local" ? recording.label + " · " : ""}
             {recording.recorded} of {recording.planned} trials recorded
             {recording.status === "recording" ? " · pilot in progress" : recording.status === "interrupted" ? " · interrupted" : ""}</small></div>}
-          {(source === "holdout" || recording?.trials.some(trial => trial.strategy.startsWith("toolmode"))) &&
-            <a className="findings-link toolmode-replay-link" href={toolModeGuideUrl}>What does frozen mean?</a>}
+          {(source === "holdout" || recording?.trials.some(trial => trial.strategy.startsWith("mcp-dispatch"))) &&
+            <a className="findings-link mcp-dispatch-replay-link" href={dispatchGuideUrl}>What does frozen mean?</a>}
         </div>}
       </header>}
-      {view === "benchmarks" ? <Benchmarks /> : view === "architecture" ? <Architecture focusToolMode={params.get("section") === "toolmode"} /> : view === "findings" ? <Findings section={params.get("section")} />
+      {view === "benchmarks" ? <Benchmarks /> : view === "architecture" ? <Architecture focusDispatch={section === "mcp-dispatch"} /> : view === "findings" ? <Findings section={section} />
         : !recording ? <div className="empty-state" role="status">
         <h2>{error ? "Recording unavailable" : "Loading the recording"}</h2>
-        {error && <p>{error} {source === "local" ? <>Run <code>pnpm web:recording</code> with a local pilot directory or select the ToolMode read holdout.</> : <>Run <code>pnpm web:replays</code> to restore the bundled replays.</>}</p>}
+        {error && <p>{error} {source === "local" ? <>Run <code>pnpm web:recording</code> with a local pilot directory or select the MCP Dispatch read holdout.</> : <>Run <code>pnpm web:replays</code> to restore the bundled replays.</>}</p>}
       </div> : <Replay key={source} recording={recording} source={source} />}
     </main>
     <footer className="site-footer"><span>CodeModeLab</span><span>Local inference · Real MCP traces</span></footer>

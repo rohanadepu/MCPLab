@@ -3,7 +3,7 @@
   "context": 16384,
   "maxOutput": 768,
   "arms": [
-    "toolmode-v3"
+    "mcp-dispatch-v3"
   ],
   "cases": [
     {

@@ -13,7 +13,7 @@
   --code: #ccf68c;
   --traditional: #adafff;
   --search: #77dfca;
-  --toolmode: #82aefc;
+  --mcp-dispatch: #82aefc;
   --error: #f4ae8f;
   --mono: "SF Mono", ui-monospace, "Cascadia Mono", monospace;
   font-synthesis: none;
@@ -34,8 +34,9 @@ code, time, pre, .eyebrow { font-family: var(--mono); }
 .traditional { --strategy: var(--traditional); }
 .search { --strategy: var(--search); }
 .code { --strategy: var(--code); }
-.toolmode { --strategy: var(--toolmode); }
-.toolmode-v3 { --strategy: var(--code); }
+.mcp-dispatch { --strategy: var(--mcp-dispatch); }
+.mcp-dispatch-v3 { --strategy: var(--code); }
+.mcp-dispatch-v2 { --strategy: #e9d07c; }
 .skip-link { position: fixed; left: 1rem; top: -5rem; padding: .6rem 1rem; color: #121810; background: var(--code); z-index: 5; }
 .skip-link:focus { top: 1rem; }
 .top { border-bottom: 1px solid var(--line); }

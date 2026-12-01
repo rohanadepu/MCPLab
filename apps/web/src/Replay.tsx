@@ -161,10 +161,10 @@ export function Replay({ recording, source }: { recording: Recording; source: Re
   const [selection, setSelection] = useState(defaultPair?.pairId);
   const [setupOpen, setSetupOpen] = useState(false);
   const [left, setLeft] = useState<Strategy>(
-    options.includes("toolmode-v3") ? "toolmode-v3" : options.includes("toolmode") ? "toolmode" : options[0] ?? "search",
+    options.includes("mcp-dispatch-v3") ? "mcp-dispatch-v3" : options.includes("mcp-dispatch") ? "mcp-dispatch" : options[0] ?? "search",
   );
-  const [right, setRight] = useState<Strategy>(options.includes("toolmode-v3") && options.includes("toolmode") ? "toolmode"
-    : options.includes("toolmode") && options.includes("search") ? "search"
+  const [right, setRight] = useState<Strategy>(options.includes("mcp-dispatch-v3") && options.includes("mcp-dispatch") ? "mcp-dispatch"
+    : options.includes("mcp-dispatch") && options.includes("search") ? "search"
     : options.includes("code") ? "code" : options[1] ?? options[0] ?? "code");
   const [position, setPosition] = useState<number | null>(null);
   const playhead = useRef(0);

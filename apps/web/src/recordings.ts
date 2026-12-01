@@ -1,18 +1,19 @@
-import { currentModeLabel } from "../../../src/lab/strategy-names";
+import { currentModeId, currentModeLabel } from "../../../src/lab/strategy-names";
 
 const fixedStrategies = ["traditional", "search", "code"] as const;
-export const strategies = [...fixedStrategies, "toolmode-v3", "toolmode"] as const;
+export const strategies = [...fixedStrategies, "mcp-dispatch-v3", "mcp-dispatch", "mcp-dispatch-v2"] as const;
 export type Strategy = typeof strategies[number];
 export const strategyNames = {
   traditional: "Traditional MCP",
   search: "Search-based MCP",
   code: "Code Mode",
-  "toolmode-v3": "ToolMode",
-  toolmode: "ToolMode (frozen)",
+  "mcp-dispatch-v3": "MCP Dispatch",
+  "mcp-dispatch": "MCP Dispatch (frozen)",
+  "mcp-dispatch-v2": "MCP Dispatch (first shortlist)",
 } satisfies Record<Strategy, string>;
 
 export const replaySources = {
-  holdout: { title: "ToolMode read holdout", folder: "replays/final-holdout" },
+  holdout: { title: "MCP Dispatch read holdout", folder: "replays/final-holdout" },
   local: { title: "Local pilot recording", folder: "recordings" },
 } as const;
 export type ReplaySource = keyof typeof replaySources;
@@ -108,15 +109,17 @@ export async function loadRecording<T>(path: string, signal: AbortSignal, source
 }
 
 export async function loadRecordingIndex(signal: AbortSignal, source: ReplaySource = "local"): Promise<Recording> {
-  type RecordedTrial = Omit<Trial, "strategy"> & { strategy: Strategy | "adaptive" };
+  type RecordedTrial = Omit<Trial, "strategy"> & { strategy: string };
   const recording = await loadRecording<Omit<Recording, "trials"> & { trials?: RecordedTrial[] }>("summary.json", signal, source);
   return {
     ...recording,
     label: currentModeLabel(recording.label),
-    trials: (recording.trials ?? []).map(row => ({
-      ...row,
-      strategy: row.strategy === "adaptive" ? "toolmode" : row.strategy,
-    })),
+    trials: (recording.trials ?? []).map(row => {
+      const id = currentModeId(row.strategy);
+      const strategy = strategies.find(value => value === id);
+      if (!strategy) throw new Error("Unknown recorded strategy " + row.strategy);
+      return { ...row, strategy };
+    }),
   };
 }
 

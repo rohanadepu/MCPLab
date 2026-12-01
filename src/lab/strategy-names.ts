@@ -1,15 +1,10 @@
-export const toolModeArms = ["toolmode", "toolmode-v2", "toolmode-v3"] as const;
-export const legacyToolModeArms = ["adaptive", "adaptive-v2", "adaptive-v3"] as const;
+export const dispatchArms = ["mcp-dispatch", "mcp-dispatch-v2", "mcp-dispatch-v3"] as const;
+export const legacyDispatchArms = ["adaptive", "adaptive-v2", "adaptive-v3", "toolmode", "toolmode-v2", "toolmode-v3"] as const;
 
 export function currentModeId(id: string): string {
-  switch (id) {
-    case "adaptive": return "toolmode";
-    case "adaptive-v2": return "toolmode-v2";
-    case "adaptive-v3": return "toolmode-v3";
-    default: return id;
-  }
+  return id.replace(/^(?:adaptive|toolmode)(?=(?:-v[23])?$)/, "mcp-dispatch");
 }
 
 export function currentModeLabel(label: string): string {
-  return label.replace(/\badaptive(?: routing)?\b/gi, "ToolMode");
+  return label.replace(/\b(?:adaptive(?: routing)?|toolmode)\b/gi, "MCP Dispatch");
 }

@@ -1,3 +1,3 @@
-# ToolMode
+# MCP Dispatch
 
-[Read the ToolMode routing guide](toolmode.md).
+[Read the MCP Dispatch routing guide](mcp-dispatch.md).

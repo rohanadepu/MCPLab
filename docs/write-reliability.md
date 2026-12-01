@@ -21,7 +21,7 @@ The audit reads the store and its captured tool calls. The benchmark continues t
 pnpm check
 pnpm test
 node src/lab/probe-support-writes.ts results/write-reliability-protocol.json
-LAB_SEED=62 pnpm lab toolmode support-comment-retry qwen3.5:9b-q4_K_M results/write-reliability-cli.json
+LAB_SEED=62 pnpm lab mcp-dispatch support-comment-retry qwen3.5:9b-q4_K_M results/write-reliability-cli.json
 ```
 
 The model retest uses the original two matched stress plans. The direct suite repeats the original 96 probes and adds 36 simultaneous write checks across two live MCP servers. The unit suite also kills a child process while it holds the write lock and checks that the prior snapshot survives and a new writer can acquire the lock. [Original stress protocol](write-stress.md)

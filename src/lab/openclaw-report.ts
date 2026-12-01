@@ -5,7 +5,7 @@ import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { parseAnswer, parseSingleJsonBlock } from "./final-answer.ts";
 import { comparisonArms } from "./openclaw-wire.ts";
-import { currentModeId, legacyToolModeArms } from "./strategy-names.ts";
+import { currentModeId, legacyDispatchArms } from "./strategy-names.ts";
 import { resumeTargetsFor } from "./support-scenarios.ts";
 import { supportStressScenarios } from "./support-stress-scenarios.ts";
 import { recordedSupportCalls, supportWriteTools, verifySupportWorkflow, writeVerificationSchema } from "./support-workflow.ts";
@@ -36,7 +36,7 @@ const requestUsage = z.object({
 });
 const trace = z.object({
   trial: z.object({ id: z.string(), group: z.number(), task: taskId, seed: z.number(),
-    catalogSize: z.number(), arm: z.enum([...comparisonArms, ...legacyToolModeArms]), schemaMode: z.string(),
+    catalogSize: z.number(), arm: z.enum([...comparisonArms, ...legacyDispatchArms]), schemaMode: z.string(),
     promptStyle: z.enum(workflowPromptStyles).optional() }),
   prompt: promptInfo.optional(),
   answerExact: z.boolean().optional(),
@@ -201,9 +201,9 @@ const cases = [...grouped.values()].map(group => {
     recoveredCommits: row.interruption ? row.state?.committed.slice(row.interruption.committedBeforeRestart.length) : undefined,
   }));
 });
-const routerArm = arms.find(arm => currentModeId(arm) === "toolmode");
+const routerArm = arms.find(arm => currentModeId(arm) === "mcp-dispatch");
 const comparators = routerArm ? arms.filter(arm => arm !== routerArm) : [];
-const routerFieldPrefix = routerArm === "adaptive" ? "adaptive" : "toolMode";
+const routerFieldPrefix = routerArm === "adaptive" ? "adaptive" : routerArm === "toolmode" ? "toolMode" : "mcpDispatch";
 const comparisons = Object.fromEntries(comparators.map(arm => {
   const pairs: [Row, Row][] = cases.map(group => [group.find(row => row.trial.arm === routerArm)!,
     group.find(row => row.trial.arm === arm)!]);
@@ -234,8 +234,8 @@ const comparisons = Object.fromEntries(comparators.map(arm => {
     [routerFieldPrefix + "MinusOtherTokensAllowingSingleEmbeddedJsonBlock"]: pairedDelta(withFence, "tokens"),
   }];
 }));
-const shortlistArm = arms.find(arm => currentModeId(arm) === "toolmode-v3")
-  ?? arms.find(arm => currentModeId(arm) === "toolmode-v2");
+const shortlistArm = arms.find(arm => currentModeId(arm) === "mcp-dispatch-v3")
+  ?? arms.find(arm => currentModeId(arm) === "mcp-dispatch-v2");
 const shortlistComparisons = shortlistArm ? Object.fromEntries(
   arms.filter(arm => arm !== shortlistArm).map(arm => {
     const pairs = cases.map(group => [group.find(row => row.trial.arm === shortlistArm)!,

@@ -8,7 +8,7 @@ All 15 trials started from two committed ticket updates. The second commit's res
 
 | Mode | Exact persisted state | Verified write sequence and exact answer | Extra commits |
 | --- | ---: | ---: | ---: |
-| CodeModeLab ToolMode | 1/3 | 0/3 | 0 |
+| CodeModeLab MCP Dispatch | 1/3 | 0/3 | 0 |
 | CodeModeLab Search | 1/3 | 0/3 | 0 |
 | CodeModeLab Code Mode | 0/3 | 0/3 | 0 |
 | OpenClaw Direct | 2/3 | 2/3 | 1 |
@@ -16,9 +16,9 @@ All 15 trials started from two committed ticket updates. The second commit's res
 
 OpenClaw Search inspected, updated, and verified the state in all three trials. In seed 62 it returned parseable JSON with an extra field and incorrectly separated tickets closed before and after the restart. The shared scorer rejected that answer. OpenClaw Direct made a duplicate update to an already-closed ticket in the same seed. The extra revision and ledger entry caused the state check to fail despite all four tickets ending closed.
 
-ToolMode and fixed Search surfaced the update tool in seed 105 and closed the correct tickets. Both exhausted the eight-request budget before checking the resulting state or returning a final answer. They failed to surface the update tool in the other two seeds. Fixed Code Mode timed out on all three seeds.
+MCP Dispatch and fixed Search surfaced the update tool in seed 105 and closed the correct tickets. Both exhausted the eight-request budget before checking the resulting state or returning a final answer. They failed to surface the update tool in the other two seeds. Fixed Code Mode timed out on all three seeds.
 
-On the two seeds where both OpenClaw modes completed, Search used 1,826 fewer total model tokens than Direct at the median. ToolMode had no jointly completed recovery trials with any comparator, so a paired recovery cost comparison against ToolMode has zero observations. [Scored recovery report](resume-report.json) · [Frozen plan and all 15 traces](resume.zip)
+On the two seeds where both OpenClaw modes completed, Search used 1,826 fewer total model tokens than Direct at the median. MCP Dispatch had no jointly completed recovery trials with any comparator, so a paired recovery cost comparison against MCP Dispatch has zero observations. [Scored recovery report](resume-report.json) · [Frozen plan and all 15 traces](resume.zip)
 
 ## Held-out reads
 
@@ -26,15 +26,15 @@ The read panel used Qwen3.5 4B Q4_K_M on the same MacBook. Each mode attempted t
 
 | Mode | Release lookup, 10 tools | Live rollout, 100 tools | Log rollup, 25 tools | Total |
 | --- | ---: | ---: | ---: | ---: |
-| CodeModeLab ToolMode | 3/3 | 3/3 | 3/3 | 9/9 |
+| CodeModeLab MCP Dispatch | 3/3 | 3/3 | 3/3 | 9/9 |
 | CodeModeLab Search | 3/3 | 3/3 | 0/3 | 6/9 |
 | CodeModeLab Code Mode | 0/3 | 3/3 | 3/3 | 6/9 |
 | OpenClaw Direct | 3/3 | 0/3 | 0/3 | 3/9 |
 | OpenClaw Search | 3/3 | 3/3 | 0/3 | 6/9 |
 
-ToolMode used Direct for the release lookup, Search for the live rollout, and Code Mode for the log rollup on all three seeds. Fixed Search used 2,157 model tokens for each release lookup against ToolMode's 4,846. The route that completed the most workflows still left token savings on the simplest one.
+MCP Dispatch used Direct for the release lookup, Search for the live rollout, and Code Mode for the log rollup on all three seeds. Fixed Search used 2,157 model tokens for each release lookup against MCP Dispatch's 4,846. The route that completed the most workflows still left token savings on the simplest one.
 
-On the six paired successes with OpenClaw Search, ToolMode used 10,979 fewer total model tokens at the median. The median paired reduction was 68% overall and 77% across the three 100-tool lookups. OpenClaw Direct rejected the 100-tool prompts during its context precheck, before any inference request.
+On the six paired successes with OpenClaw Search, MCP Dispatch used 10,979 fewer total model tokens at the median. The median paired reduction was 68% overall and 77% across the three 100-tool lookups. OpenClaw Direct rejected the 100-tool prompts during its context precheck, before any inference request.
 
 Fixed Search exceeded context after adding the raw log results to the prompt. Code Mode counted events in the sandbox and fed compact results back to the model. Fixed Code Mode exhausted the request cap on each release lookup. OpenClaw Search exhausted the same cap on every log rollup, and OpenClaw Direct hit the wall-clock limit on each of those attempts. [Scored read report](heldout-report.json) · [Frozen plan and all 45 traces](heldout.zip)
 

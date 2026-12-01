@@ -4,8 +4,8 @@
   "maxOutput": 768,
   "resetModelCache": true,
   "arms": [
-    "toolmode-v3",
-    "toolmode",
+    "mcp-dispatch-v3",
+    "mcp-dispatch",
     "lab-search"
   ],
   "cases": [

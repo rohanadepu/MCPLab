@@ -41,8 +41,8 @@ for (const identity of plan.trials) {
   }
   const arm = currentModeId(identity.arm);
   const strategy = arm === "lab-search" ? "search" : arm;
-  if (strategy !== "search" && strategy !== "toolmode" && strategy !== "toolmode-v3") throw new Error("Unexpected replay arm " + arm);
-  const episode = archived.episode;
+  if (strategy !== "search" && strategy !== "mcp-dispatch" && strategy !== "mcp-dispatch-v3") throw new Error("Unexpected replay arm " + arm);
+  const episode = { ...archived.episode, strategy };
   datasetVersion = episode.datasetVersion;
   traces.push({ trial: {
     id: identity.id, pairId: "pair-" + identity.group, model: plan.config.checkpoint, taskId: identity.task,
@@ -55,7 +55,7 @@ for (const identity of plan.trials) {
 }
 
 const recording: Recording = {
-  formatVersion: 1, label: "ToolMode read holdout", datasetVersion, status: "complete", measure: "workflow",
+  formatVersion: 1, label: "MCP Dispatch read holdout", datasetVersion, status: "complete", measure: "workflow",
   planned: plan.trials.length, recorded: traces.length, host: plan.host, settings: { context: plan.config.context },
   trials: traces.map(row => row.trial),
 };

@@ -35,7 +35,7 @@ const studies: StudySpec[] = [
     ["breadth-report.json", "New read conditions", "Twenty read conditions comparing the frozen router, the first shortlist, and Search-based MCP."],
     ["refined-report.json", "Refined read replay", "The refined router on the same breadth conditions in a later pass. Open the first pass for its matched baselines."],
     ["cache-report.json", "Prompt-cache control", "The same lookup across three seeds with the model cache cleared before every trial."],
-    ["ablation-report.json", "Execution ablation", "Lookup, large catalog discovery, and verbose aggregation across ToolMode and the fixed modes."],
+    ["ablation-report.json", "Execution ablation", "Lookup, large catalog discovery, and verbose aggregation across MCP Dispatch and the fixed modes."],
     ["writes-report.json", "Write panel", "Support recovery with the frozen router, the first shortlist, and Fixed Search."],
     ["refined-writes-report.json", "Refined write replay", "The refined router replaying the four write conditions."],
   ] },
@@ -62,10 +62,10 @@ const studies: StudySpec[] = [
     ["context.zip", "Context control", "Matched comparisons at different context limits."],
     ["checkpoint.zip", "Checkpoint comparison", "Cross-checkpoint comparisons on the same fixture conditions."],
   ] },
-  { id: "toolmode-pilot", folder: "m5-adaptive-smoke", title: "ToolMode pilot", category: "Read", legacy: true, panels: [
-    ["traces.zip", "Four-way smoke panel", "The first ToolMode comparison against Direct, Search, and Code Mode."],
+  { id: "mcp-dispatch-pilot", folder: "m5-adaptive-smoke", title: "MCP Dispatch pilot", category: "Read", legacy: true, panels: [
+    ["traces.zip", "Four-way smoke panel", "The first MCP Dispatch comparison against Direct, Search, and Code Mode."],
   ] },
-  { id: "toolmode-controls", folder: "m5-adaptive-refined", title: "Early ToolMode controls", category: "Read", legacy: true, panels: [
+  { id: "mcp-dispatch-controls", folder: "m5-adaptive-refined", title: "Early MCP Dispatch controls", category: "Read", legacy: true, panels: [
     ["token-cutoff.zip", "Schema token allowance", "Replayed tasks after changing the upfront schema allowance."],
     ["output-recovery.zip", "Output recovery", "Sandbox result reduction and retry behavior."],
     ["lean-catalog.zip", "Lean schemas", "Input-only schemas on a matched lookup."],
