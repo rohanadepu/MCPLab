@@ -95,3 +95,5 @@ The router token study measures repeated schema cost, prompt-cache reuse, and se
 The workflow study uses longer handoff packets for dispatch, finance, releases, analytics, and support, with independent checks of what the tools read and wrote. [Workflow protocol](docs/workflow-validation.md) · [Results and traces](recordings/m5-workflows/README.md)
 
 The write stress study separates agent behavior from MCP transaction behavior with version conflicts, idempotent replay, protected records, and shared-file probes. [Write stress protocol](docs/write-stress.md) · [Results and traces](recordings/m5-write-stress/README.md)
+
+Support writes now use a shared-store lock and a host check of persisted state and required tool evidence. [Verification and store behavior](docs/write-reliability.md) · [Matched retest](recordings/m5-write-reliability/README.md)

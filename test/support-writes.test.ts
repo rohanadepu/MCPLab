@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -107,7 +107,7 @@ test("revision conflicts and attempts to delete an open ticket preserve the stat
   t.after(() => rm(dir, { recursive: true, force: true }));
   const path = join(dir, "tickets.json");
   const initial = initialSupportState(17);
-  persistSupportState(path, initial);
+  await writeFile(path, JSON.stringify(initial), { flag: "wx" });
   const client = await connectDomain("support", 17, 0, 25, undefined, undefined, undefined, path);
   t.after(() => client.close());
   const remove = (ticketId: string, expectedRevision: number) =>
