@@ -35,31 +35,3 @@ export function Architecture({ focusToolMode }: { focusToolMode: boolean }) {
     </section>
   </div>;
 }
-
-export function Findings() {
-  return <article className="research-page findings">
-    <div className="findings-lead">
-      <h2>Read efficiency, workflow completion, and write reliability</h2>
-      <p>The MacBook studies cover direct MCP, progressive discovery, sandboxed JavaScript, and ToolMode routing. The benchmark explorer keeps each study’s measurement conditions visible.</p>
-    </div>
-    <section className="method-note">
-      <h2>Read routing</h2>
-      <p>ToolMode and Search-based MCP both completed 8 of 12 conditions in the final holdout. On the seven conditions both completed, ToolMode used 31.9% fewer total tokens and 29.5% fewer uncached input plus output tokens at the median.</p>
-      <a className="findings-link" href="#benchmarks?study=final-holdout">Explore the fresh read holdout ↗</a>
-    </section>
-    <section className="method-note">
-      <h2>Token measurements</h2>
-      <p>Total tokens sum the model’s reported prompt and output counts. Uncached plus output subtracts reported cached input. The efficiency chart compares matched successful pairs with measurements for both modes.</p>
-      <a className="findings-link" href="#benchmarks?study=router&panel=cache">Explore the cache control ↗</a>
-    </section>
-    <section className="method-note">
-      <h2>Verified writes</h2>
-      <p>Write completion requires the intended persisted state, the required tool evidence, and an accurate reply. The updated support store passed all 132 direct probes, including 60 shared-file and simultaneous cross-server checks.</p>
-      <a className="findings-link" href="#benchmarks?study=write-reliability&panel=protocol">Explore the write and storage retest ↗</a>
-    </section>
-    <section className="method-note">
-      <h2>Scope</h2>
-      <p>Trials use seeded fixtures and local inference. Results describe the checkpoint, workflow, catalog, cache setup, and execution budget displayed in each panel.</p>
-    </section>
-  </article>;
-}

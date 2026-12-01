@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Architecture, Findings } from "./Research";
+import { Architecture } from "./Research";
+import { Findings } from "./Findings";
 import { Benchmarks } from "./Benchmarks";
 import { Replay } from "./Replay";
 import { loadRecordingIndex, replaySources } from "./recordings";
@@ -12,7 +13,7 @@ const views = {
   replay: { label: "Replay", title: "Execution replay", description: "Inspect two execution strategies on the same recorded task." },
   benchmarks: { label: "Benchmarks", title: "Benchmarks", description: "Compare matched MacBook trials." },
   architecture: { label: "Architecture", title: "How the strategies work", description: "All three strategies call the same Model Context Protocol servers." },
-  findings: { label: "Findings", title: "Research findings", description: "What the MacBook studies establish about MCP execution." },
+  findings: { label: "Findings" },
 } as const;
 
 type View = keyof typeof views;
@@ -67,7 +68,7 @@ function App() {
       </div>
     </header>
     <main id="main" tabIndex={-1}>
-      {view !== "benchmarks" && <header className="page-intro">
+      {view !== "benchmarks" && view !== "findings" && <header className="page-intro">
         <div>
           <h1>{views[view].title}</h1>
           <p>{views[view].description}</p>
@@ -84,7 +85,7 @@ function App() {
             <a className="findings-link toolmode-replay-link" href={toolModeGuideUrl}>What does frozen mean?</a>}
         </div>}
       </header>}
-      {view === "benchmarks" ? <Benchmarks /> : view === "architecture" ? <Architecture focusToolMode={params.get("section") === "toolmode"} /> : view === "findings" ? <Findings />
+      {view === "benchmarks" ? <Benchmarks /> : view === "architecture" ? <Architecture focusToolMode={params.get("section") === "toolmode"} /> : view === "findings" ? <Findings section={params.get("section")} />
         : !recording ? <div className="empty-state" role="status">
         <h2>{error ? "Recording unavailable" : "Loading the recording"}</h2>
         {error && <p>{error} {source === "local" ? <>Run <code>pnpm web:recording</code> with a local pilot directory or select the ToolMode read holdout.</> : <>Run <code>pnpm web:replays</code> to restore the bundled replays.</>}</p>}

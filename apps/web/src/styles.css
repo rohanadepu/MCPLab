@@ -161,14 +161,6 @@ tbody th { color: #e8ebf4; font-weight: 640; }
 .architecture-row li { border-top: 2px solid var(--strategy); background: var(--surface); color: var(--muted); padding: .55rem .45rem; font-size: .86rem; }
 .method-note { border-top: 1px solid var(--line); padding: 1rem 0; }
 .method-note p { margin-top: .4rem; max-width: 58rem; }
-.findings { max-width: 960px; }
-.findings-lead { border-left: 2px solid var(--code); padding-left: 1rem; }
-.findings-lead h2 { font-size: clamp(1.4rem, 3.1vw, 2.35rem); }
-.findings-lead p:last-child { margin-top: .55rem; }
-.findings-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); margin: 1.4rem 0; }
-.findings-stats div { padding: .7rem 0; }
-.findings-stats strong { display: block; color: var(--code); font: 650 1.45rem var(--mono); }
-.findings-stats span { font-size: .86rem; color: var(--muted); }
 .findings-link { display: inline-block; color: var(--code); font-size: .83rem; margin-top: .55rem; text-decoration: underline; text-underline-offset: .2em; }
 .site-footer { display: flex; justify-content: space-between; color: var(--subtle); margin-top: 3rem; padding-block: 0 1.65rem; gap: 1rem; font-size: .85rem; }
 @media (max-width: 1050px) {

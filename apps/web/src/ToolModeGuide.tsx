@@ -10,7 +10,7 @@ const variants = [
   },
   {
     id: "toolmode-v2",
-    description: "The first policy that could put up to three likely tools in front of the model immediately on small catalogs. It ranked tools by matching request words to tool names and descriptions, with Search available for anything else. Broad listings could rank ahead of a precise lookup.",
+    description: "Version two of ToolMode could put up to three likely tools in front of the model immediately on small catalogs. It ranked tools by matching request words to tool names and descriptions, with Search available for anything else. Broad listings could rank ahead of a precise lookup.",
   },
   {
     id: "toolmode-v3",
