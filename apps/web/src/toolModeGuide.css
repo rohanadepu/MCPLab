@@ -1,0 +1,35 @@
+.toolmode-disclosure {
+  margin-block: .7rem;
+  border: 1px solid #354150;
+  border-radius: 7px;
+  background: #151d28;
+}
+.toolmode-disclosure summary {
+  padding: .42rem .65rem;
+  color: #cedbef;
+  font-size: .79rem;
+  font-weight: 650;
+}
+.toolmode-disclosure summary:hover { color: #f3f8ff; }
+.toolmode-disclosure > .toolmode-variants { margin: 0 .65rem; }
+.toolmode-disclosure > a { margin: .55rem .65rem .7rem; }
+.toolmode-variants {
+  margin-block: .85rem .75rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+}
+.toolmode-variants > div {
+  padding: .68rem .73rem;
+  background: #1b2430;
+  border: 1px solid #303b4b;
+  border-left: 2px solid var(--benchmark-series);
+  border-radius: 5px;
+}
+.toolmode-variants dt { color: var(--benchmark-series); font-weight: 680; font-size: .86rem; }
+.toolmode-variants dd { margin: .24rem 0 0; color: #c2cede; font-size: .78rem; line-height: 1.47; }
+.toolmode-architecture { scroll-margin-top: 1rem; }
+.toolmode-replay-link { margin-top: .35rem; }
+@media (max-width: 690px) {
+  .toolmode-variants { grid-template-columns: 1fr; }
+}

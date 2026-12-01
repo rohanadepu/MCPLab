@@ -6,6 +6,7 @@ import type { BenchmarkCatalog, BenchmarkPanel, BenchmarkStudy, BenchmarkTrial, 
 import { color, groupBy, measurement, median, metricLabels, modeInfo, orderedModes, unique } from "./benchmarkDisplay";
 import type { Metric } from "./benchmarkDisplay";
 import { BenchmarkOverview } from "./BenchmarkOverview";
+import { ToolModeDisclosure } from "./ToolModeGuide";
 import "./benchmarks.css";
 
 const outcomeNames: Record<string, string> = {
@@ -216,6 +217,7 @@ function ModelDashboard({ panel }: { panel: ModelPanel }) {
       </select></label>}
       <div className="bench-cache"><small>Cache setup</small><span>{panel.cache}</span></div>
     </div>
+    {ids.some(id => id === "toolmode" || id.startsWith("toolmode-")) && <ToolModeDisclosure />}
     {rows.length ? <>
       <div className="bench-card-grid">
         <CompletionChart rows={rows} ids={ids} label={panel.measure === "answer" ? "Exact answers" : "Workflow completion"} />

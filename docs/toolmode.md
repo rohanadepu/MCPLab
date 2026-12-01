@@ -2,6 +2,16 @@
 
 ToolMode is CodeModeLab's host-side router. It chooses Direct, Search, or Code Mode before the first model request. The host makes the decision locally using the user's instruction, the permitted MCP tool metadata and schema sizes, and the requested model limits. The episode records the selected strategy, reason, catalog estimate, decision time, and any tool names exposed up front.
 
+## What the benchmark labels mean
+
+| Label | Routing policy |
+| --- | --- |
+| ToolMode (frozen) | The original rules, held fixed as a comparison baseline. The host still chooses a route for each task. It uses the whole catalog for Direct or starts with discovery in Search and Code Mode. |
+| ToolMode (first shortlist) | The first policy to expose up to three likely tools at the start of eligible small-catalog requests. It scores word overlap with tool names and descriptions and keeps Search available. |
+| ToolMode | The refined shortlist narrows which tools are exposed, penalizes unmatched terms in tool names, and favors single-record lookups when the prompt asks for one. |
+
+On the 25-tool issue lookup, the first shortlist exposed `list_issues`. The refined policy exposed `get_issue`, letting the model call the requested lookup immediately. [Recorded comparison](../recordings/m5-router-optimization/README.md#refined-read-routing)
+
 `pnpm lab toolmode` uses the refined policy when every advertised tool is annotated as read-only. For catalogs up to 25 tools, it can expose up to three relevant schemas immediately and keep Search available for anything else. The selector weighs matching words, penalizes extra words in tool names, and favors record lookups when the request asks for a specific ID. Large-catalog and verbose aggregation routes follow the frozen policy. Catalogs with writable tools or missing read-only annotations also follow the frozen policy. [Token study and replay archives](../recordings/m5-router-optimization/README.md)
 
 ## Frozen policy

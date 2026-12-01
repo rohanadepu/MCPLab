@@ -3,6 +3,7 @@ import { color, groupBy, measurement, median, metricLabels, modeInfo, orderedMod
 import type { Metric } from "./benchmarkDisplay";
 import type { BenchmarkStudy, BenchmarkTrial } from "./benchmarkTypes";
 import { integer, labelModel } from "./recordings";
+import { ToolModeDisclosure } from "./ToolModeGuide";
 import "./benchmarkOverview.css";
 
 const axisLabels = { ...metricLabels, completion: "Completion rate" } as const;
@@ -157,6 +158,7 @@ export function BenchmarkOverview({ studies }: { studies: BenchmarkStudy[] }) {
         </button>;
       })}
     </div>
+    <ToolModeDisclosure />
     <div className="overview-matching">
       <label><input type="checkbox" checked={matching} disabled={shown.length < 2}
         onChange={event => setMatch(event.target.checked)} /> Match conditions across selected methods</label>

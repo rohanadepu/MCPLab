@@ -5,6 +5,7 @@ import { Benchmarks } from "./Benchmarks";
 import { Replay } from "./Replay";
 import { loadRecordingIndex, replaySources } from "./recordings";
 import type { Recording, ReplaySource } from "./recordings";
+import { toolModeGuideUrl } from "./ToolModeGuide";
 import "./styles.css";
 
 const views = {
@@ -23,7 +24,8 @@ function activeView(hash: string): View {
 function App() {
   const [hash, setHash] = useState(() => location.hash);
   const view = activeView(hash);
-  const selected = new URLSearchParams(hash.split("?")[1]).get("recording");
+  const params = new URLSearchParams(hash.split("?")[1]);
+  const selected = params.get("recording");
   const source: ReplaySource = selected === "local" || selected === "holdout" ? selected
     : document.documentElement.dataset.replayDefault === "local" ? "local" : "holdout";
   const [state, setState] = useState<{ source: ReplaySource; recording?: Recording; error?: string }>();
@@ -78,9 +80,11 @@ function App() {
           {recording && <div className="recording-label"><small>{source === "local" ? recording.label + " · " : ""}
             {recording.recorded} of {recording.planned} trials recorded
             {recording.status === "recording" ? " · pilot in progress" : recording.status === "interrupted" ? " · interrupted" : ""}</small></div>}
+          {(source === "holdout" || recording?.trials.some(trial => trial.strategy.startsWith("toolmode"))) &&
+            <a className="findings-link toolmode-replay-link" href={toolModeGuideUrl}>What does frozen mean?</a>}
         </div>}
       </header>}
-      {view === "benchmarks" ? <Benchmarks /> : view === "architecture" ? <Architecture /> : view === "findings" ? <Findings />
+      {view === "benchmarks" ? <Benchmarks /> : view === "architecture" ? <Architecture focusToolMode={params.get("section") === "toolmode"} /> : view === "findings" ? <Findings />
         : !recording ? <div className="empty-state" role="status">
         <h2>{error ? "Recording unavailable" : "Loading the recording"}</h2>
         {error && <p>{error} {source === "local" ? <>Run <code>pnpm web:recording</code> with a local pilot directory or select the ToolMode read holdout.</> : <>Run <code>pnpm web:replays</code> to restore the bundled replays.</>}</p>}
