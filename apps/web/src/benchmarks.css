@@ -130,6 +130,7 @@
 .bench-table-card tbody th { white-space: normal; min-width: 150px; }
 .bench-table-card td { font: .78rem var(--mono); }
 .bench-table-card .bench-table-complete { color: var(--bench-accent); }
+.bench-table-hint { display: none; }
 .bench-evidence { display: grid; gap: .8rem; margin-top: .82rem; }
 .bench-evidence > div { border-top: 1px solid var(--bench-border); padding-top: .55rem; }
 .bench-evidence .bench-mode { font-size: .83rem; }
@@ -159,5 +160,7 @@
   .bench-panel-stats { gap: .75rem; }
   .bench-panel-stats dt { font-size: .69rem; }
   .bench-filters .field { flex: 1 1 135px; }
+  .bench-filters select { font-size: .81rem; padding-right: 1.5rem; }
   .bench-cache { margin-left: 0; }
+  .bench-table-hint { display: block; color: var(--bench-muted); font-size: .73rem; margin-top: .5rem; }
 }

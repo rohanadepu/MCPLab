@@ -191,7 +191,8 @@ function WorkflowTable({ rows, ids, measure }: { rows: BenchmarkTrial[]; ids: st
       {grouped.length > 8 && <button type="button" className="bench-action" onClick={() => setVisible(!visible)}>
         {visible ? "Show fewer" : `Show all ${grouped.length}`}
       </button>}</header>
-    <div className="table-scroll"><table>
+    {ids.length > 1 && <p className="bench-table-hint">Scroll sideways to compare all modes.</p>}
+    <div className="table-scroll" tabIndex={0} role="region" aria-label="Workflow results table"><table>
       <thead><tr><th scope="col">Scenario</th><th scope="col">Tools</th>
         {ids.map(id => <th scope="col" key={id}><Mode id={id} /></th>)}
       </tr></thead>
@@ -365,7 +366,7 @@ export function Benchmarks() {
     {catalog && study && panel ? <div className="bench-layout">
       <aside className="bench-sidebar">
         <h2>Studies</h2>
-        <label className="field bench-study-select">Study<select value={study.id} onChange={event => selectStudy(event.target.value)}>
+        <label className="field bench-study-select">Study<select aria-label="Study" value={study.id} onChange={event => selectStudy(event.target.value)}>
           {catalog.studies.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
         </select></label>
         <nav aria-label="Benchmark studies" className="bench-study-list">{catalog.studies.map(item =>
