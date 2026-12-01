@@ -60,7 +60,7 @@ function App() {
     }}>Skip to content</a>
     <header className="top">
       <div className="top-inner">
-        <a className="brand" href="#replay"><span className="logo" aria-hidden="true">{"{·}"}</span>CodeModeLab</a>
+        <a className="brand" href="#replay"><span className="logo" aria-hidden="true">{"{·}"}</span>MCPLab</a>
         <nav aria-label="Research navigation">
           {Object.entries(views).map(([id, page]) =>
             <a key={id} href={"#" + id} aria-current={id === view ? "page" : undefined}>{page.label}</a>
@@ -93,7 +93,7 @@ function App() {
         {error && <p>{error} {source === "local" ? <>Run <code>pnpm web:recording</code> with a local pilot directory or select the MCP Dispatch read holdout.</> : <>Run <code>pnpm web:replays</code> to restore the bundled replays.</>}</p>}
       </div> : <Replay key={source} recording={recording} source={source} />}
     </main>
-    <footer className="site-footer"><span>CodeModeLab</span><span>Local inference · Real MCP traces</span></footer>
+    <footer className="site-footer"><span>MCPLab</span><span>Local inference · Real MCP traces</span></footer>
   </>;
 }
 

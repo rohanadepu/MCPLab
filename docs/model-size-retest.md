@@ -1,6 +1,6 @@
 # Qwen3.5 9B retest on the MacBook Air
 
-The 9B retest uses the same Q4_K_M quantization family, local Ollama runtime, and CodeModeLab runner as the 4B benchmark. The cases come from the published commerce and product analytics study. [Original traces](../recordings/m5-business-study/README.md)
+The 9B retest uses the same Q4_K_M quantization family, local Ollama runtime, and MCPLab runner as the 4B benchmark. The cases come from the published commerce and product analytics study. [Original traces](../recordings/m5-business-study/README.md)
 
 | Plan | Check | Context | Tools | Seed | Attempts |
 | --- | --- | ---: | ---: | ---: | ---: |

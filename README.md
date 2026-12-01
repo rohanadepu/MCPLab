@@ -1,6 +1,6 @@
-# CodeModeLab
+# MCPLab
 
-CodeModeLab studies when small local models benefit from writing JavaScript to orchestrate Model Context Protocol (MCP) tools. The CLI compares traditional calling, progressive discovery, and sandboxed JavaScript over the same seeded APIs. MCP Dispatch is the host-side router that chooses among those three approaches.
+MCPLab studies when small local models benefit from writing JavaScript to orchestrate Model Context Protocol (MCP) tools. The CLI compares traditional calling, progressive discovery, and sandboxed JavaScript over the same seeded APIs. MCP Dispatch is the host-side router that chooses among those three approaches.
 
 The reference machine is an Apple M5 MacBook Air with 24 GB unified memory. The runner uses local Ollama inference and the official MCP TypeScript SDK over stdio. The project ships a local development pilot and replayable trial data.
 
@@ -87,7 +87,7 @@ The 9B checkpoint was tested against the 4B checkpoint on matched commerce and a
 
 Run `pnpm lab mcp-dispatch deployment-service-by-id` to choose an execution strategy locally. The decision is recorded before the first model call. [Router design and benchmarks](docs/mcp-dispatch.md)
 
-The cross-host comparison ran the same local checkpoint and MCP tasks in CodeModeLab and OpenClaw. [OpenClaw comparison](recordings/m5-openclaw-comparison/README.md)
+The cross-host comparison ran the same local checkpoint and MCP tasks in MCPLab and OpenClaw. [OpenClaw comparison](recordings/m5-openclaw-comparison/README.md)
 
 The write comparison gives both hosts the complete synthetic support MCP catalog and verifies every committed mutation. [Full MCP catalog and write results](recordings/m5-openclaw-writes/README.md)
 

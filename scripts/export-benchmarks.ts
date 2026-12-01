@@ -48,7 +48,7 @@ const studies: StudySpec[] = [
     ["report.json", "Full-capability writes", "Create, close and comment, draft deletion, and bulk close with a shared MCP catalog."],
   ] },
   { id: "openclaw", folder: "m5-openclaw-comparison", title: "OpenClaw read comparison", category: "Read", panels: [
-    ["report.json", "Cross-host reads", "CodeModeLab and OpenClaw using the same checkpoint and MCP fixtures."],
+    ["report.json", "Cross-host reads", "MCPLab and OpenClaw using the same checkpoint and MCP fixtures."],
   ] },
   { id: "model-9b", folder: "m5-9b-retest", title: "Qwen3.5 9B retest", category: "Read", legacy: true, panels: [
     ["workflows.zip", "Workflow retest", "Larger checkpoint on commerce and product analytics workflows."],
@@ -122,7 +122,7 @@ const protocol = z.object({ trials: z.number(), scores: z.record(z.string(), z.o
 
 const output = process.argv[2] ?? "apps/web/public/benchmarks/catalog.json";
 const root = "recordings";
-const repo = "https://github.com/rohanadepu/CodeModeLab";
+const repo = "https://github.com/rohanadepu/MCPLab";
 const json = async (path: string): Promise<unknown> => JSON.parse(await readFile(path, "utf8"));
 const archiveJson = (file: string, name: string): unknown =>
   JSON.parse(execFileSync("unzip", ["-p", file, name], { encoding: "utf8", maxBuffer: 10 * 1024 * 1024 }));

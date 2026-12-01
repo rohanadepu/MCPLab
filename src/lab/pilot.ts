@@ -12,7 +12,7 @@ import { Ollama } from "../model/ollama.ts";
 import { runEpisode, schemaModes, strategies } from "./experiment.ts";
 import type { Strategy } from "./experiment.ts";
 import { fixedStrategies } from "./routing.ts";
-import { currentModeId, currentModeLabel } from "./strategy-names.ts";
+import { currentModeId, currentRecordingLabel } from "./strategy-names.ts";
 import { measure, summarize } from "./measurement.ts";
 import type { TrialSummary } from "./measurement.ts";
 import { tasks } from "./tasks.ts";
@@ -22,7 +22,7 @@ const unseeded = z.number().int().min(0).max(2 ** 32 - 1);
 const taskId = z.custom<TaskId>(value => typeof value === "string" && Object.hasOwn(tasks, value));
 const pilotConfig = z.strictObject({
   version: z.literal(1),
-  label: z.string().min(1).transform(currentModeLabel),
+  label: z.string().min(1).transform(currentRecordingLabel),
   models: z.array(z.string().min(1)).min(1),
   tasks: z.array(taskId).min(1),
   catalogSizes: z.array(z.custom<CatalogSize>(size => typeof size === "number" && isCatalogSize(size))).min(1),

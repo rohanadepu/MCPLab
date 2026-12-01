@@ -15,4 +15,4 @@ The six workflows were defined before execution and each ran with seeds 317 and 
 
 The runner reset the model cache before each attempt. Ollama reported zero cached prompt tokens on the first request in all 36 traces. Later requests within an attempt could reuse cached input. Token percentages are medians of per-pair changes relative to the baseline and cover shared successes only. The holdout supports a token-efficiency claim on these read workflows. Its completion counts are tied against Fixed Search. All three approaches missed both stock-allocation cases, and Fixed Search completed only one of the two incident-review cases.
 
-[Preregistered plan](https://github.com/rohanadepu/CodeModeLab/blob/9830b726f4b5b0860e8b489fbac9e31a301c5759/experiments/m5-final-holdout.json) · [Scored report](report.json) · [Full traces](traces.zip) · [Archive checksum](SHA256SUMS)
+[Preregistered plan](https://github.com/rohanadepu/MCPLab/blob/9830b726f4b5b0860e8b489fbac9e31a301c5759/experiments/m5-final-holdout.json) · [Scored report](report.json) · [Full traces](traces.zip) · [Archive checksum](SHA256SUMS)

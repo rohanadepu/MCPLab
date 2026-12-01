@@ -162,7 +162,7 @@ export function registerDistractors(server: McpServer, domain: Domain, size: Cat
       inputSchema: tool.input,
       outputSchema: z.object(shape),
       annotations: { readOnlyHint: true, openWorldHint: false },
-      _meta: { "codemodelab.dev/distractor-category": tool.category },
+      _meta: { "mcplab.dev/distractor-category": tool.category },
     }, async (_args, ctx) => {
       if (latencyMs) await delay(latencyMs, undefined, { signal: ctx.mcpReq.signal });
       return { structuredContent: result, content: [{ type: "text", text: JSON.stringify(result) }] };

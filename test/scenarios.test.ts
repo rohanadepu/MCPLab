@@ -103,7 +103,7 @@ test("the development plan covers its scenario set and counterbalances both stra
 });
 
 test("the report uses completed matched pairs and leaves missing token usage unavailable", async t => {
-  const dir = await mkdtemp(join(tmpdir(), "codemodelab-report-"));
+  const dir = await mkdtemp(join(tmpdir(), "mcplab-report-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
   await mkdir(join(dir, "traces"));
   const identity = { model: "qwen-test", taskId: "deployment-status", catalogSize: 10, seed: 7, repetition: 1, phase: "warm" };

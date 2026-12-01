@@ -1,6 +1,6 @@
 # Frozen-router validation
 
-The prospective panels use the router already checked into CodeModeLab. Its source SHA-256 is recorded in each plan. Fixed Search, fixed Code Mode, OpenClaw Direct, and OpenClaw Search are the comparators. The OpenClaw version, checkpoint digest, task seeds, and arm order are frozen in the recordings.
+The prospective panels use the router already checked into MCPLab. Its source SHA-256 is recorded in each plan. Fixed Search, fixed Code Mode, OpenClaw Direct, and OpenClaw Search are the comparators. The OpenClaw version, checkpoint digest, task seeds, and arm order are frozen in the recordings.
 
 | Panel | Workflows | Seeds | Modes | Attempts | Local model |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -11,7 +11,7 @@ The holdout covers a 10-tool release lookup, a live rollout lookup among 100 cap
 
 The recovery setup starts a real support MCP subprocess, applies the first two of four versioned ticket updates, and loses the response from the second committed update. The subprocess closes. A fresh host and MCP session resume from that store with the original IDs and no prior conversation. Seeds vary which targets were already closed. Setup calls and costs appear separately from the measured resume. Auditing distinguishes the two original commits, commits made during recovery, and extra commits. The final JSON must distinguish already-closed targets from targets closed by the resumed session.
 
-The follow-up diagnostic runs three additional recovery attempts using CodeModeLab's traditional mode with all 25 schemas visible on the first request. It keeps the prompt, seeds, checkpoint, and limits from the recovery panel. This is a post hoc control motivated by the first panel's traces. The router source stays unchanged.
+The follow-up diagnostic runs three additional recovery attempts using MCPLab's traditional mode with all 25 schemas visible on the first request. It keeps the prompt, seeds, checkpoint, and limits from the recovery panel. This is a post hoc control motivated by the first panel's traces. The router source stays unchanged.
 
 Both hosts use the same schema and scorer. The report measures strict structured output separately from answer content parsed from either a JSON response or a single embedded JSON block. Grounded read completion also requires the designated successful tool calls. Complete write recovery requires the expected final state and logs showing inspection before the remaining two writes and a read-back afterward. Token and latency comparisons use paired complete workflows. Failures stay in the accuracy denominator.
 

@@ -243,7 +243,7 @@ export async function runEpisode(
 
   try {
     if (task.toolset === "support" && !supportFile) {
-      ownedSupport = await mkdtemp(join(tmpdir(), "codemodelab-support-"));
+      ownedSupport = await mkdtemp(join(tmpdir(), "mcplab-support-"));
       supportFile = join(ownedSupport, "tickets.json");
       await prepareSupportTrial(supportFile, taskId, seed);
     }

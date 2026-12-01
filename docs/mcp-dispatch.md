@@ -1,6 +1,6 @@
 # MCP Dispatch
 
-MCP Dispatch is CodeModeLab's host-side router. It chooses Direct, Search, or Code Mode before the first model request. The host makes the decision locally using the user's instruction, the permitted MCP tool metadata and schema sizes, and the requested model limits. The episode records the selected strategy, reason, catalog estimate, decision time, and any tool names exposed up front.
+MCP Dispatch is MCPLab's host-side router. It chooses Direct, Search, or Code Mode before the first model request. The host makes the decision locally using the user's instruction, the permitted MCP tool metadata and schema sizes, and the requested model limits. The episode records the selected strategy, reason, catalog estimate, decision time, and any tool names exposed up front.
 
 ## What the benchmark labels mean
 
@@ -30,7 +30,7 @@ The catalog estimate is UTF-8 schema bytes divided by four and rounded up. Runti
 - Cloudflare exposes direct tool access and progressive Code Mode connectors. FastMCP supplies a configurable discovery and execution transform. [Cloudflare MCP connectors](https://developers.cloudflare.com/agents/tools/codemode/mcp/) · [FastMCP Code Mode](https://gofastmcp.com/docs/servers/transforms/code-mode)
 - The decision-layer MCP study evaluates host preselection and execution constraints as well as Code Mode. Its decision layers choose tool subsets and call shape. [Decision models and Code Mode](https://arxiv.org/abs/2611.19123)
 
-These systems overlap with parts of the experiment. The CodeModeLab question is whether a local host decision based on each task and its catalog size can save tokens with comparable accuracy on the same small-model workloads.
+These systems overlap with parts of the experiment. The MCPLab question is whether a local host decision based on each task and its catalog size can save tokens with comparable accuracy on the same small-model workloads.
 
 ## Try it
 

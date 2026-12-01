@@ -27,7 +27,7 @@ export function Architecture({ focusDispatch }: { focusDispatch: boolean }) {
     )}</div>
     <section className="method-note mcp-dispatch-architecture" tabIndex={-1} ref={guide} aria-labelledby="mcp-dispatch-architecture-title">
       <h2 id="mcp-dispatch-architecture-title">MCP Dispatch</h2>
-      <p>MCP Dispatch is CodeModeLab’s host-side router. It selects Direct, Search, or Code Mode before the first model request and can preload a short list of relevant tools. Benchmark panels show which route it selected.</p>
+      <p>MCP Dispatch is MCPLab’s host-side router. It selects Direct, Search, or Code Mode before the first model request and can preload a short list of relevant tools. Benchmark panels show which route it selected.</p>
       <DispatchVariants />
       <p>In the 25-tool issue lookup, the first shortlist exposed <code>list_issues</code> first. The refined shortlist exposed <code>get_issue</code>, which let the model go straight to the requested record.</p>
       <a className="findings-link" href="#benchmarks?study=router&panel=breadth">See the first shortlist benchmark</a>

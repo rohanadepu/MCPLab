@@ -186,7 +186,7 @@ const probes = {
 
 const [output] = process.argv.slice(2);
 if (!output) throw new Error("Usage: node src/lab/probe-support-writes.ts <new-report.json>");
-const scratch = await mkdtemp(join(tmpdir(), "codemodelab-write-probe-"));
+const scratch = await mkdtemp(join(tmpdir(), "mcplab-write-probe-"));
 const seeds = Array.from({ length: 12 }, (_, index) => index);
 try {
   const results = [];

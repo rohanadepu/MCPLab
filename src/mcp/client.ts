@@ -10,7 +10,7 @@ const serverFile = fileURLToPath(new URL("./server.ts", import.meta.url));
 export async function connectDomain(
   domain: Domain, seed: number, latencyMs = 0, catalogSize: CatalogSize = 10, fault?: Fault, signal?: AbortSignal, fixture?: FixtureProfile, supportFile?: string,
 ) {
-  const client = new Client({ name: "codemodelab-runner", version: "0.1.0" }, { versionNegotiation: { mode: { pin: "2026-07-28" } } });
+  const client = new Client({ name: "mcplab-runner", version: "0.1.0" }, { versionNegotiation: { mode: { pin: "2026-07-28" } } });
   const transport = new StdioClientTransport({
     command: process.execPath,
     args: [serverFile, domain, String(seed), String(latencyMs), String(catalogSize), fault ?? "", JSON.stringify(fixture ?? {}), supportFile ?? ""],

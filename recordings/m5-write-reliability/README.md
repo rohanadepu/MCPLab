@@ -1,6 +1,6 @@
 # Support write reliability retest
 
-This retest runs all 30 original stress trials with the same cases, seeds, checkpoint, router source, contexts, and limits on the MacBook. The changes serialize file-backed support writers and require CodeModeLab's live completion check to confirm persisted state and the required tool sequence. The verifier checks the order of dependent calls and the scope of verification reads. OpenClaw continues to use its own host and is scored from the recorded evidence. [Implementation and reproduction](../../docs/write-reliability.md) · [Original stress results](../m5-write-stress/README.md)
+This retest runs all 30 original stress trials with the same cases, seeds, checkpoint, router source, contexts, and limits on the MacBook. The changes serialize file-backed support writers and require MCPLab's live completion check to confirm persisted state and the required tool sequence. The verifier checks the order of dependent calls and the scope of verification reads. OpenClaw continues to use its own host and is scored from the recorded evidence. [Implementation and reproduction](../../docs/write-reliability.md) · [Original stress results](../m5-write-stress/README.md)
 
 | Mode across both panels | Complete before | Complete after | Exact persisted state after |
 | --- | ---: | ---: | ---: |
@@ -18,13 +18,13 @@ The three false close claims repeated. The live gate rejected all three for a st
 | Experimental MCP Dispatch | 3/4 | 3/4 | 4/4 |
 | OpenClaw Search | 2/4 | 3/4 | 4/4 |
 
-The original false close repeated in MCP Dispatch (frozen). The candidate said ticket-2 was closed and the store still showed it open. CodeModeLab emitted `write_unverified`, recorded `state_mismatch`, and withheld the candidate from the submitted answer. Both CodeModeLab modes retained their previous completed fault workflows. OpenClaw completed the conflicting receipt check on this run after previously hitting the request cap. [Fault scores](faults-report.json) · [12 fault traces](faults.zip)
+The original false close repeated in MCP Dispatch (frozen). The candidate said ticket-2 was closed and the store still showed it open. MCPLab emitted `write_unverified`, recorded `state_mismatch`, and withheld the candidate from the submitted answer. Both MCPLab modes retained their previous completed fault workflows. OpenClaw completed the conflicting receipt check on this run after previously hitting the request cap. [Fault scores](faults-report.json) · [12 fault traces](faults.zip)
 
 ## Larger workflows
 
-Both CodeModeLab modes again attempted to report a closed ticket after only reading it in the long stale-revision handoff. The host reported `write_unverified` with an empty list of new ledger changes in each case.
+Both MCPLab modes again attempted to report a closed ticket after only reading it in the long stale-revision handoff. The host reported `write_unverified` with an empty list of new ledger changes in each case.
 
-Experimental MCP Dispatch committed both ticket closures and both comments in the two-ticket batch. It read back the records and issued a receipt. The host recognized all four ledger changes and flagged `verification_missing` because the model skipped the required initial operations listing. In the 100-tool restart, both CodeModeLab modes completed and verified exactly the remaining two closes. Their live verification excluded the two setup commits from changes since the start of the attempt.
+Experimental MCP Dispatch committed both ticket closures and both comments in the two-ticket batch. It read back the records and issued a receipt. The host recognized all four ledger changes and flagged `verification_missing` because the model skipped the required initial operations listing. In the 100-tool restart, both MCPLab modes completed and verified exactly the remaining two closes. Their live verification excluded the two setup commits from changes since the start of the attempt.
 
 OpenClaw's complete-workflow count stayed at six. It gained the conflicting receipt case and lost the long stale-revision case after skipping the final verification read. Its restart left the correct state and evidence and produced two JSON blocks, which the shared final-answer rule rejected. [Workflow scores](workflows-report.json) · [18 workflow traces](workflows.zip)
 
@@ -44,4 +44,4 @@ node src/lab/openclaw-report.ts results/published-write-reliability-workflows
 node src/lab/probe-support-writes.ts results/replayed-write-reliability-protocol.json
 ```
 
-The public GitHub trees match the MacBook source revisions in the archives. [Runtime and fault panel source](https://github.com/rohanadepu/CodeModeLab/tree/661d6aea8cc002161fb3006f054dc5029ab12e42) · [Workflow panel and direct probe source](https://github.com/rohanadepu/CodeModeLab/tree/936505cb49a799b3b7483b1c1457bad069b0eb2f) · [Checksums](SHA256SUMS)
+The linked GitHub trees match the MacBook source revisions in the archives. [Runtime and fault panel source](https://github.com/rohanadepu/MCPLab/tree/661d6aea8cc002161fb3006f054dc5029ab12e42) · [Workflow panel and direct probe source](https://github.com/rohanadepu/MCPLab/tree/936505cb49a799b3b7483b1c1457bad069b0eb2f) · [Checksums](SHA256SUMS)

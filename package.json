@@ -1,5 +1,5 @@
 {
-  "name": "codemodelab",
+  "name": "mcplab",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -15,8 +15,8 @@
     "web:recording": "node scripts/export-recording.ts",
     "web:benchmarks": "node scripts/export-benchmarks.ts",
     "web:replays": "node scripts/export-replays.ts",
-    "web:dev": "pnpm web:replays && pnpm --filter @codemodelab/web dev",
-    "web:build": "pnpm web:replays && pnpm --filter @codemodelab/web build"
+    "web:dev": "pnpm web:replays && pnpm --filter @mcplab/web dev",
+    "web:build": "pnpm web:replays && pnpm --filter @mcplab/web build"
   },
   "dependencies": {
     "@modelcontextprotocol/client": "2.4.0",

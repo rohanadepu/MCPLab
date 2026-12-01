@@ -3,7 +3,7 @@ import { color, modeInfo } from "./benchmarkDisplay";
 import { DispatchVariants, dispatchGuideUrl } from "./DispatchGuide";
 import "./findings.css";
 
-const repository = "https://github.com/rohanadepu/CodeModeLab";
+const repository = "https://github.com/rohanadepu/MCPLab";
 const evidence = (folder: string) => repository + "/tree/main/recordings/" + folder;
 
 const sections = [
@@ -78,7 +78,7 @@ export function Findings({ section }: { section: string }) {
   return <article className="research-report" aria-labelledby="report-title">
     <header className="report-hero">
       <div className="report-heading">
-        <p className="report-kicker">CodeModeLab research findings</p>
+        <p className="report-kicker">MCPLab research findings</p>
         <h1 id="report-title">Search, call, or write code?</h1>
         <p className="report-dek">How small language models use MCP tools, and what changes when the host picks the execution mode before the model starts.</p>
         <div className="report-actions">
@@ -170,7 +170,7 @@ export function Findings({ section }: { section: string }) {
 
         <section aria-labelledby="report-writes">
           <h2 id="report-writes" tabIndex={-1}>Write reliability and host comparisons</h2>
-          <p>A write workflow can sound finished while a ticket remains open. The CodeModeLab verifier checks the persisted result and the required sequence of tool calls before accepting the answer. It rejected three false close claims and one batch claim that lacked required workflow evidence in the 30-trial retest.</p>
+          <p>A write workflow can sound finished while a ticket remains open. The MCPLab verifier checks the persisted result and the required sequence of tool calls before accepting the answer. It rejected three false close claims and one batch claim that lacked required workflow evidence in the 30-trial retest.</p>
           <ScoreFigure title="Persisted state and completion can diverge" caption="Latest matched write retest. Each method attempted ten conditions."
             columns={["Exact state", "Complete workflow"]} total={10} rows={[
               { mode: "mcp-dispatch", values: [7, 6] },
@@ -178,7 +178,7 @@ export function Findings({ section }: { section: string }) {
               { mode: "openclaw-search", values: [9, 6] },
             ]} />
           <p>All 132 direct storage probes passed after the store changes, including simultaneous checks across server processes. The model-driven completion counts stayed where they were before the retest. The storage probes and the agent workflow scores measure different layers of reliability.</p>
-          <p>In the separate four-workflow read comparison with OpenClaw, the CodeModeLab router scored 3/4 and OpenClaw Search scored 1/4 with strict final JSON. Accepting one correct JSON block inside a reply brought OpenClaw Search to 3/4. The comparison measures complete host implementations, including their tool interfaces and answer formats.</p>
+          <p>In the separate four-workflow read comparison with OpenClaw, the MCPLab router scored 3/4 and OpenClaw Search scored 1/4 with strict final JSON. Accepting one correct JSON block inside a reply brought OpenClaw Search to 3/4. The comparison measures complete host implementations, including their tool interfaces and answer formats.</p>
           <p className="report-evidence"><a href="#benchmarks?study=write-reliability">Write retest</a> <a href="#benchmarks?study=write-reliability&panel=protocol">Direct storage checks</a> <a href={evidence("m5-openclaw-comparison")}>OpenClaw comparison</a></p>
         </section>
 

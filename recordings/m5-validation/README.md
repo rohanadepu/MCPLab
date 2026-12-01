@@ -1,6 +1,6 @@
 # MacBook MCP validation
 
-The write-recovery panel used an Apple M5 MacBook with 24 GB of memory, Qwen3.5 9B Q4_K_M, and OpenClaw 2026.11.12. Each mode saw the same synthetic MCP task, 25-tool catalog, and three fixture seeds. The CodeModeLab routing policy was frozen before these runs. [Protocol and replay commands](../../docs/validation-panels.md)
+The write-recovery panel used an Apple M5 MacBook with 24 GB of memory, Qwen3.5 9B Q4_K_M, and OpenClaw 2026.11.12. Each mode saw the same synthetic MCP task, 25-tool catalog, and three fixture seeds. The MCPLab routing policy was frozen before these runs. [Protocol and replay commands](../../docs/validation-panels.md)
 
 ## Interrupted write recovery
 
@@ -8,9 +8,9 @@ All 15 trials started from two committed ticket updates. The second commit's res
 
 | Mode | Exact persisted state | Verified write sequence and exact answer | Extra commits |
 | --- | ---: | ---: | ---: |
-| CodeModeLab MCP Dispatch | 1/3 | 0/3 | 0 |
-| CodeModeLab Search | 1/3 | 0/3 | 0 |
-| CodeModeLab Code Mode | 0/3 | 0/3 | 0 |
+| MCPLab MCP Dispatch | 1/3 | 0/3 | 0 |
+| MCPLab Search | 1/3 | 0/3 | 0 |
+| MCPLab Code Mode | 0/3 | 0/3 | 0 |
 | OpenClaw Direct | 2/3 | 2/3 | 1 |
 | OpenClaw Search | 3/3 | 2/3 | 0 |
 
@@ -26,9 +26,9 @@ The read panel used Qwen3.5 4B Q4_K_M on the same MacBook. Each mode attempted t
 
 | Mode | Release lookup, 10 tools | Live rollout, 100 tools | Log rollup, 25 tools | Total |
 | --- | ---: | ---: | ---: | ---: |
-| CodeModeLab MCP Dispatch | 3/3 | 3/3 | 3/3 | 9/9 |
-| CodeModeLab Search | 3/3 | 3/3 | 0/3 | 6/9 |
-| CodeModeLab Code Mode | 0/3 | 3/3 | 3/3 | 6/9 |
+| MCPLab MCP Dispatch | 3/3 | 3/3 | 3/3 | 9/9 |
+| MCPLab Search | 3/3 | 3/3 | 0/3 | 6/9 |
+| MCPLab Code Mode | 0/3 | 3/3 | 3/3 | 6/9 |
 | OpenClaw Direct | 3/3 | 0/3 | 0/3 | 3/9 |
 | OpenClaw Search | 3/3 | 3/3 | 0/3 | 6/9 |
 
@@ -40,7 +40,7 @@ Fixed Search exceeded context after adding the raw log results to the prompt. Co
 
 ## Full-catalog recovery control
 
-After the first recovery panel, we tested CodeModeLab's fixed Direct mode with the same 9B checkpoint, three seeds, and limits. Each first model request contained all 25 MCP tools, including `update_ticket`, and the answer submission control.
+After the first recovery panel, we tested MCPLab's fixed Direct mode with the same 9B checkpoint, three seeds, and limits. Each first model request contained all 25 MCP tools, including `update_ticket`, and the answer submission control.
 
 Direct made exactly the two remaining writes and verified the resulting state in all three seeds. It returned the exact final answer once. The other two trials reached the 90-second cap after the verification read, during the next model request. The one complete Direct trial used 44,708 tokens, compared with 27,067 for OpenClaw Search on that seed.
 
@@ -48,7 +48,7 @@ The control shows that the same model and MCP tools could finish the state chang
 
 ## Replay
 
-The archives contain the plans, traces, reported model usage, and calls to the synthetic MCP servers. Local workspace paths are replaced with a placeholder. The plans record the MacBook's local commit IDs. GitHub has matching source trees for the three runs. [Recovery source](https://github.com/rohanadepu/CodeModeLab/tree/0df2d8350906c9d9c38cb5af6e749e174ba3d99c) · [Held-out source](https://github.com/rohanadepu/CodeModeLab/tree/33f4c67cd85293186e307ee027638d6e1eac6246) · [Control source](https://github.com/rohanadepu/CodeModeLab/tree/4773d30c5c1a2e1c6680266105be8203e8be08a0) · [Archive checksums](SHA256SUMS)
+The archives contain the plans, traces, reported model usage, and calls to the synthetic MCP servers. Local workspace paths are replaced with a placeholder. The plans record the MacBook's local commit IDs. GitHub has matching source trees for the three runs. [Recovery source](https://github.com/rohanadepu/MCPLab/tree/0df2d8350906c9d9c38cb5af6e749e174ba3d99c) · [Held-out source](https://github.com/rohanadepu/MCPLab/tree/33f4c67cd85293186e307ee027638d6e1eac6246) · [Control source](https://github.com/rohanadepu/MCPLab/tree/4773d30c5c1a2e1c6680266105be8203e8be08a0) · [Archive checksums](SHA256SUMS)
 
 ```sh
 unzip recordings/m5-validation/resume.zip -d results/published-validation-resume

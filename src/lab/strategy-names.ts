@@ -5,6 +5,6 @@ export function currentModeId(id: string): string {
   return id.replace(/^(?:adaptive|toolmode)(?=(?:-v[23])?$)/, "mcp-dispatch");
 }
 
-export function currentModeLabel(label: string): string {
-  return label.replace(/\b(?:adaptive(?: routing)?|toolmode)\b/gi, "MCP Dispatch");
+export function currentRecordingLabel(label: string): string {
+  return label.replace(/\bcodemodelab\b/gi, "MCPLab").replace(/\b(?:adaptive(?: routing)?|toolmode)\b/gi, "MCP Dispatch");
 }

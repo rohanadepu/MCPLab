@@ -20,7 +20,7 @@ test("cross-host answer scoring accepts one JSON block and rejects ambiguous rep
 });
 
 test("a fresh MCP session resumes exactly the remaining updates after a lost batch response", async () => {
-  const dir = await mkdtemp(join(tmpdir(), "codemodelab-resume-"));
+  const dir = await mkdtemp(join(tmpdir(), "mcplab-resume-"));
   const file = join(dir, "tickets.json");
   try {
     const seed = 62;

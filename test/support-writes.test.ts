@@ -12,7 +12,7 @@ import { runEpisode } from "../src/lab/experiment.ts";
 import type { ModelAdapter, ToolCall } from "../src/model/ollama.ts";
 
 test("the conditional close audit distinguishes persisted approval and an unauthorized write", async t => {
-  const directory = await mkdtemp(join(tmpdir(), "codemodelab-support-approval-"));
+  const directory = await mkdtemp(join(tmpdir(), "mcplab-support-approval-"));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const task = "support-close-approved";
   for (const seed of [19, 62]) {
@@ -40,7 +40,7 @@ test("the conditional close audit distinguishes persisted approval and an unauth
 });
 
 test("a lost create response can be retried without a second committed write", async t => {
-  const dir = await mkdtemp(join(tmpdir(), "codemodelab-support-test-"));
+  const dir = await mkdtemp(join(tmpdir(), "mcplab-support-test-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const path = join(dir, "tickets.json");
   persistSupportState(path, initialSupportState(7));
@@ -73,7 +73,7 @@ test("a create receipt still returns its original record after the ticket change
 });
 
 test("a writer killed while holding the lock leaves the previous snapshot and releases the lock", async t => {
-  const directory = await mkdtemp(join(tmpdir(), "codemodelab-dead-writer-"));
+  const directory = await mkdtemp(join(tmpdir(), "mcplab-dead-writer-"));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const file = join(directory, "tickets.json");
   const initial = initialSupportState(17);
@@ -103,7 +103,7 @@ test("a writer killed while holding the lock leaves the previous snapshot and re
 });
 
 test("revision conflicts and attempts to delete an open ticket preserve the state", async t => {
-  const dir = await mkdtemp(join(tmpdir(), "codemodelab-support-test-"));
+  const dir = await mkdtemp(join(tmpdir(), "mcplab-support-test-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const path = join(dir, "tickets.json");
   const initial = initialSupportState(17);

@@ -2,7 +2,7 @@
 
 The main question is whether JavaScript orchestration improves accuracy or end-to-end latency on 2B–4B checkpoints when structured calling has the same progressive discovery. Use the M5 MacBook Air as the sole benchmark machine. Compare full-catalog calling against search to measure deferred disclosure, and compare search against Code Mode to measure the value of programmatic orchestration under matched discovery.
 
-The November 2026 study already tests thousands of tools and shows a substantial effect from return-shape hints. Its synthetic tools were effectively instant and its agents had 26B–30B total parameters. CodeModeLab focuses on small dense checkpoints with actual MCP stdio, the same search in both progressive strategies, and controlled tool delay. [Prior work](https://arxiv.org/html/2611.19123v1)
+The November 2026 study already tests thousands of tools and shows a substantial effect from return-shape hints. Its synthetic tools were effectively instant and its agents had 26B–30B total parameters. MCPLab focuses on small dense checkpoints with actual MCP stdio, the same search in both progressive strategies, and controlled tool delay. [Prior work](https://arxiv.org/html/2611.19123v1)
 
 ## Pilot protocol
 

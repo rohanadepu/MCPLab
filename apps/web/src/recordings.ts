@@ -1,4 +1,4 @@
-import { currentModeId, currentModeLabel } from "../../../src/lab/strategy-names";
+import { currentModeId, currentRecordingLabel } from "../../../src/lab/strategy-names";
 
 const fixedStrategies = ["traditional", "search", "code"] as const;
 export const strategies = [...fixedStrategies, "mcp-dispatch-v3", "mcp-dispatch", "mcp-dispatch-v2"] as const;
@@ -113,7 +113,7 @@ export async function loadRecordingIndex(signal: AbortSignal, source: ReplaySour
   const recording = await loadRecording<Omit<Recording, "trials"> & { trials?: RecordedTrial[] }>("summary.json", signal, source);
   return {
     ...recording,
-    label: currentModeLabel(recording.label),
+    label: currentRecordingLabel(recording.label),
     trials: (recording.trials ?? []).map(row => {
       const id = currentModeId(row.strategy);
       const strategy = strategies.find(value => value === id);

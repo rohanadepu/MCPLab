@@ -19,7 +19,7 @@ const fault = faults.find(name => name === faultText);
 if (!Number.isInteger(latency) || latency < 0 || latency > 10_000) throw new Error("Invalid latency");
 
 serveStdio(() => {
-  const server = new McpServer({ name: `codemodelab-${domain}`, version: "0.1.0" }, {
+  const server = new McpServer({ name: `mcplab-${domain}`, version: "0.1.0" }, {
     capabilities: { tools: {} },
   });
   const seed = Number(seedText ?? 1);

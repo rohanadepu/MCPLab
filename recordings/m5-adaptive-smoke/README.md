@@ -23,7 +23,7 @@ The router's preliminary schema threshold fits the available context, and the tw
 
 ## Reproduce
 
-The archive contains all traces, the frozen plan and both comparison reports. Check out the original router revision to repeat the first policy. [Original benchmark code](https://github.com/rohanadepu/CodeModeLab/commit/29ffdc3ff88d6bc357d86ebdfd3f8119c7f534bc) [Trace archive](traces.zip) · [Routing report](report.json) · [Checksum](SHA256SUMS)
+The archive contains all traces, the frozen plan and both comparison reports. Check out the original router revision to repeat the first policy. [Original benchmark code](https://github.com/rohanadepu/MCPLab/commit/29ffdc3ff88d6bc357d86ebdfd3f8119c7f534bc) [Trace archive](traces.zip) · [Routing report](report.json) · [Checksum](SHA256SUMS)
 
 ```sh
 unzip recordings/m5-adaptive-smoke/traces.zip -d results/published-mcp-dispatch
