@@ -19,6 +19,8 @@
   margin-bottom: 1.45rem;
 }
 .bench-hero h1 { font-size: clamp(2.65rem, 6vw, 4.9rem); font-weight: 710; letter-spacing: -.045em; }
+.bench-hero-overview { padding-block: clamp(1.15rem, 2.1vw, 1.75rem); }
+.bench-hero-overview h1 { font-size: clamp(2.55rem, 5vw, 3.65rem); }
 .bench-hero h1 + p { margin-top: .7rem; font-size: clamp(.9rem, 1.7vw, 1.08rem); color: #c2cdd7; }
 .bench-hero-stats, .bench-panel-stats { display: flex; align-items: stretch; }
 .bench-hero-stats div { padding: .18rem clamp(.8rem, 2vw, 1.7rem); border-left: 1px solid #45534c; }
@@ -37,6 +39,7 @@
 .bench-sidebar h2 { font-size: 1rem; margin: .25rem .48rem .6rem; }
 .bench-sidebar .bench-study-select { display: none; }
 .bench-study-list { display: grid; gap: .14rem; }
+.bench-study-list .bench-overview-nav { margin-bottom: .38rem; border-color: #394655; }
 .bench-study-list button {
   background: transparent;
   color: #d7e1ef;

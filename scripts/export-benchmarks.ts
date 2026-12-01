@@ -32,7 +32,7 @@ const studies: StudySpec[] = [
     ["writes-report.json", "Support handoffs", "Approval checks, lost responses, closeout, and interrupted writes."],
   ] },
   { id: "router", folder: "m5-router-optimization", title: "Router optimization", category: "Mixed", panels: [
-    ["breadth-report.json", "New read conditions", "Twenty read conditions comparing the frozen router, the first shortlist, and Fixed Search."],
+    ["breadth-report.json", "New read conditions", "Twenty read conditions comparing the frozen router, the first shortlist, and Search-based MCP."],
     ["refined-report.json", "Refined read replay", "The refined router on the same breadth conditions in a later pass. Open the first pass for its matched baselines."],
     ["cache-report.json", "Prompt-cache control", "The same lookup across three seeds with the model cache cleared before every trial."],
     ["ablation-report.json", "Execution ablation", "Lookup, large catalog discovery, and verbose aggregation across ToolMode and the fixed modes."],
@@ -87,7 +87,7 @@ const pilot = z.object({
     id: z.string(), pairId: z.string(), taskId: z.string(), taskTitle: z.string().optional(), strategy: z.string(),
     model: z.string(), catalogSize: z.number(), seed: z.number(), phase: z.string(), exact: z.boolean(), outcome: z.string(),
     metrics: z.object({
-      modelCalls: nullable,
+      modelCalls: nullable, underlyingInvocations: nullable,
       measured: z.object({ totalTokens: nullable, cachedInputTokens: nullable, elapsedMs: nullable }),
     }).nullable(),
   })),
@@ -102,7 +102,7 @@ const report = z.object({
     completeWorkflow: z.boolean().optional(), outcome: z.string(), diagnostic: z.string().optional(),
     state: z.object({ exact: z.boolean() }).optional(), writeWorkflowVerified: z.boolean().optional(),
     route: z.object({ strategy: z.string() }).optional(),
-    tokens: nullable, uncachedInputPlusOutput: nullable, elapsedMs: nullable, requests: nullable,
+    tokens: nullable, uncachedInputPlusOutput: nullable, elapsedMs: nullable, requests: nullable, toolCalls: nullable,
   }))),
 });
 const probes = [
@@ -137,6 +137,7 @@ async function modelPanel(spec: StudySpec, [file, title, description]: Entry): P
   const archive = spec.legacy ? file : existsSync(join(root, spec.folder, id + ".zip")) ? id + ".zip" : "traces.zip";
   const sources = [source(spec.folder, "README.md", "Study notes"), source(spec.folder, spec.legacy ? "report.json" : file, "Scored report"),
     source(spec.folder, archive, "Trace archive")];
+  if (spec.id === "final-holdout") sources.unshift({ title: "Replay this holdout", url: "#replay?recording=holdout" });
   if (spec.legacy) {
     const data = pilot.parse(archiveJson(path, "summary.json"));
     const plan = z.object({ config: z.object({ context: z.number().optional() }) }).parse(archiveJson(path, "plan.json"));
@@ -151,6 +152,7 @@ async function modelPanel(spec: StudySpec, [file, title, description]: Entry): P
         uncached: metrics?.totalTokens != null && metrics.cachedInputTokens != null
           ? metrics.totalTokens - metrics.cachedInputTokens : null,
         elapsedMs: metrics?.elapsedMs ?? null, requests: row.metrics?.modelCalls ?? null,
+        toolCalls: row.metrics?.underlyingInvocations ?? null,
       };
     });
     return { kind: "model", id, title, description, cache: trials.some(row => row.condition === "Cold start")
@@ -164,7 +166,7 @@ async function modelPanel(spec: StudySpec, [file, title, description]: Entry): P
     condition: row.trial.promptStyle === "packet" ? "Long handoff" : row.trial.promptStyle === "brief" ? "Brief" : undefined,
     complete: row.completeWorkflow ?? ((row.fencedExact ?? row.exact) && (row.state ? row.writeWorkflowVerified === true : row.grounded === true)),
     outcome: row.diagnostic ?? row.outcome, tokens: row.tokens ?? null, uncached: row.uncachedInputPlusOutput ?? null,
-    elapsedMs: row.elapsedMs ?? null, requests: row.requests ?? null, route: row.route?.strategy,
+    elapsedMs: row.elapsedMs ?? null, requests: row.requests ?? null, toolCalls: row.toolCalls ?? null, route: row.route?.strategy,
     state: row.state?.exact, verified: row.writeWorkflowVerified,
   })));
   return { kind: "model", id, title, description, cache: data.config.resetModelCache ? "Cache reset per attempt" : "Warm model",

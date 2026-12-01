@@ -60,7 +60,9 @@ pnpm web:dev --host 127.0.0.1
 pnpm web:build
 ```
 
-The frontend loads the exported trial index and fetches each selected trace on demand. Use its side-by-side replay to inspect generated code, nested MCP calls, and the submitted answer. The Benchmarks view opens on the final read holdout and includes the archived model comparisons, write workflows, and storage probes. It plots completion and paired differences in cost, shows failure and write-verification outcomes, and links each panel to its evidence. Use `pnpm web:benchmarks` to regenerate the checked-in catalog from the source reports and trace archives after adding a study. This requires the system `unzip` command.
+The frontend fetches each replay trace on demand. Replay opens with ToolMode and ToolMode (frozen) on the same held-out case. Search-based MCP is also available in the 36-trial holdout. Select **Local pilot recording** to inspect a pilot exported with `pnpm web:recording`. The development and build commands generate the holdout replays from the published trace archive.
+
+Benchmarks opens on the performance map, with a point for each execution method and model checkpoint. Choose the axes, study and methods, then turn on matching to compare methods on conditions they share. Matched costs use medians on cases every selected method completed. The study panels contain case-level results, write verification, and protocol probes. Run `pnpm web:benchmarks` to regenerate the checked-in catalog after adding a study. The replay and benchmark export commands use the system `unzip` command.
 
 The static production build is in `apps/web/dist`. Serve that directory over HTTP to replay the recordings. It only needs static assets and never connects to Ollama.
 

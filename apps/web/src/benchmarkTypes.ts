@@ -14,6 +14,7 @@ export type BenchmarkTrial = {
   uncached: number | null;
   elapsedMs: number | null;
   requests: number | null;
+  toolCalls?: number | null;
   route?: string;
   state?: boolean;
   verified?: boolean;

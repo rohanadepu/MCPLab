@@ -1,21 +1,12 @@
 import { useEffect, useState } from "react";
-import type { CSSProperties, ReactNode } from "react";
-import { integer, labelModel, labelTask, loadRecordingIndex, milliseconds } from "./recordings";
+import type { ReactNode } from "react";
+import { integer, labelModel, labelTask, loadRecordingIndex } from "./recordings";
 import type { Recording } from "./recordings";
 import type { BenchmarkCatalog, BenchmarkPanel, BenchmarkStudy, BenchmarkTrial, ModelPanel, ProbePanel } from "./benchmarkTypes";
+import { color, groupBy, measurement, median, metricLabels, modeInfo, orderedModes, unique } from "./benchmarkDisplay";
+import type { Metric } from "./benchmarkDisplay";
+import { BenchmarkOverview } from "./BenchmarkOverview";
 import "./benchmarks.css";
-
-const modes: Record<string, { name: string; color: string }> = {
-  "toolmode-v3": { name: "ToolMode", color: "#c4f58a" },
-  "toolmode-v2": { name: "ToolMode (first shortlist)", color: "#e8bf83" },
-  toolmode: { name: "ToolMode (frozen)", color: "#82aefc" },
-  search: { name: "Fixed Search", color: "#6edacb" },
-  traditional: { name: "Fixed Direct", color: "#a7a9ef" },
-  code: { name: "Fixed Code Mode", color: "#e7bf83" },
-  "openclaw-search": { name: "OpenClaw Search", color: "#d4a9f2" },
-  "openclaw-direct": { name: "OpenClaw Direct", color: "#f2a4ac" },
-  "openclaw-code": { name: "OpenClaw Code", color: "#c2a4d1" },
-};
 
 const outcomeNames: Record<string, string> = {
   incorrect_answer: "Incorrect answer", incorrect_state: "Incorrect state", invalid_answer: "Invalid answer",
@@ -26,36 +17,7 @@ const outcomeNames: Record<string, string> = {
   missing_answer: "Missing answer", unparseable_answer: "Unparseable answer", setup_error: "Setup error",
   stalled_progress: "Stalled progress", stalled_retries: "Repeated tool error",
 };
-const metricLabels = {
-  tokens: "Total tokens", uncached: "Uncached + output", elapsedMs: "Elapsed time", requests: "Model calls",
-} as const;
-type Metric = keyof typeof metricLabels;
 const outcomes = (key: string) => outcomeNames[key] ?? key.replaceAll("_", " ");
-const modeInfo = (id: string) => modes[id] ?? { name: id, color: "#97aabf" };
-const color = (value: string): CSSProperties => ({ "--benchmark-series": value }) as CSSProperties;
-const unique = <T,>(values: T[]) => [...new Set(values)];
-function groupBy<T>(items: T[], key: (item: T) => string) {
-  const groups = new Map<string, T[]>();
-  for (const item of items) {
-    const name = key(item);
-    const group = groups.get(name);
-    if (group) group.push(item);
-    else groups.set(name, [item]);
-  }
-  return groups;
-}
-
-function median(values: number[]) {
-  if (!values.length) return null;
-  const sorted = [...values].sort((a, b) => a - b);
-  const midpoint = Math.floor(sorted.length / 2);
-  return sorted.length % 2 ? sorted[midpoint] : (sorted[midpoint - 1] + sorted[midpoint]) / 2;
-}
-
-function measurement(metric: Metric, value: number) {
-  if (metric === "elapsedMs") return milliseconds(value);
-  return metric === "requests" ? Number(value.toFixed(1)).toString() : integer.format(Math.round(value));
-}
 
 function Mode({ id }: { id: string }) {
   const info = modeInfo(id);
@@ -228,7 +190,7 @@ function ModelDashboard({ panel }: { panel: ModelPanel }) {
   const rows = panel.trials.filter(row => (!model || row.model === model) && (!catalog || String(row.catalog) === catalog)
     && (!condition || row.condition === condition));
   const available = unique(rows.map(row => row.mode));
-  const ids = [...Object.keys(modes).filter(id => available.includes(id)), ...available.filter(id => !modes[id])];
+  const ids = orderedModes(available);
   const groups = unique(rows.map(row => row.pair));
   return <>
     <section className="bench-panel-heading">
@@ -294,14 +256,31 @@ function replayStudy(recording: Recording): BenchmarkStudy {
       mode: row.strategy, model: row.model, catalog: row.catalogSize, seed: row.seed,
       condition: row.phase === "cold" ? "Cold start" : "Warm",
       complete: row.exact, outcome: row.exact ? "exact" : row.outcome === "submitted" ? "incorrect_answer" : row.outcome,
-      tokens: metrics?.totalTokens ?? null, uncached: null, elapsedMs: metrics?.elapsedMs ?? null, requests: row.metrics?.modelCalls ?? null,
+      tokens: metrics?.totalTokens ?? null,
+      uncached: metrics?.totalTokens != null && metrics.cachedInputTokens != null ? metrics.totalTokens - metrics.cachedInputTokens : null,
+      elapsedMs: metrics?.elapsedMs ?? null, requests: row.metrics?.modelCalls ?? null,
+      toolCalls: row.metrics?.underlyingInvocations ?? null,
     };
   });
   return { id: "replay-pilot", title: "Original replay pilot", category: "Read", panels: [{
     kind: "model", id: "pilot", title: recording.label,
     description: "The recorded pilot linked to the execution replay.", cache: "Warm and cold starts",
-    context: recording.settings?.context, measure: "answer", trials, sources: [{ title: "Open replay", url: "#replay" }],
+    context: recording.settings?.context, measure: "answer", trials, sources: [{ title: "Open replay", url: "#replay?recording=local" }],
   }] };
+}
+
+function addLocalReplay(catalog: BenchmarkCatalog, recording: Recording) {
+  const local = replayStudy(recording);
+  const panel = local.panels[0] as ModelPanel;
+  const comparable = (row: BenchmarkTrial) => JSON.stringify([
+    row.id, row.pair, row.task, row.model, row.catalog, row.seed, row.mode, row.condition, row.complete, row.elapsedMs,
+  ]);
+  const fingerprints = new Set(panel.trials.map(comparable));
+  const existing = catalog.studies.flatMap(study => study.panels).find(item =>
+    item.kind === "model" && item.trials.length === panel.trials.length
+      && item.trials.every(row => fingerprints.has(comparable(row))));
+  if (existing) existing.sources.push(panel.sources[0]);
+  else catalog.studies.push(local);
 }
 
 const hashOptions = () => {
@@ -336,50 +315,58 @@ export function Benchmarks() {
         return;
       }
       const catalog = result.value;
-      if (replay.status === "fulfilled" && replay.value.trials?.length) catalog.studies.push(replayStudy(replay.value));
+      if (replay.status === "fulfilled" && replay.value.trials.length) addLocalReplay(catalog, replay.value);
       setState({ catalog });
     });
     return () => controller.abort();
   }, []);
 
   const catalog = state.catalog;
-  const study = catalog?.studies.find(item => item.id === studyId) ?? catalog?.studies[0];
+  const study = catalog?.studies.find(item => item.id === studyId);
   const panel = study?.panels.find(item => item.id === panelId) ?? study?.panels[0];
   const allPanels = catalog?.studies.flatMap(item => item.panels) ?? [];
   const allAttempts = allPanels.reduce((sum, item) => sum + (item.kind === "model" ? item.trials.length : 0), 0);
   const allProbes = allPanels.reduce((sum, item) => sum + (item.kind === "probe" ? item.checks.reduce((count, check) => count + check.attempted, 0) : 0), 0);
   const selectStudy = (id: string, nextPanel = "") => {
+    if (!id) { location.hash = "benchmarks"; return; }
     const params = new URLSearchParams({ study: id });
     if (nextPanel) params.set("panel", nextPanel);
     location.hash = "benchmarks?" + params;
   };
 
   return <div className="benchmark-page">
-    <header className="bench-hero">
+    <header className={"bench-hero" + (study ? "" : " bench-hero-overview")}>
       <div><h1>Benchmarks</h1>
-        <p>Compare MCP execution on matched MacBook trials.</p></div>
+        <p>Compare MCP execution across the MacBook studies.</p></div>
       {catalog && <dl className="bench-hero-stats">
         <div><dt>Studies</dt><dd>{catalog.studies.length}</dd></div>
         <div><dt>Model trials</dt><dd>{integer.format(allAttempts)}</dd></div>
         <div><dt>Protocol probes</dt><dd>{integer.format(allProbes)}</dd></div>
       </dl>}
     </header>
-    {catalog && study && panel ? <div className="bench-layout">
+    {catalog ? <div className="bench-layout">
       <aside className="bench-sidebar">
         <h2>Studies</h2>
-        <label className="field bench-study-select">Study<select aria-label="Study" value={study.id} onChange={event => selectStudy(event.target.value)}>
+        <label className="field bench-study-select">Study<select aria-label="Study" value={study?.id ?? ""} onChange={event => selectStudy(event.target.value)}>
+          <option value="">All studies overview</option>
           {catalog.studies.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
         </select></label>
-        <nav aria-label="Benchmark studies" className="bench-study-list">{catalog.studies.map(item =>
-          <button type="button" key={item.id} onClick={() => selectStudy(item.id)} aria-pressed={item.id === study.id}>
+        <nav aria-label="Benchmark studies" className="bench-study-list">
+          <button type="button" className="bench-overview-nav" onClick={() => selectStudy("")} aria-pressed={!study}>
+            <span>All studies overview</span><small>Performance map</small>
+          </button>
+          {catalog.studies.map(item =>
+          <button type="button" key={item.id} onClick={() => selectStudy(item.id)} aria-pressed={item.id === study?.id}>
             <span>{item.title}</span><small>{item.category} · {item.panels.length} {item.panels.length === 1 ? "panel" : "panels"}</small>
           </button>)}</nav>
       </aside>
       <div className="bench-content">
-        {study.panels.length > 1 && <MetricTabs label="Study panels" choices={study.panels.map(item => [item.id, item.title])}
-          active={panel.id} onChange={id => selectStudy(study.id, id)} />}
-        {panel.kind === "model" ? <ModelDashboard key={study.id + "/" + panel.id} panel={panel} />
-          : <ProbeDashboard key={study.id + "/" + panel.id} panel={panel} />}
+        {study && panel ? <>
+          {study.panels.length > 1 && <MetricTabs label="Study panels" choices={study.panels.map(item => [item.id, item.title])}
+            active={panel.id} onChange={id => selectStudy(study.id, id)} />}
+          {panel.kind === "model" ? <ModelDashboard key={study.id + "/" + panel.id} panel={panel} />
+            : <ProbeDashboard key={study.id + "/" + panel.id} panel={panel} />}
+        </> : <BenchmarkOverview studies={catalog.studies} />}
       </div>
     </div> : <div className="bench-card" role="status"><h2>{state.error ?? "Loading benchmark data"}</h2></div>}
   </div>;

@@ -30,7 +30,7 @@ export function Findings() {
     </div>
     <section className="method-note">
       <h2>Read routing</h2>
-      <p>ToolMode and Fixed Search both completed 8 of 12 conditions in the final holdout. On the seven conditions both completed, ToolMode used 31.9% fewer total tokens and 29.5% fewer uncached input plus output tokens at the median.</p>
+      <p>ToolMode and Search-based MCP both completed 8 of 12 conditions in the final holdout. On the seven conditions both completed, ToolMode used 31.9% fewer total tokens and 29.5% fewer uncached input plus output tokens at the median.</p>
       <a className="findings-link" href="#benchmarks?study=final-holdout">Explore the fresh read holdout ↗</a>
     </section>
     <section className="method-note">
